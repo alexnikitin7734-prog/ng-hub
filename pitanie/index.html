@@ -489,7 +489,7 @@ section[id]{scroll-margin-top:16px}
     <div class="head-row head-row--flex">
       <div>
         <h2 class="h2">Каталог поштучно</h2>
-        <p class="lead">Все блюда раздела «Питание для персонала» — цена за порцию на одного человека.</p>
+        <p class="lead">Отдельные блюда раздела «Питание для персонала» — цена за порцию на одного человека.</p>
       </div>
       <div class="cat__sort" data-sort></div>
     </div>
@@ -671,18 +671,7 @@ var ROWS=[{part:0,t:'01:00',n:40,set:1},{part:1,t:'06:00',n:60,set:5},{part:2,t:
 var SCEN=-1;
 
 var CAT=[
-[106059, "Ланч: Сэндвич «Цезарь» + питьевая вода", "sendvich-s-rietom-iz-lososya-dlya-personala", 200, "", "ktg26-106059.jpg", "snd"],
 [106053, "Сэндвич с сыром и ветчиной", "sendvich-s-syrom-i-vetchinoj-dlya-personala", 185, "180 г", "ktg26-106053.jpg", "snd"],
-[105964, "Комплексный обед со спагетти с куриным филе", "kompleksnyy-obed-so-spagetti-s-kurinym-file", 480, "800 г", "ktg26-105964.jpg", "o3"],
-[105965, "Комплексный обед с бефстроганов", "kompleksnyy-obed-s-befstroganov", 480, "800 г", "ktg26-105965.jpg", "o3"],
-[105966, "Комплексный обед с биточком из говядины", "kompleksnyy-obed-s-bitochkom-iz-govyadiny", 480, "800 г", "ktg26-105966.jpg", "o3"],
-[105967, "Комплексный обед с пастой с креветками", "kompleksnyy-obed-s-pastoy-s-krevetkami", 480, "800 г", "ktg26-105967.jpg", "o3"],
-[105968, "Комплексный обед с картофелем и бефстроганов", "kompleksnyy-obed-s-kartofelem-i-befstroganov", 480, "800 г", "ktg26-105968.jpg", "o3"],
-[105969, "Комплексный обед с куриной котлетой", "kompleksnyy-obed-s-kurinoy-kotletoy", 480, "800 г", "ktg26-105969.jpg", "o3"],
-[105971, "Комплексный обед с лососем и рисом", "kompleksnyy-obed-s-lososem-i-risom", 480, "800 г", "ktg26-105971.jpg", "o3"],
-[105993, "Борщ и Паста Карбонара", "borshh-i-pasta-karbonara", 405, "650 г", "ktg26-105993.jpg", "o2"],
-[105994, "Солянка и Фарфале с курицей", "solyanka-i-farfale-s-kuricej", 405, "650 г", "ktg26-105994.jpg", "o2"],
-[105995, "Куриный суп и Котлета куриная с гречкой", "kurinyj-sup-i-kotleta-kurinaya-s-grechkoj", 405, "650 г", "ktg26-105995.jpg", "o2"],
 [105996, "Борщ с говядиной", "borshh-s-govyadinoj-dlya-personala", 165, "350 г", "borshh-s-govyadinoj-dlya-personala-1.jpg", "sup"],
 [105997, "Крем-суп грибной", "krem-sup-gribnoj-dlya-personala", 195, "350 г", "krem-sup-gribnoj-dlya-personala-1.jpg", "sup"],
 [105998, "Суп Том ям с креветками", "sup-tom-yam-s-krevetkami-dlya-personala", 295, "350 г", "sup-tom-yam-s-krevetkami-dlya-personala-3.jpg", "sup"],
@@ -845,7 +834,7 @@ function pickScen(k){
 function renderTypes(){
   document.querySelector('[data-types]').innerHTML=TYPES.map(function(t){
     var list=CAT.filter(function(x){return x[6]===t.k}),lo=Math.min.apply(0,list.map(function(x){return x[3]}));
-    var cnt=t.k==='drk'?'морс, компот, чай':list.length+' '+plural(list.length,'позиция','позиции','позиций')+' · от '+rub(lo);
+    var cnt=t.k==='drk'?'морс, компот, чай':t.k==='o3'?'суп, второе и салат · от 500 ₽':t.k==='o2'?'суп и второе · от 420 ₽':list.length+' '+plural(list.length,'позиция','позиции','позиций')+' · от '+rub(lo);
     return '<button type="button" class="ty" data-type="'+t.k+'"><img src="'+t.i+'" alt="" loading="lazy"><b>'+t.t+'</b><small>'+cnt+'</small></button>';
   }).join('');
 }
@@ -857,7 +846,7 @@ function catList(){
 function renderCat(){
   var all=CAT.length;
   document.querySelector('[data-tabs]').innerHTML='<button type="button" data-tab="all"'+(TAB==='all'?' class="on"':'')+'>Все<small>'+all+'</small></button>'+
-    TYPES.map(function(t){var n=CAT.filter(function(x){return x[6]===t.k}).length;return '<button type="button" data-tab="'+t.k+'"'+(TAB===t.k?' class="on"':'')+'>'+t.t+'<small>'+n+'</small></button>'}).join('');
+    TYPES.filter(function(t){return CAT.some(function(x){return x[6]===t.k})}).map(function(t){var n=CAT.filter(function(x){return x[6]===t.k}).length;return '<button type="button" data-tab="'+t.k+'"'+(TAB===t.k?' class="on"':'')+'>'+t.t+'<small>'+n+'</small></button>'}).join('');
   document.querySelector('[data-sort]').innerHTML=dd('sort:0',SORTS[SORT],SORTS.map(function(s,k){return {t:s,on:k===SORT}}));
   var list=catList();
   document.querySelector('[data-grid]').innerHTML=list.slice(0,SHOW).map(function(x){
@@ -945,6 +934,7 @@ document.addEventListener('click',function(e){
   var sg=e.target.closest('[data-scen-go]');
   if(sg){pickScen(+sg.dataset.scenGo);return}
   var ty=e.target.closest('[data-type]');
+  if(ty&&/^o[23]$/.test(ty.dataset.type)){document.getElementById('sets').scrollIntoView({behavior:'smooth'});return}
   if(ty){TAB=ty.dataset.type;SHOW=PAGE;renderCat();document.getElementById('katalog').scrollIntoView({behavior:'smooth'});return}
   var tb=e.target.closest('[data-tab]');
   if(tb){TAB=tb.dataset.tab;SHOW=PAGE;renderCat();return}
