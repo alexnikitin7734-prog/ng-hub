@@ -1,77 +1,79 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Комплексные обеды с доставкой — эскиз</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Комплексные обеды с доставкой для сотрудников — эскиз</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
 :root{
   --a:#FE5D26;--a-h:#D95427;--a-t:#FFEFEA;
-  --ink:#312D2B;--text:#272F3D;--t2:rgba(49,45,43,.55);--t3:rgba(49,45,43,.4);
-  --page:#F6F6F6;--card:#fff;
-  --border:rgba(49,45,43,.1);
+  --ink:#312D2B;--text:#272F3D;--t2:rgba(49,45,43,.6);--t3:rgba(49,45,43,.4);
+  --page:#F6F6F6;--card:#fff;--sunk:rgba(49,45,43,.05);
+  --border:rgba(49,45,43,.1);--ok:#16A34A;
   --sh:0 1px 4px rgba(49,45,43,.08);--sh-h:0 12px 32px rgba(49,45,43,.14);
-  --r-md:12px;--r-lg:24px;--pill:999px;
-  --font:"Inter",sans-serif;--head:"Comfortaa","Inter",sans-serif;
+  --r-sm:10px;--r-md:12px;--r-img:16px;--r-lg:24px;--pill:999px;
+  --font:"Inter",-apple-system,"Segoe UI",sans-serif;--head:"Comfortaa","Inter",sans-serif;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{background:var(--page)}
 body{font-family:var(--font);font-size:16px;line-height:24px;color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
+[hidden]{display:none!important}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit;border:0;background:none;outline:0}
+button,input,textarea{font:inherit;color:inherit;border:0;background:none;outline:0}
 button{cursor:pointer}
 h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .wrap{max-width:1327px;margin:0 auto;padding:0 15px}
+section[id]{scroll-margin-top:16px}
 
-.hdr{background:#fff;border-bottom:1px solid var(--border)}
-.hdr__row{display:flex;align-items:center;gap:24px;height:76px}
+.hdr{background:#fff;box-shadow:0 1px 0 var(--border)}
+.top{border-bottom:1px solid var(--border)}
+.top__row{display:flex;align-items:center;justify-content:flex-end;gap:24px;height:40px;font-size:14px;color:var(--t2);white-space:nowrap;overflow:hidden}
+.top__row .on{color:var(--a)}
+.hdr__row{display:flex;align-items:center;gap:16px;height:72px}
 .hdr__logo img{height:40px;width:auto}
-.hdr__search{flex:1;max-width:560px;height:44px;border-radius:var(--r-md);background:var(--page);display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--t3);font-size:15px}
-.hdr__right{margin-left:auto;display:flex;align-items:center;gap:20px}
-.hdr__phone{font-weight:600;color:var(--ink);white-space:nowrap}
-.hdr__ic{width:44px;height:44px;border-radius:var(--r-md);background:var(--page);display:flex;align-items:center;justify-content:center;color:var(--ink)}
-.lane{background:#fff;border-bottom:1px solid var(--border)}
-.lane__row{display:flex;gap:28px;height:44px;align-items:center;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden}
-.lane__row span.on{color:var(--a);font-weight:600}
-.crumbs{font-size:13px;color:var(--t2);padding-top:20px}
+.hdr__search{flex:1;height:44px;border-radius:var(--r-md);border:1px solid var(--border);display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--t3);font-size:15px;margin-left:8px}
+.hdr__ic{width:40px;height:40px;border-radius:50%;background:var(--page);display:flex;align-items:center;justify-content:center;color:var(--ink);flex:0 0 auto}
+.hdr__phone{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:var(--pill);background:var(--a);color:#fff;font-weight:600;white-space:nowrap}
+.tnav{border-top:1px solid var(--border)}
+.tnav__row{display:flex;align-items:center;gap:22px;height:40px;font-size:15px;color:var(--ink);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.tnav__row::-webkit-scrollbar{display:none}
+.tnav__row .on{color:var(--a);font-weight:600}
+.crumbs{font-size:13px;line-height:18px;color:var(--t2);padding-top:14px}
 
-.hero{padding:20px 0 48px}
+.hero{padding:12px 0 40px}
 .hero__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:stretch}
-.hero__text{background:var(--card);border-radius:var(--r-lg);padding:44px 48px;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{display:inline-flex;align-self:flex-start;background:var(--a-t);color:var(--a);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:6px 14px;border-radius:var(--pill);margin-bottom:20px}
-.hero h1{font-size:44px;line-height:52px;margin-bottom:14px}
+.hero__text{background:var(--card);border-radius:var(--r-lg);padding:34px 44px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{display:inline-flex;align-self:flex-start;background:var(--a-t);color:var(--a);font-size:13px;line-height:18px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:6px 14px;border-radius:var(--pill);margin-bottom:16px}
+.hero h1{font-size:40px;line-height:48px;margin-bottom:12px}
 .hero h1 em{font-style:normal;color:var(--a)}
-.hero__lead{font-size:18px;line-height:28px;color:var(--t2);margin-bottom:24px;max-width:540px}
-.hero__price{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
-.hero__price b{font-family:var(--head);font-size:34px;line-height:40px;color:var(--a)}
+.hero__lead{font-size:17px;line-height:26px;color:var(--t2);margin-bottom:18px;max-width:540px}
+.hero__price{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}
+.hero__price b{font-family:var(--head);font-size:32px;line-height:38px;color:var(--a)}
 .hero__price span{color:var(--t2)}
-.hero__sum{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--page);border-radius:var(--r-lg);padding:16px 20px;margin-bottom:24px}
-.hero__sum-l{display:flex;flex-direction:column;font-size:14px;line-height:20px;color:var(--t2)}
-.hero__sum-l b{font-size:16px;color:var(--ink);font-weight:600}
-.hero__sum-r{font-family:var(--head);font-weight:700;font-size:24px;line-height:30px;color:var(--ink);white-space:nowrap}
 .hero__actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 28px;border-radius:var(--r-md);font-weight:500;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 28px;border-radius:var(--r-md);font-weight:500;white-space:nowrap;transition:background-color .2s,border-color .2s,color .2s}
 .btn--p{background:var(--a);color:#fff}
 .btn--p:hover{background:var(--a-h)}
 .btn--g{background:var(--card);border:1px solid var(--border);color:var(--ink)}
 .btn--g:hover{border-color:var(--a)}
-.hero__photo{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:540px;display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#fff}
-.hero__photo img{width:100%;height:100%;object-fit:cover}
-.hero__photo img:first-child{grid-row:1/3}
-.badge{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:12px;flex-wrap:wrap}
-.chip{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:var(--r-md);padding:12px 16px;box-shadow:var(--sh);font-size:14px;line-height:20px;text-align:left}
-.chip b{display:block;font-size:16px;color:var(--ink)}
+.hero__photo{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#3a2a1f;min-height:0}
+.hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.badge{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:var(--r-md);padding:10px 14px;box-shadow:var(--sh);font-size:14px;line-height:20px}
+.chip b{display:block;font-size:15px;color:var(--ink)}
 .chip span{color:var(--a);font-weight:600}
 
 .sec{padding:48px 0}
 .h2{font-size:32px;line-height:40px;margin-bottom:8px}
 .lead{color:var(--t2);max-width:720px}
 .head-row{margin-bottom:28px}
+.head-row--flex{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 
 .dd{position:relative;min-width:0}
 .dd__btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 14px;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;font-size:14px;color:var(--ink);text-align:left}
@@ -96,54 +98,56 @@ h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);letter-spacing
 .step input{width:52px;text-align:center;font-weight:600;color:var(--ink)}
 .pv__dl{min-height:44px;display:flex;flex-direction:column;justify-content:center;line-height:20px}
 .pv__dl b{font-weight:600;color:var(--ink)}
-.pv__dl b.free{color:#16A34A}
+.pv__dl b s{font-weight:400;color:var(--t3);margin-left:6px;font-size:14px}
+.pv__dl b.free{color:var(--ok)}
 .pv__dl small{font-size:13px;line-height:18px;color:var(--t2)}
 .pv__sum{height:44px;display:flex;align-items:center;justify-content:flex-end;font-weight:600;color:var(--ink);white-space:nowrap}
 .pv__del{width:40px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-md);color:var(--t2)}
 .pv__del:hover{background:var(--page);color:var(--ink)}
 .pv__add{display:inline-flex;align-items:center;gap:8px;margin-top:16px;height:44px;padding:0 18px;border-radius:var(--r-md);border:1px dashed var(--a);color:var(--a);font-weight:500}
 .pv__foot{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
-.pv__tot{display:flex;flex-direction:column;gap:6px;max-width:520px}
+.pv__tot{display:flex;flex-direction:column;gap:6px;max-width:560px}
 .pv__tot div{display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
 .pv__tot div span:first-child{color:var(--t2)}
+.pv__tot div span:last-child,.pv__tot div b{white-space:nowrap}
 .pv__tot .big{font-size:18px;font-weight:600;padding-top:8px;border-top:1px solid var(--border);margin-top:4px}
 .pv__tot .big span:first-child{color:var(--ink)}
 .pv__tot .big b{font-family:var(--head);font-size:28px;line-height:34px}
-.pv__tot .pv__note{font-size:14px;color:var(--t2)}
+.pv__tot .pv__note{display:block;font-size:14px;line-height:20px;color:var(--t2)}
 
-.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.set{background:var(--card);border-radius:var(--r-lg);display:flex;flex-direction:column;position:relative}
-.set__pics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:16/10;border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.perks>div{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--r-lg);padding:14px 18px;font-weight:500;color:var(--ink);font-size:15px;line-height:20px}
+.perks__ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--a-t);color:var(--a);display:flex;align-items:center;justify-content:center}
+.sets{display:grid;gap:16px}
+.sets--4{grid-template-columns:repeat(4,1fr)}
+.sets--3{grid-template-columns:repeat(3,1fr)}
+.sets__h{font-size:24px;line-height:30px;margin:36px 0 16px}
+.set{background:var(--card);border-radius:var(--r-lg);display:flex;flex-direction:column;position:relative;min-width:0}
+.set__pics{display:grid;grid-template-columns:1fr;gap:3px;aspect-ratio:4/3;border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden;background:#f0f0f0}
+.sets--3 .set__pics{aspect-ratio:16/9}
+.set__pics.two{grid-template-columns:1.5fr 1fr}
 .set__pics img{width:100%;height:100%;object-fit:cover}
-.set__pics img:first-child{grid-row:1/3}
-.set__pics.two{grid-template-rows:1fr}
-.set__pics.two img:first-child{grid-row:auto}
-.set__body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
-.set__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.set__top h3{font-size:22px;line-height:28px}
-.set__top span{font-size:14px;color:var(--t2);white-space:nowrap}
+.set__body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.set__no{font-size:13px;line-height:18px;font-weight:600;color:var(--a)}
+.set__body h3{font-size:21px;line-height:27px;margin-top:-6px}
 .set__sub{font-size:14px;line-height:20px;color:var(--t2)}
-.set__slots{display:flex;flex-direction:column;gap:10px;flex:1}
-.set__slot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}
-.set__slot>span{font-size:13px;color:var(--t2)}
-.set__price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:14px}
-.set__price b{font-family:var(--head);font-size:28px;line-height:34px;color:var(--ink)}
+.set__comp{font-size:13px;line-height:19px;color:var(--ink);flex:1}
+.tier{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--page);border-radius:var(--r-md);padding:4px}
+.tier div{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:9px;line-height:18px}
+.tier small{font-size:12px;color:var(--t2)}
+.tier b{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.tier div.lo{background:#fff}
+.tier div.lo b{color:var(--a)}
+.set__price{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.set__price b{font-family:var(--head);font-size:26px;line-height:32px;color:var(--ink);white-space:nowrap}
 .set__price span{font-size:14px;color:var(--t2)}
 .set .btn{width:100%}
-.off{margin-top:16px;background:var(--card);border-radius:var(--r-lg);display:grid;grid-template-columns:300px 1fr auto;gap:28px;align-items:center;padding:16px 28px 16px 16px}
-.off img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
-.off__body{display:flex;flex-direction:column;gap:10px;min-width:0}
-.off__body h3{font-size:22px;line-height:28px}
-.off__comp{font-size:14px;line-height:20px;color:var(--ink)}
-.off__side{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:220px}
-.off__side b{font-family:var(--head);font-size:28px;line-height:34px;color:var(--ink)}
-.off__side b small{font-family:var(--font);font-size:14px;font-weight:400;color:var(--t2);margin-left:6px}
 
 .scen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.sc{background:var(--card);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:10px}
-.sc.main{box-shadow:0 0 0 2px var(--a)}
-.sc__ic{width:52px;height:52px;border-radius:14px;background:var(--a-t);color:var(--a);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
-.sc.main .sc__ic{background:var(--a);color:#fff}
+.sc{background:var(--card);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 2px transparent;transition:box-shadow .25s}
+.sc.on{box-shadow:0 0 0 2px var(--a)}
+.sc__ic{width:52px;height:52px;border-radius:14px;background:var(--a-t);color:var(--a);display:flex;align-items:center;justify-content:center;margin-bottom:4px;transition:background-color .25s,color .25s}
+.sc.on .sc__ic{background:var(--a);color:#fff}
 .sc h3{font-size:20px;line-height:26px}
 .sc p{font-size:14px;line-height:20px;color:var(--t2);flex:1}
 .sc__set{display:flex;flex-wrap:wrap;gap:6px}
@@ -151,32 +155,132 @@ h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);letter-spacing
 .sc__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:14px;margin-top:4px}
 .sc__foot b{font-weight:600;color:var(--ink)}
 .sc__foot b span{color:var(--a);font-size:20px}
-.sc__go{display:flex;align-items:center;gap:6px;color:var(--a);font-weight:500;font-size:15px;white-space:nowrap}
+.sc__go{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;margin-right:-14px;border-radius:var(--r-md);color:var(--a);font-weight:500;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
+.sc__go:hover{background:var(--a-t)}
+.sc.on .sc__go{background:var(--a);color:#fff;margin-right:0}
+
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ty{display:flex;flex-direction:column;padding:16px 16px 20px;border-radius:var(--r-lg);background:var(--card);box-shadow:var(--sh);cursor:pointer;text-align:left;transition:box-shadow .2s,transform .2s}
+.ty:hover{box-shadow:var(--sh-h);transform:translateY(-2px)}
+.ty:focus-visible{box-shadow:0 0 0 2px var(--a)}
+.ty img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-img);background:#E9E9EB}
+.ty b{display:block;margin-top:14px;font:700 19px/1.25 var(--head);color:var(--ink);transition:color .2s}
+.ty:hover b{color:var(--a)}
+.ty small{display:block;margin-top:6px;color:var(--t2);font-size:15px;line-height:20px}
+
+.cat__bar{margin-bottom:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{height:40px;padding:0 16px;border-radius:var(--pill);background:var(--card);border:1px solid var(--border);font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;transition:border-color .2s,background-color .2s,color .2s}
+.tabs button small{font-weight:500;color:var(--t2);margin-left:6px;font-size:13px}
+.tabs button:hover{border-color:var(--a)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button.on small{color:rgba(255,255,255,.6)}
+.cat__sort{flex:0 0 220px}
+.cat__sort .dd__list{left:auto;right:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.it{background:var(--card);border:1px solid var(--border);border-radius:var(--r-img);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.it:hover{box-shadow:var(--sh-h);border-color:transparent}
+.it__img{display:block;aspect-ratio:1;overflow:hidden;background:#f0f0f0}
+.it__img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.it:hover .it__img img{transform:scale(1.05)}
+.it__body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.it__name{font-size:15px;line-height:20px;font-weight:500;color:var(--ink);flex:1}
+.it__name:hover{color:var(--a)}
+.it__w{font-size:13px;line-height:18px;color:var(--t2)}
+.it__row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.it__price{font-weight:600;color:var(--a);white-space:nowrap}
+.it__cart{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:var(--r-sm);background:var(--a-t);color:var(--a);font-size:14px;font-weight:500;white-space:nowrap;transition:background-color .2s,color .2s}
+.it__cart:hover{background:var(--a);color:#fff}
+.it__cart.on{background:var(--ok);color:#fff}
+.cat__more{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:24px;flex-wrap:wrap}
+.cat__link{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:var(--t2)}
+.cat__link:hover{color:var(--a)}
+
+.plus{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pl{background:var(--card);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh)}
+.pl__ic{width:52px;height:52px;border-radius:14px;background:var(--a-t);color:var(--a);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.pl h3{font-size:19px;line-height:25px}
+.pl p{font-size:15px;line-height:22px;color:var(--t2);flex:1}
+.pl__links{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--border)}
+.pl__links a{display:inline-flex;align-items:center;gap:6px;color:var(--a);font-weight:500;font-size:15px}
+.pl__links a:hover{color:var(--a-h)}
+
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.case{display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;background:var(--card);box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+.case:hover{box-shadow:var(--sh-h);transform:translateY(-2px)}
+.case img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.case__body{display:flex;flex-direction:column;gap:8px;padding:18px 24px 22px;flex:1}
+.case__tags{display:flex;flex-wrap:wrap;gap:6px}
+.case__tags span{background:var(--page);border-radius:var(--pill);padding:3px 10px;font-size:13px;color:var(--ink)}
+.case b{font:700 18px/1.3 var(--head);color:var(--ink);transition:color .2s;flex:1}
+.case:hover b{color:var(--a)}
+.case small{font-size:14px;color:var(--t2)}
+.cases__all{display:flex;justify-content:center;margin-top:24px}
+
+.faq{display:flex;flex-direction:column;gap:8px;max-width:860px}
+.faq details{border-radius:var(--r-lg);background:var(--card);box-shadow:var(--sh)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;list-style:none;cursor:pointer;font-weight:600;font-size:17px;line-height:1.4;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:0 0 auto;color:var(--a);transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq p{padding:0 24px 20px;color:var(--t2);font-size:16px;line-height:1.5}
+
+#zayavka{padding-bottom:64px}
+.form{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:28px;background:var(--card);box-shadow:0 24px 60px rgba(49,45,43,.1)}
+.form__head{display:flex;flex-direction:column;justify-content:center;padding:48px 44px;border-radius:28px 0 0 28px;background:radial-gradient(120% 100% at 0% 0%,#5a2a17 0%,#211a17 72%);color:#fff}
+.form__head .h2{font-size:clamp(30px,2.8vw,42px);line-height:1.12;color:#fff;margin:0}
+.form__head p{margin-top:14px;color:rgba(255,255,255,.74);font-size:18px;line-height:1.45}
+.form__main{display:flex;flex-direction:column}
+.form__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:44px 44px 0}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fld>span{font-size:14px;font-weight:500;color:var(--ink)}
+.fld--wide{grid-column:1/-1}
+.fld input,.fld textarea{width:100%;padding:0 18px;border:1.5px solid transparent;border-radius:14px;background:var(--page);font-size:16px;color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
+.fld input{height:54px}
+.fld textarea{min-height:120px;padding:15px 18px;resize:vertical;line-height:1.45}
+.fld input::placeholder,.fld textarea::placeholder{color:rgba(49,45,43,.35)}
+.fld input:focus,.fld textarea:focus{border-color:var(--a);background:#fff;box-shadow:0 0 0 4px var(--a-t)}
+.fld input.bad{border-color:#e5484d;background:#fff}
+.form__cta{padding:28px 44px 44px}
+.form__cta .btn{height:54px;min-width:220px}
+.form__ok{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:44px;min-height:100%;font-size:18px;line-height:1.5;color:var(--ink)}
+.form__ok b{font:700 26px/1.25 var(--head);color:var(--ink)}
+.form__ok span{color:var(--t2)}
+
+.seo{padding:8px 0 64px}
+.seo__box{position:relative;padding-top:40px;border-top:1px solid var(--border)}
+.seo__text{max-width:860px;max-height:260px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.seo.open .seo__text{max-height:none;-webkit-mask-image:none;mask-image:none}
+.seo h2{margin:0 0 18px;font-size:clamp(22px,2vw,28px);line-height:1.2}
+.seo h3{margin:0 0 8px;font:600 16px/1.35 var(--font);color:var(--ink)}
+.seo p{margin:0 0 22px;font-size:15px;line-height:1.6;color:var(--t2)}
+.seo__more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--a);font-weight:500}
+.seo__more svg{transition:transform .2s}
+.seo.open .seo__more svg{transform:rotate(180deg)}
 
 @media (max-width:1100px){
-  .sets,.scen{grid-template-columns:1fr 1fr}
+  .sets--4,.sets--3,.scen{grid-template-columns:1fr 1fr}
+  .perks{grid-template-columns:1fr 1fr}
   .pv__row{grid-template-columns:1fr 1fr 1fr 40px}
-  .off{grid-template-columns:220px 1fr}
-  .off__side{grid-column:1/-1}
+  .types,.grid{grid-template-columns:repeat(3,1fr)}
+  .plus{grid-template-columns:1fr 1fr}
 }
 @media (max-width:767px){
-  .hdr__row{height:60px;gap:12px}
+  .top{display:none}
+  .hdr__row{height:60px;gap:8px}
   .hdr__logo img{height:32px}
-  .hdr__search,.hdr__phone{display:none}
-  .hdr__right{gap:8px}
-  .hdr__ic{width:40px;height:40px}
-  .lane__row{gap:20px;font-size:13px}
+  .hdr__search,.hdr__phone,.hdr__ic--d{display:none}
+  .hdr__row .hdr__ic:first-of-type{margin-left:auto}
+  .tnav__row{gap:18px;font-size:14px}
   .crumbs{padding-top:12px}
-  .hero{padding:12px 0 28px}
+  .hero{padding:10px 0 28px}
   .hero__grid{grid-template-columns:1fr;gap:12px}
   .hero__text{padding:24px 18px}
-  .hero__photo{min-height:0;aspect-ratio:4/3}
+  .hero__photo{aspect-ratio:4/3}
   .eyebrow{font-size:11px;padding:5px 12px;margin-bottom:14px}
   .hero h1{font-size:28px;line-height:35px}
-  .hero__lead{font-size:16px;line-height:24px;margin-bottom:18px}
+  .hero__lead{font-size:16px;line-height:24px;margin-bottom:16px}
   .hero__price b{font-size:28px;line-height:34px}
-  .hero__sum{padding:14px;gap:10px}
-  .hero__sum-r{font-size:20px}
   .hero__actions .btn{flex:1;padding:0 14px}
   .badge{left:0;right:0;bottom:12px;padding:0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .badge::-webkit-scrollbar{display:none}
@@ -185,39 +289,71 @@ h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);letter-spacing
   .sec{padding:28px 0}
   .h2{font-size:24px;line-height:30px}
   .head-row{margin-bottom:18px}
+  .head-row--flex{display:block}
   .pv{padding:4px 14px 16px}
-  .pv__row{grid-template-columns:1fr 1fr;gap:10px;padding:16px 0}
-  .pv__f--set,.pv__f--dl{grid-column:1/-1}
-  .pv__row{position:relative}
-  .pv__f--set,.pv__f--dl{order:2}
+  .pv__row{grid-template-columns:1fr 1fr;gap:10px;padding:16px 0;position:relative}
+  .pv__f--set,.pv__f--dl{grid-column:1/-1;order:2}
   .pv__sum{justify-content:flex-end;align-self:end;font-size:17px}
   .pv__del{position:absolute;top:10px;right:-8px;height:32px}
   .pv__add{width:100%;justify-content:center}
   .pv__foot{grid-template-columns:1fr;gap:16px}
   .pv__foot .btn{width:100%}
   .pv__tot .big b{font-size:24px}
-  .sets,.scen{grid-template-columns:1fr;gap:12px}
+  .sets--4,.sets--3,.scen{grid-template-columns:1fr;gap:12px}
   .set__body{padding:16px}
-  .off{grid-template-columns:1fr;padding:12px;gap:14px}
-  .off__body,.off__side{padding:0 4px 4px}
-  .off__side{min-width:0}
+  .perks{gap:8px}
+  .perks>div{padding:10px 12px;font-size:13px;line-height:17px;gap:10px;border-radius:16px}
+  .perks__ic{width:34px;height:34px;border-radius:10px}
+  .sets__h{font-size:20px;line-height:26px;margin:24px 0 12px}
   .sc{padding:18px}
+  .types{grid-template-columns:1fr 1fr;gap:10px}
+  .ty{padding:10px 10px 14px}
+  .ty b{margin-top:10px;font-size:16px}
+  .ty small{font-size:13px;line-height:18px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -15px;padding:0 15px 2px;scrollbar-width:none;width:calc(100% + 30px)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto}
+  .cat__sort{flex:none;width:100%;margin-top:14px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .it__body{padding:10px 12px 12px}
+  .it__name{font-size:14px;line-height:19px}
+  .it__row{flex-direction:column;align-items:stretch;gap:8px}
+  .it__cart{justify-content:center}
+  .plus{grid-template-columns:1fr;gap:12px}
+  .pl{padding:20px}
+  .cases{display:flex;gap:12px;margin:0 -15px;padding:2px 15px 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 15px;scrollbar-width:none}
+  .cases::-webkit-scrollbar{display:none}
+  .case{flex:0 0 82%;min-width:0;scroll-snap-align:start}
+  .case__body{padding:16px 18px 18px}
+  .case b{font-size:16px}
+  .faq summary{padding:18px 20px;font-size:16px}
+  .faq p{padding:0 20px 18px;font-size:15px}
+  .form{grid-template-columns:1fr;border-radius:var(--r-lg)}
+  .form__head{padding:28px 20px;border-radius:var(--r-lg) var(--r-lg) 0 0}
+  .form__head p{font-size:16px}
+  .form__grid{grid-template-columns:1fr;padding:24px 20px 0}
+  .form__cta{padding:20px 20px 24px}
+  .form__cta .btn{width:100%}
+  .form__ok{padding:28px 20px}
+  .seo__box{padding-top:28px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ty,.case,.it__img img{transition:none}}
 </style>
 </head>
 <body>
 
 <header class="hdr">
+  <div class="top"><div class="wrap top__row"><span>Шатры</span><span>Мебель</span><span>Обогреватели</span><span>Фан-казино</span><span>Фотозоны</span><span class="on">Кейтеринг</span><span>Игровые</span><span>Мастер-классы</span><span>Тимбилдинг</span></div></div>
   <div class="wrap hdr__row">
     <a class="hdr__logo" href="#"><img src="https://arenda-attrakcionov.ru/logo-hdr26.svg" alt="Аренда Плюс"></a>
-    <div class="hdr__search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Поиск по каталогу</div>
-    <div class="hdr__right">
-      <span class="hdr__phone">+7 (495) 256-40-47</span>
-      <span class="hdr__ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg></span>
-      <span class="hdr__ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
-    </div>
+    <div class="hdr__search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Что нужно на мероприятие?</div>
+    <span class="hdr__ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg></span>
+    <span class="hdr__ic hdr__ic--d"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span>
+    <span class="hdr__ic hdr__ic--d"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 4-18 7.5 6.5 2L12 20l3-5 6-11Z"/><path d="m9.5 13.5 5.5-4"/></svg></span>
+    <a class="hdr__phone" href="tel:+74952564047">8 (495) 256-40-47</a>
+    <span class="hdr__ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
   </div>
-  <div class="lane"><div class="wrap lane__row"><span>Шатры</span><span>Мебель</span><span>Обогреватели</span><span>Фан-казино</span><span>Фотозоны</span><span class="on">Кейтеринг</span><span>Игровые</span><span>Мастер-классы</span><span>Тимбилдинг</span><span>Выставочные стенды</span></div></div>
+  <div class="tnav"><div class="wrap tnav__row"><span>Фуршет</span><span>Гастростанции</span><span>Выездной бар</span><span>Кэнди-бар</span><span>Барбекю</span><span>Стрит-фуд</span><span>Фудтраки</span><span class="on">Обеды</span><span>Полевая кухня</span><span>Кальяны</span><span>Мороженое</span></div></div>
 </header>
 
 <div class="wrap crumbs">Главная · Кейтеринг · Питание для персонала</div>
@@ -227,21 +363,15 @@ h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);letter-spacing
     <div class="hero__text">
       <span class="eyebrow">Смена и съёмка · кормим круглосуточно</span>
       <h1>Комплексные обеды <em>с&nbsp;доставкой</em> для&nbsp;сотрудников</h1>
-      <p class="hero__lead">Привезём несколько раз за сутки — ночью, утром, днём и вечером. Горячее с салатом, сэндвичи, завтраки и морс.</p>
-      <div class="hero__price"><b data-min>от 245 ₽</b><span>на человека</span></div>
-      <div class="hero__sum">
-        <div class="hero__sum-l"><b data-hs-a></b><span data-hs-b></span></div>
-        <div class="hero__sum-r" data-hs-sum></div>
-      </div>
+      <p class="hero__lead">Привезём несколько раз за сутки — ночью, утром, днём и вечером. Комплексные обеды и ланчи в индивидуальной упаковке, заказ от 20 персон.</p>
+      <div class="hero__price"><b data-min>от 220 ₽</b><span>на персону</span></div>
       <div class="hero__actions">
         <a class="btn btn--p" href="#privozy">Рассчитать привозы</a>
-        <a class="btn btn--g" href="#">Оставить заявку</a>
+        <a class="btn btn--g" href="#zayavka">Оставить заявку</a>
       </div>
     </div>
     <div class="hero__photo">
-      <img src="https://arenda-attrakcionov.ru/images/upload/shashlyk-kurinyj-s-ovoshhami-gril-dlya-personala-3.jpg" alt="Шашлык куриный с овощами гриль">
-      <img src="https://arenda-attrakcionov.ru/images/upload/blinchiki-s-vetchinoj-i-syrom-dlya-personala-2.jpg" alt="Блинчики с ветчиной и сыром">
-      <img src="https://arenda-attrakcionov.ru/images/upload/sendvich-cezar-dlya-personala-3.jpg" alt="Сэндвич «Цезарь»">
+      <img src="hero.jpg" alt="Обед в индивидуальной упаковке с морсом" width="1536" height="1024">
       <div class="badge" data-chips></div>
     </div>
   </div>
@@ -258,7 +388,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);letter-spacing
       <button type="button" class="pv__add" data-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Добавить привоз</button>
       <div class="pv__foot">
         <div class="pv__tot" data-tot></div>
-        <a class="btn btn--p" href="#">Отправить заявку</a>
+        <a class="btn btn--p" href="#zayavka" data-pv-send>Отправить заявку</a>
       </div>
     </div>
   </div>
@@ -267,15 +397,22 @@ h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);letter-spacing
 <section class="sec" id="sets" style="padding-top:0">
   <div class="wrap">
     <div class="head-row">
-      <h2 class="h2">Наборы на человека</h2>
-      <p class="lead">Позиции и цены — из каталога, цена набора считается от выбранных блюд.</p>
+      <h2 class="h2">Комплексные обеды и ланчи</h2>
+      <p class="lead">Цена за персону зависит от числа гостей: чем больше заказ, тем ниже цена.</p>
     </div>
-    <div class="sets" data-sets></div>
-    <div class="off" data-off></div>
+    <div class="perks">
+      <div><span class="perks__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4.6"/></svg></span>Заказ от 20 персон</div>
+      <div><span class="perks__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>Индивидуальная упаковка</div>
+      <div><span class="perks__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 7V5M10 5h4"/><path d="M4 20h16"/></svg></span>Разнообразное меню</div>
+      <div><span class="perks__ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".8" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".8" fill="currentColor"/></svg></span>Чем больше заказ — тем выгоднее цена</div>
+    </div>
+    <div class="sets sets--4" data-cpx></div>
+    <h3 class="sets__h">Ланчи</h3>
+    <div class="sets sets--3" data-lunch></div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec" id="zadachi" style="padding-top:0">
   <div class="wrap">
     <div class="head-row">
       <h2 class="h2">Под вашу задачу</h2>
@@ -285,172 +422,479 @@ h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);letter-spacing
   </div>
 </section>
 
+<section class="sec" id="tipy" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="h2">Что привозим</h2>
+      <p class="lead">Обеды, супы, горячее, салаты, сэндвичи, завтраки и напитки.</p>
+    </div>
+    <div class="types" data-types></div>
+  </div>
+</section>
+
+<section class="sec" id="katalog" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row head-row--flex">
+      <div>
+        <h2 class="h2">Каталог поштучно</h2>
+        <p class="lead">Все блюда раздела «Питание для персонала» — цена за порцию на одного человека.</p>
+      </div>
+      <div class="cat__sort" data-sort></div>
+    </div>
+    <div class="cat__bar"><div class="tabs" data-tabs></div></div>
+    <div class="grid" data-grid></div>
+    <div class="cat__more">
+      <button type="button" class="btn btn--g" data-more>Показать ещё</button>
+      <a class="cat__link" href="https://arenda-attrakcionov.ru/pitanie-dlya-personala/" target="_blank" rel="noopener" data-catlink>Раздел в каталоге<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plyusy" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="h2">Почему с нами удобно</h2>
+      <p class="lead">Еда, доставка, разогрев, мебель и официанты — у одного подрядчика.</p>
+    </div>
+    <div class="plus">
+      <div class="pl">
+        <span class="pl__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <h3>Безнал с НДС</h3>
+        <p>Работаем по договору: счёт в день заявки, оплата после мероприятия. Акты и счета-фактуры, ЭДО «Диадок».</p>
+        <div class="pl__links"><a href="https://arenda-attrakcionov.ru/oplata-i-dostavka/" target="_blank" rel="noopener">Оплата и доставка</a></div>
+      </div>
+      <div class="pl">
+        <span class="pl__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>Привозы по расписанию</h3>
+        <p>Ночью, утром, днём и вечером — на каждый привоз своё время, число людей и набор. Работаем круглосуточно, без выходных.</p>
+        <div class="pl__links"><a href="#privozy">Рассчитать привозы</a></div>
+      </div>
+      <div class="pl">
+        <span class="pl__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M5 14a7 7 0 0 1 14 0M12 5V3M8 9.5c0-1 1-1.5 1-2.5M12 9.5c0-1 1-1.5 1-2.5M16 9.5c0-1 1-1.5 1-2.5"/></svg></span>
+        <h3>Разогрев на месте</h3>
+        <p>Мармиты и гастроёмкости, микроволновки и печи из нашего каталога — добавим в тот же заказ.</p>
+        <div class="pl__links"><a href="https://arenda-attrakcionov.ru/marmity-i-gastroemkosti/" target="_blank" rel="noopener">Мармиты и гастроёмкости</a><a href="https://arenda-attrakcionov.ru/teplovoe-oborudovanie/" target="_blank" rel="noopener">Тепловое оборудование</a></div>
+      </div>
+      <div class="pl">
+        <span class="pl__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M5 9v11M19 9v11M3 14h4M17 14h4"/><circle cx="12" cy="4.5" r="1.5"/></svg></span>
+        <h3>Под ключ</h3>
+        <p>Столы с лавками, официанты и повар — если нужно накрыть и обслужить на месте.</p>
+        <div class="pl__links"><a href="https://arenda-attrakcionov.ru/arenda-mebeli/" target="_blank" rel="noopener">Мебель</a><a href="https://arenda-attrakcionov.ru/oficianty-na-bankety/" target="_blank" rel="noopener">Официанты</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kejsy" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="h2">Кормили на наших проектах</h2>
+      <p class="lead">Кейсы Аренды Плюс с кейтерингом и полевой кухней.</p>
+    </div>
+    <div class="cases">
+      <a class="case" href="https://arenda-attrakcionov.ru/cases/den-zashchitnika-otechestva-dlya-biznes-centra-nordstar/" target="_blank" rel="noopener"><img src="https://arenda-attrakcionov.ru/images/upload/keys-23-feb-nordstar-foto-5.jpg" alt="" loading="lazy"><div class="case__body"><div class="case__tags"><span>Полевая кухня</span><span>23 февраля</span></div><b>День защитника Отечества для бизнес-центра «NordStar»</b><small>400 человек</small></div></a>
+      <a class="case" href="https://arenda-attrakcionov.ru/cases/organizaciya-premialnogo-keyteringa-na-otkrytoy-ploshchadke/" target="_blank" rel="noopener"><img src="https://arenda-attrakcionov.ru/images/upload/organizaciya-premialnogo-keyteringa-na-otkrytoy-ploshchadke-ava.jpg" alt="" loading="lazy"><div class="case__body"><div class="case__tags"><span>Кейтеринг</span><span>Мармиты и гастроёмкости</span></div><b>Организация премиального кейтеринга на&nbsp;открытой площадке</b><small>180 человек</small></div></a>
+      <a class="case" href="https://arenda-attrakcionov.ru/cases/korporativ-v-dachnoj-tematike/" target="_blank" rel="noopener"><img src="https://arenda-attrakcionov.ru/images/upload/dacha-korpor-keys-1.jpg" alt="" loading="lazy"><div class="case__body"><div class="case__tags"><span>Кейтеринг</span><span>На корпоратив</span></div><b>От барбекю до авторских баров: корпоратив в&nbsp;стиле загородного отдыха</b><small>210 человек</small></div></a>
+      <a class="case" href="https://arenda-attrakcionov.ru/cases/razrabotka-koncepcii-i-organizaciya-festivalnoy-strit-fud-zony-s-fudtrakami/" target="_blank" rel="noopener"><img src="https://arenda-attrakcionov.ru/images/upload/razrabotka-koncepcii-i-organizaciya-festivalnoy-strit-fud-zony-s-fudtrakami-ava.jpg" alt="" loading="lazy"><div class="case__body"><div class="case__tags"><span>Фудтраки</span><span>Стрит-фуд</span></div><b>Фестивальная стрит-фуд зона с&nbsp;фудтраками</b><small>300 человек</small></div></a>
+      <a class="case" href="https://arenda-attrakcionov.ru/cases/organizaciya-premialnogo-fursheta-na-prirode/" target="_blank" rel="noopener"><img src="https://arenda-attrakcionov.ru/images/upload/organizaciya-premialnogo-fursheta-na-prirode-ava.jpg" alt="" loading="lazy"><div class="case__body"><div class="case__tags"><span>Кейтеринг</span><span>Фуршетное меню</span></div><b>Организация премиального фуршета на&nbsp;природе</b><small>250 человек</small></div></a>
+      <a class="case" href="https://arenda-attrakcionov.ru/cases/novogodnyaya-skazka-so-vkusom-organizaciya-prazdnichnogo-kejteringa/" target="_blank" rel="noopener"><img src="https://arenda-attrakcionov.ru/images/upload/novogodnee-ng-keitering-new-foto-1.jpg" alt="" loading="lazy"><div class="case__body"><div class="case__tags"><span>Кейтеринг</span><span>Новый год</span></div><b>Новогодняя сказка со&nbsp;вкусом: организация праздничного кейтеринга</b><small>100 человек</small></div></a>
+    </div>
+    <div class="cases__all"><a class="btn btn--g" href="https://arenda-attrakcionov.ru/cases/" target="_blank" rel="noopener">Все кейсы</a></div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row"><h2 class="h2">Частые вопросы</h2></div>
+    <div class="faq">
+      <details><summary>Какой минимальный заказ?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Комплексные обеды и ланчи — от 20 персон. Чем больше заказ, тем ниже цена за персону: цены для 20, 30, 50 и 100 человек указаны у каждого набора. Минимальная сумма заказа блюд поштучно рассчитывается индивидуально.</p></details>
+      <details><summary>За сколько дней нужно заказывать?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Рекомендуем оформлять заказ за 3–5 рабочих дней: так шире выбор меню и проще логистика. В срочных случаях возможна быстрая организация.</p></details>
+      <details><summary>Сколько стоит доставка?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Доставка в специализированных рефрижераторах — от 4 500 ₽, рассчитывается индивидуально от объёма. Бесплатно при заказе от 56 000 ₽.</p></details>
+      <details><summary>Как везёте еду?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>В специализированных рефрижераторах. Каждая порция — в индивидуальной упаковке.</p></details>
+      <details><summary>Можно несколько привозов в сутки?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Да, работаем круглосуточно. У каждого привоза своё время, число людей и набор — доставка считается на каждый привоз отдельно.</p></details>
+      <details><summary>Можно разогреть еду на месте?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Да. В тот же заказ можно добавить мармиты и гастроёмкости, микроволновки или печи из нашего каталога, а также повара.</p></details>
+      <details><summary>Можно заказать с обслуживанием?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Да, дополнительно предоставим официантов, сервировку, посуду и мебель — например, столы с лавками. Эти услуги рассчитываются индивидуально.</p></details>
+      <details><summary>Работаете с юрлицами по безналу?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><p>Да. Работаем по договору: счёт выставим в день заявки, оплату принимаем после мероприятия. Безнал с НДС, акты и счета-фактуры, обмен документами через ЭДО «Диадок».</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="zayavka" style="padding-top:0">
+  <div class="wrap">
+    <div class="form">
+      <div class="form__head">
+        <h2 class="h2">Рассчитаем питание для ваших сотрудников</h2>
+        <p>Перезвоним, уточним график привозов и&nbsp;пришлём смету</p>
+      </div>
+      <div class="form__main" data-form>
+        <div class="form__grid">
+          <label class="fld"><span>Имя</span><input type="text" name="name" autocomplete="name"></label>
+          <label class="fld"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" data-phone></label>
+          <label class="fld fld--wide"><span>Комментарий</span><textarea name="text" rows="4" placeholder="Адрес, сколько человек, во сколько привозить" data-comment></textarea></label>
+        </div>
+        <div class="form__cta"><button class="btn btn--p" type="button" data-send>Отправить заявку</button></div>
+      </div>
+      <div class="form__ok" data-ok hidden><b>Заявка отправлена</b><span>Спасибо! Скоро перезвоним.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="seo" data-seo>
+  <div class="wrap">
+    <div class="seo__box">
+      <div class="seo__text">
+        <h2>Комплексные обеды с&nbsp;доставкой для&nbsp;сотрудников в&nbsp;Москве</h2>
+        <p>Аренда Плюс организует питание для сотрудников офиса, стройки, склада, съёмочной площадки и персонала мероприятий. Четыре комплексных обеда — от второго блюда с гарниром до полного комплекса с супом, салатом, компотом и пирожком — и три ланча с напитком, пирожком или сэндвичем. У каждого комплексного обеда 10 вариантов меню. Заказ от 20 персон, каждая порция — в индивидуальной упаковке.</p>
+        <h3>Цены на комплексные обеды</h3>
+        <p>Чем больше заказ, тем ниже цена за персону. Домашний обед — от 300 до 390 ₽, сытный обед из супа и второго — от 420 до 520 ₽, комплексный обед из супа, второго и салата — от 500 до 650 ₽, полный комплекс — от 650 до 790 ₽, ланчи — от 220 ₽. Цена зависит от числа человек: 20, 30, 50 или 100 и больше. Кроме наборов, в каталоге 59 блюд поштучно: супы, вторые блюда, салаты, сэндвичи и завтраки.</p>
+        <h3>Доставка обедов в офис</h3>
+        <p>Для офиса удобен комплексный обед из супа, второго и салата: 10 вариантов меню хватает на две рабочие недели без повторов. Заказ лучше оформить за 3–5 рабочих дней, в срочных случаях возможна быстрая организация. Доставка в специализированных рефрижераторах — от 4 500 ₽, рассчитывается индивидуально от объёма, при заказе от 56 000 ₽ — бесплатно.</p>
+        <h3>Питание для рабочих и сменного персонала</h3>
+        <p>Для бригад и смен собираем несколько привозов за сутки — ночью, утром, днём и вечером. На каждый привоз задаются время, число людей и набор: комплексный обед или ланч. На месте можно поставить мармиты и гастроёмкости или тепловое оборудование для разогрева, столы с лавками, пригласить официантов или повара.</p>
+        <h3>Как заказать</h3>
+        <p>Соберите привозы на этой странице или оставьте заявку — менеджер уточнит график, меню и адрес и пришлёт смету. С юрлицами работаем по договору: безнал с НДС, оплата после мероприятия, акты и счета-фактуры, обмен документами через ЭДО «Диадок».</p>
+      </div>
+      <button type="button" class="seo__more" data-seo-more><span>Читать далее</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
 <script>
 var IMG='https://arenda-attrakcionov.ru/images/upload/';
-var HOT=[
-  {n:'Паста карбонара',p:225,w:'300 г',i:'karbonara-pasta-dlya-personala-3.jpg'},
-  {n:'Котлета куриная с гречкой и томатным соусом',p:255,w:'300 г',i:'kotleta-kurinaya-s-grechkoj-i-tomatnym-sousom-dlya-personala-3.jpg'},
-  {n:'Котлета куриная с пюре',p:265,w:'300 г',i:'kotleta-kurinaya-s-pyure-dlya-personala-2.jpg'},
-  {n:'Шашлык куриный с овощами гриль',p:285,w:'300 г',i:'shashlyk-kurinyj-s-ovoshhami-gril-dlya-personala-3.jpg'},
-  {n:'Бифштекс из курицы с запечённым картофелем',p:265,w:'300 г',i:'bifshteks-iz-kuricy-s-zapechennym-kartofelem-dlya-personala-3.jpg'},
-  {n:'Фарфалле с курицей и соусом песто',p:255,w:'300 г',i:'farfale-s-kuricej-i-sousom-pesto-dlya-personala-1.jpg'},
-  {n:'Спагетти с курицей и грибным соусом',p:225,w:'300 г',i:'spagetti-s-kuricej-i-gribnym-sousom-dlya-personala-3.jpg'},
-  {n:'Спагетти с креветками',p:305,w:'300 г',i:'spagetti-s-krevetkami-dlya-personala-1.jpg'},
-  {n:'Феттучини с лососем и шпинатом',p:285,w:'300 г',i:'fetuchini-s-lososem-i-shpinatom-dlya-personala-1.jpg'}
+var GEN='https://arenda-attrakcionov.ru/images/generate/294_294_';
+var SITE='https://arenda-attrakcionov.ru/';
+var DR=['Компот 250 мл','Вода 500 мл'];
+var KX='Компот (250 мл) + Пирожок с капустой';
+var V3=[
+  'Харчо с говядиной (350 гр) + ВОК с курицей (300 гр) + Битые огурцы (150 гр)',
+  'Щи из свежей капусты (350 гр) + Картофель и бефстроганов (300 гр) + Салат «Витаминный» (150 гр)',
+  'Грибной крем-суп (350 гр) + Стейк из курицы (300 гр) + Салат из томатов с луком (150 гр)',
+  'Уха по-фински (350 гр) + Лосось с рисом (300 гр) + Салат из свежих овощей (150 гр)',
+  'Солянка сборная мясная (350 гр) + Пюре с котлетой (300 гр) + Салат из свеклы с сыром (150 гр)',
+  'Борщ со сметаной (350 гр) + Бифштекс куриный (300 гр) + Салат «Витаминный» (150 гр)',
+  'Куриный суп с грибами (350 гр) + Паста с креветками (300 гр) + Салат из свежих овощей (150 гр)',
+  'Борщ со сметаной (350 гр) + «Арабьята» с курицей (300 гр) + Салат из свежих овощей (150 гр)',
+  'Рассольник «Ленинградский» (350 гр) + Биточек из говядины с гречкой (300 гр) + Салат из огурцов и томатов (150 гр)',
+  'Куриный суп с лапшой (350 гр) + Спагетти со сливочно-грибным соусом (300 гр) + Салат из свежих овощей (150 гр)'
 ];
-var SALAD=[
-  {n:'Салат «Столичный» с курицей',p:195,w:'150 г',i:'salat-stolichnyj-s-kuricej-dlya-personala-2.jpg'},
-  {n:'Салат из огурцов и томатов',p:155,w:'150 г',i:'salat-ogurcy-i-tomaty-dlya-personala-2.jpg'}
-];
-var MORS=[
-  {n:'Морс «Лесные ягоды»',p:130,w:'200 мл',i:'mors-ava.jpg'},
-  {n:'Морс «Чёрная смородина»',p:150,w:'200 мл',i:'mors-ava.jpg'}
-];
-var SAND=[
-  {n:'Сэндвич «Цезарь»',p:185,w:'180 г',i:'sendvich-cezar-dlya-personala-3.jpg'},
-  {n:'Сэндвич с риетом из лосося',p:195,w:'',i:''}
-];
-var BRK=[
-  {n:'Блинчики с ветчиной и сыром',p:185,w:'220 г',i:'blinchiki-s-vetchinoj-i-syrom-dlya-personala-2.jpg'},
-  {n:'Каша овсяная с сухофруктами',p:115,w:'300 г',i:'kasha-ovsyanaya-s-suhofruktami-dlya-personala-2.jpg'}
-];
-var OFFICE=[
-  {n:'Обед с бефстроганов',p:480,w:'800 г',i:'ktg26/ktg26-105965.jpg',c:'Рассольник со сметаной, бефстроганов с запечённым картофелем, салат из огурцов и томатов'},
-  {n:'Обед с биточком из говядины',p:480,w:'800 г',i:'ktg26/ktg26-105966.jpg',c:'Щи из свежей капусты, биточек из говядины с гречкой, салат овощной'},
-  {n:'Обед с лососем и рисом',p:480,w:'800 г',i:'ktg26/ktg26-105971.jpg',c:'Уха по-фински, лосось с рисом в сливочном соусе, салат из свежих овощей'},
-  {n:'Обед с куриной котлетой',p:480,w:'800 г',i:'ktg26/ktg26-105969.jpg',c:'Солянка сборная мясная, куриная котлета с пюре, салат из свеклы с сыром'},
-  {n:'Борщ и паста карбонара',p:405,w:'650 г',i:'ktg26/ktg26-105993.jpg',c:'Борщ, паста карбонара'},
-  {n:'Солянка и фарфалле с курицей',p:405,w:'650 г',i:'ktg26/ktg26-105994.jpg',c:'Солянка, фарфалле с курицей'},
-  {n:'Куриный суп и котлета с гречкой',p:405,w:'650 г',i:'ktg26/ktg26-105995.jpg',c:'Куриный суп, куриная котлета с гречкой'}
-];
+var V4=V3.map(function(s,i){return (i===8?s.replace('Биточек из говядины с гречкой','Биточек из говядины'):s)+' + '+KX});
 var SETS=[
-  {name:'Горячее + салат + морс',short:'Горячее + салат',sub:'Горячее 300 г, салат 150 г, морс 200 мл.',slots:[['Горячее',HOT],['Салат',SALAD],['Морс',MORS]],sel:[3,0,0]},
-  {name:'На ходу',short:'На ходу',sub:'Сэндвич и морс 200 мл — удобно съесть между дублями.',slots:[['Сэндвич',SAND],['Морс',MORS]],sel:[0,0]},
-  {name:'Завтрак',short:'Завтрак',sub:'Блинчики или каша и морс 200 мл.',slots:[['Завтрак',BRK],['Морс',MORS]],sel:[0,0]},
-  {name:'Офисный обед с супом',short:'Обед с супом',slots:[['Обед',OFFICE]],sel:[0]}
+  {no:'Комплексный обед №1',name:'Домашний обед',sub:'Второе блюдо с гарниром, 300 г',pr:[390,350,330,300],sel:0,pics:['bifshteks-iz-kuricy-s-zapechennym-kartofelem-dlya-personala-3.jpg'],v:[
+    'ВОК с курицей (300 гр)',
+    'Картофель запечённый и бефстроганов (300 гр)',
+    'Стейк из курицы с овощами гриль (300 гр)',
+    'Лосось, рис со сливочным соусом и шпинатом (300 гр)',
+    'Пюре с куриной котлетой и соусом томатным (300 гр)',
+    'Бифштекс куриный с картофельным пюре (300 гр)',
+    'Паста с креветками (300 гр)',
+    'Соус томатный «Арабьята» с курицей и спагетти (300 гр)',
+    'Биточек из говядины с гречкой и томатным соусом (300 гр)',
+    'Спагетти со сливочно-грибным соусом и куриным филе (300 гр)']},
+  {no:'Комплексный обед №2',name:'Сытный обед',sub:'Суп 350 г + второе блюдо 300 г',pr:[520,470,450,420],sel:0,pics:['ktg26/ktg26-105993.jpg'],v:[
+    'Харчо с говядиной (350 гр) + ВОК с курицей (300 гр)',
+    'Щи из свежей капусты (350 гр) + Картофель запечённый и бефстроганов (300 гр)',
+    'Грибной крем-суп (350 гр) + Стейк из курицы с овощами гриль (300 гр)',
+    'Уха по-фински (350 гр) + Лосось, рис со сливочным соусом и шпинатом (300 гр)',
+    'Солянка сборная мясная (350 гр) + Пюре с куриной котлетой и соусом (300 гр)',
+    'Борщ со сметаной (350 гр) + Бифштекс куриный с картофельным пюре (300 гр)',
+    'Куриный суп с грибами (350 гр) + Паста с креветками (300 гр)',
+    'Борщ со сметаной (350 гр) + Соус «Арабьята» с курицей и спагетти (300 гр)',
+    'Рассольник «Ленинградский» (350 гр) + Биточек из говядины с гречкой (300 гр)',
+    'Куриный суп с лапшой (350 гр) + Спагетти со сливочно-грибным соусом (300 гр)']},
+  {no:'Комплексный обед №3',name:'Комплексный обед',sub:'Суп 350 г + второе 300 г + салат 150 г',pr:[650,590,560,500],sel:0,pics:['ktg26/ktg26-105965.jpg'],v:V3},
+  {no:'Комплексный обед №4',name:'Полный комплекс',sub:'Суп + второе + салат + компот 250 мл + пирожок с капустой',pr:[790,720,690,650],sel:0,pics:['ktg26/ktg26-105969.jpg','kompot-suhofruct-ava.jpg'],v:V4},
+  {no:'Ланч',name:'Ланч №1',sub:'Напиток на выбор: компот 250 мл или вода 500 мл + пирожок',pr:[280,260,240,220],sel:0,lunch:1,pics:['kompot-suhofruct-ava.jpg'],v:DR},
+  {no:'Ланч',name:'Ланч №2',sub:'Напиток на выбор: компот 250 мл или вода 500 мл + сэндвич',pr:[370,350,330,310],sel:0,lunch:1,pics:['sendvich-cezar-dlya-personala-3.jpg','kompot-suhofruct-ava.jpg'],v:DR},
+  {no:'Ланч',name:'Ланч №3',sub:'Напиток на выбор: компот 250 мл или вода 500 мл + сэндвич + яблоко',pr:[420,400,380,360],sel:0,lunch:1,pics:['sendvich-s-kuricej-i-bekonom-dlya-personala-1.jpg','kompot-suhofruct-ava.jpg'],v:DR}
 ];
+var TIERS=[20,30,50,100],MINP=20;
+function tier(n){return n>=100?3:n>=50?2:n>=30?1:0}
+function price(s,n){return s.pr[n==null?3:tier(n)]}
+function setName(s){return s.lunch?s.name:'№'+s.no.slice(-1)+' '+s.name}
 var PARTS=[['Ночь','01:00'],['Утро','06:00'],['День','13:00'],['Вечер','19:00']];
 var TIMES=[];for(var h=0;h<24;h++){TIMES.push((h<10?'0':'')+h+':00');TIMES.push((h<10?'0':'')+h+':30')}
-var DLV=11000,FREE=56000;
-function dlv(sum){return sum>=FREE?0:DLV}
-var ROWS=[{part:0,t:'01:00',n:40,set:0},{part:1,t:'06:00',n:60,set:2},{part:2,t:'13:00',n:100,set:0}];
+var DLV=4500,FREE=56000;
+var ROWS=[{part:0,t:'01:00',n:40,set:1},{part:1,t:'06:00',n:60,set:5},{part:2,t:'13:00',n:100,set:3}];
+var SCEN=-1;
 
-function rub(x){return x.toLocaleString('ru-RU').replace(/\s/g,' ')+' ₽'}
+var CAT=[
+[106059, "Ланч: Сэндвич «Цезарь» + питьевая вода", "sendvich-s-rietom-iz-lososya-dlya-personala", 200, "", "ktg26-106059.jpg", "snd"],
+[106053, "Сэндвич с сыром и ветчиной", "sendvich-s-syrom-i-vetchinoj-dlya-personala", 185, "180 г", "ktg26-106053.jpg", "snd"],
+[105964, "Комплексный обед со спагетти с куриным филе", "kompleksnyy-obed-so-spagetti-s-kurinym-file", 480, "800 г", "ktg26-105964.jpg", "o3"],
+[105965, "Комплексный обед с бефстроганов", "kompleksnyy-obed-s-befstroganov", 480, "800 г", "ktg26-105965.jpg", "o3"],
+[105966, "Комплексный обед с биточком из говядины", "kompleksnyy-obed-s-bitochkom-iz-govyadiny", 480, "800 г", "ktg26-105966.jpg", "o3"],
+[105967, "Комплексный обед с пастой с креветками", "kompleksnyy-obed-s-pastoy-s-krevetkami", 480, "800 г", "ktg26-105967.jpg", "o3"],
+[105968, "Комплексный обед с картофелем и бефстроганов", "kompleksnyy-obed-s-kartofelem-i-befstroganov", 480, "800 г", "ktg26-105968.jpg", "o3"],
+[105969, "Комплексный обед с куриной котлетой", "kompleksnyy-obed-s-kurinoy-kotletoy", 480, "800 г", "ktg26-105969.jpg", "o3"],
+[105971, "Комплексный обед с лососем и рисом", "kompleksnyy-obed-s-lososem-i-risom", 480, "800 г", "ktg26-105971.jpg", "o3"],
+[105993, "Борщ и Паста Карбонара", "borshh-i-pasta-karbonara", 405, "650 г", "ktg26-105993.jpg", "o2"],
+[105994, "Солянка и Фарфале с курицей", "solyanka-i-farfale-s-kuricej", 405, "650 г", "ktg26-105994.jpg", "o2"],
+[105995, "Куриный суп и Котлета куриная с гречкой", "kurinyj-sup-i-kotleta-kurinaya-s-grechkoj", 405, "650 г", "ktg26-105995.jpg", "o2"],
+[105996, "Борщ с говядиной", "borshh-s-govyadinoj-dlya-personala", 165, "350 г", "borshh-s-govyadinoj-dlya-personala-1.jpg", "sup"],
+[105997, "Крем-суп грибной", "krem-sup-gribnoj-dlya-personala", 195, "350 г", "krem-sup-gribnoj-dlya-personala-1.jpg", "sup"],
+[105998, "Суп Том ям с креветками", "sup-tom-yam-s-krevetkami-dlya-personala", 295, "350 г", "sup-tom-yam-s-krevetkami-dlya-personala-3.jpg", "sup"],
+[105999, "Суп куриный с лапшой", "sup-kurinyj-s-lapshoj-dlya-personala", 165, "350 г", "sup-kurinyj-s-lapshoj-dlya-personala-1.jpg", "sup"],
+[106000, "Солянка мясная", "solyanka-myasnaya-dlya-personala", 185, "350 г", "solyanka-myasnaya-dlya-personala-1.jpg", "sup"],
+[106001, "Уха по-фински", "uha-po-finski-dlya-personala", 185, "350 г", "uha-po-finski-dlya-personala-6.jpg", "sup"],
+[106002, "Фетучини с лососем и шпинатом", "fetuchini-s-lososem-i-shpinatom-dlya-personala", 285, "300 г", "fetuchini-s-lososem-i-shpinatom-dlya-personala-1.jpg", "hot"],
+[106003, "Лосось с картофельным пюре", "losos-s-kartofelnym-pyure-dlya-personala", 325, "300 г", "losos-s-kartofelnym-pyure-dlya-personala-ava.jpg", "hot"],
+[106004, "Лосось с рисом", "losos-s-risom-dlya-personala", 335, "300 г", "losos-risom-dlya-personala-new-ava.jpg", "hot"],
+[106005, "Паста карбонара", "pasta-karbonara-dlya-personala", 225, "300 г", "karbonara-pasta-dlya-personala-3.jpg", "hot"],
+[106006, "Спагетти с курицей и грибным соусом", "spagetti-s-kuricej-i-gribnym-sousom-dlya-personala", 225, "300 г", "spagetti-s-kuricej-i-gribnym-sousom-dlya-personala-3.jpg", "hot"],
+[106007, "Лосось с овощами гриль", "losos-s-ovoshhami-gril-dlya-personala", 295, "300 г", "losos-s-ovoshhami-gril-dlya-personala-1.jpg", "hot"],
+[106008, "Стейк из курицы с овощами гриль", "stejk-iz-kuricy-s-ovoshhami-gril-dlya-personala", 355, "300 г", "stejk-iz-kuricy-s-ovoshhami-gril-dlya-personala-3.jpg", "hot"],
+[106009, "Фарфале с курицей и соусом песто", "farfale-s-kuricej-i-sousom-pesto-dlya-personala", 255, "300 г", "farfale-s-kuricej-i-sousom-pesto-dlya-personala-1.jpg", "hot"],
+[106010, "Котлета куриная с пюре", "kotleta-kurinaya-s-pyure-dlya-personala", 265, "300 г", "kotleta-kurinaya-s-pyure-dlya-personala-2.jpg", "hot"],
+[106011, "Спагетти с креветками", "spagetti-s-krevetkami-dlya-personala", 305, "300 г", "spagetti-s-krevetkami-dlya-personala-1.jpg", "hot"],
+[106012, "Шашлык куриный с овощами гриль", "shashlyk-kurinyj-s-ovoshhami-gril-dlya-personala", 285, "300 г", "shashlyk-kurinyj-s-ovoshhami-gril-dlya-personala-3.jpg", "hot"],
+[106013, "Котлета куриная с гречкой и томатным соусом", "kotleta-kurinaya-s-grechkoj-i-tomatnym-sousom-dlya-personala", 255, "300 г", "kotleta-kurinaya-s-grechkoj-i-tomatnym-sousom-dlya-personala-3.jpg", "hot"],
+[106014, "Бифштекс из курицы с запечённым картофелем", "bifshteks-iz-kuricy-s-zapechennym-kartofelem-dlya-personala", 265, "300 г", "bifshteks-iz-kuricy-s-zapechennym-kartofelem-dlya-personala-3.jpg", "hot"],
+[106015, "Салат «Цезарь с курицей»", "salat-cezar-s-kuricej-dlya-personala", 225, "150 г", "salat-cezar-s-kuricej-dlya-personala-3.jpg", "sal"],
+[106016, "Салат «Винегрет»", "salat-vinegret-dlya-personala", 155, "150 г", "salat-vinegret-dlya-personala-2.jpg", "sal"],
+[106017, "Салат «Витаминный»", "salat-vitaminnyj-dlya-personala", 155, "150 г", "salat-vitaminnyj-dlya-personala-3.jpg", "sal"],
+[106018, "Салат «Огурцы и томаты»", "salat-ogurcy-i-tomaty-dlya-personala", 155, "150 г", "salat-ogurcy-i-tomaty-dlya-personala-2.jpg", "sal"],
+[106019, "Салат «Томаты с луком»", "salat-tomaty-s-lukom-dlya-personala", 155, "150 г", "salat-tomaty-s-lukom-dlya-personala-3.jpg", "sal"],
+[106020, "Салат «Свекла с брынзой»", "salat-svekla-s-brynzoj-dlya-personala", 155, "150 г", "salat-svekay-s-brynzoj-dlya-personala-1.jpg", "sal"],
+[106021, "Салат «Битые огурцы»", "salat-bitye-ogurcy-dlya-personala", 155, "150 г", "salat-bitye-ogurcy-dlya-personala-2.jpg", "sal"],
+[106022, "Салат «Греческий»", "salat-grecheskij-dlya-personala", 225, "150 г", "salat-grecheskij-dlya-personala-1.jpg", "sal"],
+[106023, "Салат «Столичный с курицей»", "salat-stolichnyj-s-kuricej-dlya-personala", 195, "150 г", "salat-stolichnyj-s-kuricej-dlya-personala-2.jpg", "sal"],
+[106024, "Салат «Свекла, руккола и фета»", "salat-svekla-rukkola-i-feta-dlya-personala", 225, "150 г", "salat-svekla-rukkola-i-feta-dlya-personala-3.jpg", "sal"],
+[106025, "Салат «Цезарь с креветками»", "salat-cezar-s-krevetkami-dlya-personala", 265, "150 г", "salat-cezar-s-krevetkami-dlya-personala-3.jpg", "sal"],
+[106026, "Салат «Крабовый»", "salat-krabovyj-dlya-personala", 215, "150 г", "salat-krabovyj-dlya-personala-3.jpg", "sal"],
+[106042, "Рассольник «Ленинградский»", "rassolnik-leningradskij-dlya-personala", 185, "350 г", "rassolnik-leningradskij-dlya-personala-2.jpg", "sup"],
+[106043, "Щи из вежей капусты", "shhi-iz-vezhej-kapusty-dlya-personala", 185, "350 г", "shhi-iz-vezhej-kapusty-dlya-personala-1.jpg", "sup"],
+[106044, "Харчо с говядиной", "harcho-s-govyadinoj-dlya-personala", 205, "350 г", "harcho-s-govyadinoj-dlya-personala-1.jpg", "sup"],
+[106045, "Суп куриный с грибами", "sup-kurinyj-s-gribami-dlya-personala", 185, "350 г", "sup-kurinyj-s-gribami-dlya-personala-2.jpg", "sup"],
+[106046, "Блинчики с ветчиной и сыром", "blinchiki-s-vetchinoj-i-syrom-dlya-personala", 185, "220 г", "blinchiki-s-vetchinoj-i-syrom-dlya-personala-2.jpg", "brk"],
+[106049, "Блинчики с жульеном", "blinchiki-s-zhulenom-dlya-personala", 185, "230 г", "blinchiki-s-zhulenom-dlya-personala-1.jpg", "brk"],
+[106055, "Сэндвич с лососем", "sendvich-s-lososem-dlya-personala", 235, "180 г", "sendvich-s-lososem-dlya-personala-3.jpg", "snd"],
+[106050, "Каша овсяная с сухофруктами", "kasha-ovsyanaya-s-suhofruktami-dlya-personala", 115, "300 г", "kasha-ovsyanaya-s-suhofruktami-dlya-personala-2.jpg", "brk"],
+[106052, "Фритата с ветчиной и сыром", "fritata-s-vetchinoj-i-syrom-dlya-personala", 155, "200 г", "fritata-s-vetchinoj-i-syrom-dlya-personala-3.jpg", "brk"],
+[106054, "Сэндвич с курицей и беконом", "sendvich-s-kuricej-i-bekonom-dlya-personala", 185, "180 г", "sendvich-s-kuricej-i-bekonom-dlya-personala-1.jpg", "snd"],
+[106056, "Сэндвич с тунцом", "sendvich-s-tuncom-dlya-personala", 195, "180 г", "sendvich-s-tuncom-dlya-personala-1.jpg", "snd"],
+[106057, "Сэндвич «Цезарь»", "sendvich-cezar-dlya-personala", 185, "180 г", "sendvich-cezar-dlya-personala-3.jpg", "snd"],
+[106058, "Сэндвич с риетом из лосося", "sendvich-s-rietom-iz-lososya-dlya-personala", 195, "", "sendvich-s-rietom-iz-lososya-dlya-personala-2.jpg", "snd"],
+[107132, "Гранола с вишней", "granola-s-vishnej-dlya-personala", 390, "230 г", "granola-s-vishnej-pitanie-personala-new-foto-2_1.jpg", "brk"],
+[107133, "Гранола с маракуйей", "granola-s-marakujej-dlya-personala", 470, "230 г", "granola-s-marakujej-pitanie-personala-new-foto-2.jpg", "brk"],
+[107134, "Гранола с греческим йогуртом", "granola-s-grecheskim-jogurtom-dlya-personala", 350, "230 г", "granola-s-grecheskim-jogurtom-pitanie-personala-new-foto-2.jpg", "brk"],
+[105743, "Компот из сухофруктов", "kompot-iz-suhofruktov", 75, "200 мл", "kompot-suhofruct-ava.jpg", "drk"],
+[11758, "Чайная станция «Военная»", "chajnaya-stanciya-voennaya", 65, "200 мл", "ktg26-11758.jpg", "drk"],
+[17462, "Морс бар", "mors-bar", 15750, "", "mors-ava.jpg", "drk"]
+];
+var TYPES=[
+  {k:'o3',t:'Обеды из 3 блюд',i:IMG+'ktg26/ktg26-105965.jpg',u:'kompleksnye-obedy'},
+  {k:'o2',t:'Обеды из 2 блюд',i:IMG+'ktg26/ktg26-105993.jpg',u:'kompleksnye-obedy'},
+  {k:'sup',t:'Супы',i:IMG+'sup-kurinyj-s-lapshoj-dlya-personala-1.jpg',u:'pervye-blyuda'},
+  {k:'hot',t:'Вторые блюда',i:IMG+'bifshteks-iz-kuricy-s-zapechennym-kartofelem-dlya-personala-3.jpg',u:'vtorye-blyuda'},
+  {k:'sal',t:'Салаты',i:IMG+'salat-cezar-s-kuricej-dlya-personala-3.jpg',u:'salaty'},
+  {k:'snd',t:'Сэндвичи',i:IMG+'sendvich-s-kuricej-i-bekonom-dlya-personala-1.jpg',u:'zavtrak'},
+  {k:'brk',t:'Завтраки',i:IMG+'blinchiki-s-vetchinoj-i-syrom-dlya-personala-2.jpg',u:'zavtrak'},
+  {k:'drk',t:'Напитки',i:IMG+'mors-ava.jpg',u:''}
+];
+var FROM={11758:1,17462:1};
+var TAB='all',SORT=0,SHOW=12,PAGE=12,INCART={};
+var SORTS=['Сначала популярные','Сначала дешевле','Сначала дороже'];
+
+function rub(x){return x.toLocaleString('ru-RU').replace(/\s/g,' ')+' ₽'}
 function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<10||h>=20)?b:c)}
-function price(s){return s.slots.reduce(function(a,sl,k){return a+sl[1][s.sel[k]].p},0)}
-function range(s){var lo=0,hi=0;s.slots.forEach(function(sl){var ps=sl[1].map(function(o){return o.p});lo+=Math.min.apply(0,ps);hi+=Math.max.apply(0,ps)});return [lo,hi]}
 var CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 var ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+var CART='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>';
+var CHECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
 function dd(key,cur,opts){
   return '<div class="dd" data-dd="'+key+'"><button type="button" class="dd__btn"><span>'+cur+'</span>'+CHEV+'</button><div class="dd__list">'+
     opts.map(function(o,k){return '<button type="button" data-k="'+k+'"'+(o.on?' class="on"':'')+'><span>'+o.t+'</span>'+(o.s?'<small>'+o.s+'</small>':'')+'</button>'}).join('')+'</div></div>';
 }
+function plural2(n){return n+' '+plural(n,'привоз','привоза','привозов')}
 
 function renderRows(){
   var h='';
   ROWS.forEach(function(r,i){
-    var s=SETS[r.set],f=r.n*price(s);
+    var s=SETS[r.set],f=r.n*price(s,r.n);
     h+='<div class="pv__row">'+
       '<div class="pv__f"><span class="pv__num">Привоз '+(i+1)+'</span>'+dd('part:'+i,PARTS[r.part][0],PARTS.map(function(p,k){return {t:p[0],s:p[1],on:k===r.part}}))+'</div>'+
       '<div class="pv__f"><label>Время</label>'+dd('time:'+i,r.t,TIMES.map(function(t){return {t:t,on:t===r.t}}))+'</div>'+
       '<div class="pv__f"><label>Человек</label><div class="step"><button type="button" data-step="'+i+'" data-d="-5" aria-label="Меньше"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><input type="text" inputmode="numeric" value="'+r.n+'" data-n="'+i+'" aria-label="Человек"><button type="button" data-step="'+i+'" data-d="5" aria-label="Больше"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>'+
-      '<div class="pv__f pv__f--set"><label>Набор</label>'+dd('set:'+i,s.name+'<em>'+rub(price(s))+'</em>',SETS.map(function(x,k){return {t:x.name,s:rub(price(x)),on:k===r.set}}))+'</div>'+
-      '<div class="pv__f pv__f--dl"><label>Доставка до МКАД</label><div class="pv__dl">'+(f>=FREE?'<b class="free">бесплатно</b>':'<b>'+rub(DLV)+'</b><small>до бесплатной доставки осталось '+rub(FREE-f)+'</small>')+'</div></div>'+
+      '<div class="pv__f pv__f--set"><label>Набор</label>'+dd('set:'+i,setName(s)+'<em>'+rub(price(s,r.n))+'</em>',SETS.map(function(x,k){return {t:setName(x),s:rub(price(x,r.n)),on:k===r.set}}))+'</div>'+
+      '<div class="pv__f pv__f--dl"><label>Доставка в рефрижераторе</label><div class="pv__dl">'+(f<FREE?'<b>от '+rub(DLV)+'</b><small>до бесплатной доставки осталось '+rub(FREE-f)+'</small>':'<b class="free">бесплатно</b>')+'</div></div>'+
       '<div class="pv__sum">'+rub(f)+'</div>'+
       (ROWS.length>1?'<button type="button" class="pv__del" data-del="'+i+'" aria-label="Убрать привоз"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>':'<span></span>')+
     '</div>';
   });
   document.querySelector('[data-rows]').innerHTML=h;
   document.querySelector('[data-add]').style.display=ROWS.length>=6?'none':'';
-  var food=0,car=0,ppl=0;
-  ROWS.forEach(function(r){var f=r.n*price(SETS[r.set]);food+=f;car+=dlv(f);ppl+=r.n});
+  var food=0,paid=0,ppl=0;
+  ROWS.forEach(function(r){var f=r.n*price(SETS[r.set],r.n);food+=f;if(f<FREE)paid++;ppl+=r.n});
+  var car=paid*DLV;
   document.querySelector('[data-tot]').innerHTML=
-    '<div><span>Еда · '+ppl+' '+plural(ppl,'порция','порции','порций')+'</span><span>'+rub(food)+'</span></div>'+
-    '<div><span>Доставка до МКАД · '+ROWS.length+' '+plural(ROWS.length,'привоз','привоза','привозов')+'</span><span>'+(car?rub(car):'бесплатно')+'</span></div>'+
-    '<div class="big"><span>Итого за сутки</span><b>'+rub(food+car)+'</b></div>'+
-    '<div class="pv__note">Доставка до МКАД — '+rub(DLV)+' за привоз, бесплатно при заказе от '+rub(FREE)+'. За МКАД — по расчёту.</div>';
-  document.querySelector('[data-hs-a]').textContent=ROWS.length+' '+plural(ROWS.length,'привоз','привоза','привозов')+' · '+ppl+' '+plural(ppl,'человек','человека','человек');
-  document.querySelector('[data-hs-b]').textContent=ROWS.map(function(r){return PARTS[r.part][0].toLowerCase()+' '+r.t}).join(', ');
-  document.querySelector('[data-hs-sum]').textContent=rub(food+car);
+    '<div><span>Еда · '+ppl+' '+plural(ppl,'персона','персоны','персон')+'</span><span>'+rub(food)+'</span></div>'+
+    '<div><span>Доставка в рефрижераторе · '+plural2(ROWS.length)+'</span><span>'+(car?'от '+rub(car):'бесплатно')+'</span></div>'+
+    '<div class="big"><span>Итого за сутки</span><b>'+(car?'от ':'')+rub(food+car)+'</b></div>'+
+    '<span class="pv__note">Доставка в специализированных рефрижераторах — от '+rub(DLV)+', рассчитывается индивидуально от объёма. Бесплатно при заказе от '+rub(FREE)+'.</span>';
 }
 
-function pics(s,i){
-  var list;
-  if(i===0)list=[HOT[s.sel[0]].i,SALAD[s.sel[1]].i,MORS[s.sel[2]].i];
-  else if(i===1)list=[SAND[0].i,MORS[s.sel[1]].i];
-  else list=[BRK[s.sel[0]].i,BRK[1-s.sel[0]].i,MORS[s.sel[1]].i];
-  return '<div class="set__pics'+(list.length===2?' two':'')+'">'+list.map(function(p){return '<img src="'+IMG+p+'" alt="">'}).join('')+'</div>';
+function short(v){return v.replace(/\s*\(\d+\s*(гр|мл)\)/g,'')}
+function setCard(s,i){
+  var lo=Math.min.apply(0,s.pr);
+  return '<div class="set"><div class="set__pics'+(s.pics.length>1?' two':'')+'">'+s.pics.map(function(p){return '<img src="'+IMG+p+'" alt="" loading="lazy">'}).join('')+'</div>'+
+    '<div class="set__body">'+(s.lunch?'':'<span class="set__no">'+s.no+'</span>')+'<h3>'+s.name+'</h3>'+
+      '<p class="set__sub">'+s.sub+'</p>'+
+      dd('ss:'+i,s.lunch?s.v[s.sel]:'Вариант '+(s.sel+1)+' из '+s.v.length,s.v.map(function(v,k){return {t:(s.lunch?'':(k+1)+'. ')+short(v),on:k===s.sel}}))+
+      (s.lunch?'':'<p class="set__comp">'+s.v[s.sel]+'</p>')+
+      '<div class="set__price"><b>от '+rub(lo)+'</b><span>на персону</span></div>'+
+      '<div class="tier">'+s.pr.map(function(p,k){return '<div'+(k===3?' class="lo"':'')+'><small>'+(k===3?'100+':TIERS[k])+' чел.</small><b>'+rub(p)+'</b></div>'}).join('')+'</div>'+
+      '<button type="button" class="btn btn--p" data-toset="'+i+'">Добавить в привоз</button>'+
+    '</div></div>';
 }
 function renderSets(){
-  var h='';
-  SETS.slice(0,3).forEach(function(s,i){
-    var r=range(s);
-    h+='<div class="set">'+pics(s,i)+
-      '<div class="set__body">'+
-        '<div class="set__top"><h3>'+s.name+'</h3><span>'+r[0]+'–'+rub(r[1])+'</span></div>'+
-        '<p class="set__sub">'+s.sub+'</p>'+
-        '<div class="set__slots">'+s.slots.map(function(sl,k){var o=sl[1][s.sel[k]];
-          return '<div class="set__slot"><span>'+sl[0]+'</span>'+dd('ss:'+i+':'+k,o.n,sl[1].map(function(x,j){return {t:x.n,s:rub(x.p),on:j===s.sel[k]}}))+'</div>'}).join('')+'</div>'+
-        '<div class="set__price"><b>'+rub(price(s))+'</b><span>на человека</span></div>'+
-        '<button type="button" class="btn btn--p" data-toset="'+i+'">Добавить в привоз</button>'+
-      '</div></div>';
-  });
-  document.querySelector('[data-sets]').innerHTML=h;
-  var o=SETS[3],c=OFFICE[o.sel[0]],r=range(o);
-  document.querySelector('[data-off]').innerHTML='<img src="'+IMG+c.i+'" alt="">'+
-    '<div class="off__body"><div class="set__top"><h3>'+o.name+'</h3><span>'+r[0]+'–'+rub(r[1])+'</span></div>'+
-      dd('ss:3:0',c.n,OFFICE.map(function(x,j){return {t:x.n,s:rub(x.p),on:j===o.sel[0]}}))+
-      '<p class="off__comp">'+c.c+'</p></div>'+
-    '<div class="off__side"><b>'+rub(c.p)+'<small>на человека · '+c.w+'</small></b><button type="button" class="btn btn--g" data-toset="3">Добавить в привоз</button></div>';
-  var lo=Math.min.apply(0,SETS.map(function(s){return range(s)[0]}));
+  document.querySelector('[data-cpx]').innerHTML=SETS.slice(0,4).map(setCard).join('');
+  document.querySelector('[data-lunch]').innerHTML=SETS.slice(4).map(function(s,k){return setCard(s,k+4)}).join('');
+  var lo=Math.min.apply(0,SETS.map(function(s){return price(s)}));
   document.querySelector('[data-min]').textContent='от '+rub(lo);
-  document.querySelector('[data-chips]').innerHTML=SETS.slice(0,3).map(function(s){return '<a class="chip" href="#sets"><b>'+s.short+'</b>от <span>'+rub(range(s)[0])+'</span> на человека</a>'}).join('');
+  var cl=Math.min.apply(0,SETS.slice(0,4).map(function(s){return price(s)})),ll=Math.min.apply(0,SETS.slice(4).map(function(s){return price(s)}));
+  document.querySelector('[data-chips]').innerHTML='<a class="chip" href="#sets"><b>Комплексные обеды</b>от <span>'+rub(cl)+'</span> на персону</a><a class="chip" href="#sets"><b>Ланчи</b>от <span>'+rub(ll)+'</span> на персону</a>';
 }
 
+var SC=[
+  {t:'Смена и съёмка',p:'Несколько привозов за сутки: суп и второе ночью, ланч утром, комплексный обед днём.',c:['ночь','утро','день'],u:'/ чел. за сутки',
+   rows:[{part:0,t:'01:00',n:50,set:1},{part:1,t:'06:00',n:50,set:5},{part:2,t:'13:00',n:50,set:2}],
+   ic:'<rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3 9 2.5-5 15 1.5L21 9M8.5 4.5 7 9M14 5l-1.5 4"/>'},
+  {t:'Стройка и склад',p:'Полный комплекс: суп, второе, салат, компот и пирожок с капустой.',c:['Полный комплекс'],u:'/ чел.',
+   rows:[{part:2,t:'13:00',n:30,set:3}],
+   ic:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8.3V6h4v2.3M12 8v4"/><path d="M2 21h20"/>'},
+  {t:'Ночная смена',p:'Комплексный обед в начале смены и ланч с пирожком под утро.',c:['Комплексный обед','Ланч №1'],u:'/ чел. за смену',
+   rows:[{part:3,t:'19:00',n:30,set:2},{part:1,t:'06:00',n:30,set:4}],
+   ic:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'},
+  {t:'Монтаж и демонтаж',p:'Суп и второе в перерыв между заездами техники.',c:['Сытный обед'],u:'/ чел.',
+   rows:[{part:2,t:'13:00',n:40,set:1}],
+   ic:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/>'},
+  {t:'Стендисты на выставке',p:'Напиток и сэндвич — едят на ходу между посетителями.',c:['Ланч №2'],u:'/ чел.',
+   rows:[{part:2,t:'12:00',n:20,set:5}],
+   ic:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M10 3v3h4V3"/><circle cx="12" cy="11" r="2.2"/><path d="M8.5 17a3.5 3.5 0 0 1 7 0"/>'},
+  {t:'Офис',p:'Суп, второе и салат — 10 вариантов меню на две рабочие недели.',c:['Комплексный обед'],u:'/ чел.',
+   rows:[{part:2,t:'13:00',n:30,set:2}],
+   ic:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h4M8 11h4M8 15h4"/>'}
+];
+function scenPrice(s){return s.rows.reduce(function(a,r){return a+price(SETS[r.set])},0)}
 function renderScen(){
-  var R=function(i){return range(SETS[i])[0]};
-  var mh=HOT.filter(function(x){return /Котлета|Шашлык|Бифштекс/.test(x.n)}).map(function(x){return x.p});
-  var meat=Math.min.apply(0,mh)+range({slots:[['',SALAD],['',MORS]]})[0];
-  var S=[
-    {main:1,t:'Смена и съёмка',p:'Несколько привозов за сутки: горячее ночью и днём, завтрак утром.',c:['ночь','утро','день'],v:R(0)*2+R(2),u:'/ чел. за сутки',ic:'<rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3 9 2.5-5 15 1.5L21 9M8.5 4.5 7 9M14 5l-1.5 4"/>'},
-    {t:'Стройка и склад',p:'Мясное горячее — котлета, шашлык или бифштекс, салат и морс.',c:['Горячее + салат + морс'],v:meat,u:'/ чел.',ic:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8.3V6h4v2.3M12 8v4"/><path d="M2 21h20"/>'},
-    {t:'Ночная смена',p:'Горячее в начале смены и завтрак под утро.',c:['Горячее + салат + морс','Завтрак'],v:R(0)+R(2),u:'/ чел. за смену',ic:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'},
-    {t:'Монтаж и демонтаж',p:'Горячее в перерыв между заездами техники.',c:['Горячее + салат + морс'],v:R(0),u:'/ чел.',ic:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/>'},
-    {t:'Стендисты на выставке',p:'Сэндвич и морс — едят на ходу между посетителями.',c:['На ходу'],v:R(1),u:'/ чел.',ic:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M10 3v3h4V3"/><circle cx="12" cy="11" r="2.2"/><path d="M8.5 17a3.5 3.5 0 0 1 7 0"/>'},
-    {t:'Офис',p:'Обед с супом: суп, горячее и салат или суп и горячее.',c:['Офисный обед с супом'],v:R(3),u:'/ чел.',ic:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h4M8 11h4M8 15h4"/>'}
-  ];
-  document.querySelector('[data-scen]').innerHTML=S.map(function(s){
-    return '<div class="sc'+(s.main?' main':'')+'"><div class="sc__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+s.ic+'</svg></div>'+
+  document.querySelector('[data-scen]').innerHTML=SC.map(function(s,k){
+    return '<div class="sc'+(k===SCEN?' on':'')+'"><div class="sc__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+s.ic+'</svg></div>'+
       '<h3>'+s.t+'</h3><p>'+s.p+'</p><div class="sc__set">'+s.c.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+
-      '<div class="sc__foot"><b>от <span>'+rub(s.v)+'</span> '+s.u+'</b><a class="sc__go" href="#privozy">Собрать'+ARR+'</a></div></div>';
+      '<div class="sc__foot"><b>от <span>'+rub(scenPrice(s))+'</span> '+s.u+'</b><button type="button" class="sc__go" data-scen-go="'+k+'">Собрать'+ARR+'</button></div></div>';
   }).join('');
+}
+function pickScen(k){
+  SCEN=k;
+  ROWS=SC[k].rows.map(function(r){return {part:r.part,t:r.t,n:r.n,set:r.set}});
+  all();
+  document.getElementById('privozy').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderTypes(){
+  document.querySelector('[data-types]').innerHTML=TYPES.map(function(t){
+    var list=CAT.filter(function(x){return x[6]===t.k}),lo=Math.min.apply(0,list.map(function(x){return x[3]}));
+    var cnt=t.k==='drk'?'морс, компот, чай':list.length+' '+plural(list.length,'позиция','позиции','позиций')+' · от '+rub(lo);
+    return '<button type="button" class="ty" data-type="'+t.k+'"><img src="'+t.i+'" alt="" loading="lazy"><b>'+t.t+'</b><small>'+cnt+'</small></button>';
+  }).join('');
+}
+function catList(){
+  var list=CAT.filter(function(x){return TAB==='all'||x[6]===TAB});
+  if(SORT)list=list.slice().sort(function(a,b){return SORT===1?a[3]-b[3]:b[3]-a[3]});
+  return list;
+}
+function renderCat(){
+  var all=CAT.length;
+  document.querySelector('[data-tabs]').innerHTML='<button type="button" data-tab="all"'+(TAB==='all'?' class="on"':'')+'>Все<small>'+all+'</small></button>'+
+    TYPES.map(function(t){var n=CAT.filter(function(x){return x[6]===t.k}).length;return '<button type="button" data-tab="'+t.k+'"'+(TAB===t.k?' class="on"':'')+'>'+t.t+'<small>'+n+'</small></button>'}).join('');
+  document.querySelector('[data-sort]').innerHTML=dd('sort:0',SORTS[SORT],SORTS.map(function(s,k){return {t:s,on:k===SORT}}));
+  var list=catList();
+  document.querySelector('[data-grid]').innerHTML=list.slice(0,SHOW).map(function(x){
+    var u=SITE+x[2]+'/',on=INCART[x[0]];
+    return '<div class="it"><a class="it__img" href="'+u+'" target="_blank" rel="noopener"><img src="'+GEN+x[5]+'" alt="'+x[1].replace(/"/g,'&quot;')+'" loading="lazy"></a>'+
+      '<div class="it__body"><a class="it__name" href="'+u+'" target="_blank" rel="noopener">'+x[1]+'</a>'+(x[4]?'<span class="it__w">'+x[4]+'</span>':'')+
+      '<div class="it__row"><span class="it__price">'+(FROM[x[0]]?'от ':'')+rub(x[3])+'</span><button type="button" class="it__cart'+(on?' on':'')+'" data-cart="'+x[0]+'">'+(on?CHECK+'В корзине':CART+'В корзину')+'</button></div></div></div>';
+  }).join('');
+  document.querySelector('[data-more]').style.display=list.length>SHOW?'':'none';
+  var t=TYPES.filter(function(t){return t.k===TAB})[0],cl=document.querySelector('[data-catlink]');
+  var u=TAB==='all'?'pitanie-dlya-personala':t.u;
+  cl.style.display=u?'':'none';
+  if(u)cl.href=SITE+u+'/';
 }
 
 function all(){renderSets();renderRows();renderScen()}
+function rowsText(){
+  return ROWS.map(function(r){var s=SETS[r.set];return PARTS[r.part][0]+' '+r.t+' — '+r.n+' чел., '+setName(s)+' ('+s.v[s.sel]+')'}).join('\n');
+}
+
 document.addEventListener('click',function(e){
   var opt=e.target.closest('.dd__list button'),btn=e.target.closest('.dd__btn'),open=document.querySelector('.dd.open');
   if(opt){
     var key=opt.closest('.dd').dataset.dd.split(':'),k=+opt.dataset.k,i=+key[1];
+    if(key[0]==='sort'){SORT=k;renderCat();return}
     if(key[0]==='part'){ROWS[i].part=k;ROWS[i].t=PARTS[k][1]}
     else if(key[0]==='time')ROWS[i].t=TIMES[k];
     else if(key[0]==='set')ROWS[i].set=k;
-    else if(key[0]==='ss')SETS[i].sel[+key[2]]=k;
+    else if(key[0]==='ss')SETS[i].sel=k;
     all();return;
   }
   if(btn){var d=btn.parentNode;if(open&&open!==d)open.classList.remove('open');d.classList.toggle('open');return}
   if(open)open.classList.remove('open');
   var st=e.target.closest('[data-step]');
-  if(st){var r=ROWS[+st.dataset.step];r.n=Math.max(1,r.n+(+st.dataset.d));all();return}
+  if(st){var r=ROWS[+st.dataset.step];r.n=Math.max(MINP,r.n+(+st.dataset.d));all();return}
   var del=e.target.closest('[data-del]');
   if(del){ROWS.splice(+del.dataset.del,1);all();return}
-  if(e.target.closest('[data-add]')){var p=Math.min(3,ROWS.length);ROWS.push({part:p,t:PARTS[p][1],n:30,set:0});all();return}
+  if(e.target.closest('[data-add]')){var p=Math.min(3,ROWS.length);ROWS.push({part:p,t:PARTS[p][1],n:30,set:2});all();return}
   var ts=e.target.closest('[data-toset]');
-  if(ts){var q=Math.min(3,ROWS.length);if(ROWS.length<6)ROWS.push({part:q,t:PARTS[q][1],n:30,set:+ts.dataset.toset});all();document.getElementById('privozy').scrollIntoView({behavior:'smooth'})}
+  if(ts){var q=Math.min(3,ROWS.length);if(ROWS.length<6)ROWS.push({part:q,t:PARTS[q][1],n:30,set:+ts.dataset.toset});all();document.getElementById('privozy').scrollIntoView({behavior:'smooth'});return}
+  var sg=e.target.closest('[data-scen-go]');
+  if(sg){pickScen(+sg.dataset.scenGo);return}
+  var ty=e.target.closest('[data-type]');
+  if(ty){TAB=ty.dataset.type;SHOW=PAGE;renderCat();document.getElementById('katalog').scrollIntoView({behavior:'smooth'});return}
+  var tb=e.target.closest('[data-tab]');
+  if(tb){TAB=tb.dataset.tab;SHOW=PAGE;renderCat();return}
+  if(e.target.closest('[data-more]')){SHOW+=PAGE;renderCat();return}
+  var ct=e.target.closest('[data-cart]');
+  if(ct){var id=ct.dataset.cart;INCART[id]=!INCART[id];renderCat();return}
+  if(e.target.closest('[data-pv-send]')){document.querySelector('[data-comment]').value='Привозы на сутки:\n'+rowsText();return}
+  if(e.target.closest('[data-seo-more]')){var sb=document.querySelector('[data-seo]');sb.classList.toggle('open');sb.querySelector('[data-seo-more] span').textContent=sb.classList.contains('open')?'Свернуть':'Читать далее';return}
+  if(e.target.closest('[data-send]')){
+    var ph=document.querySelector('[data-phone]');
+    if(ph.value.replace(/\D/g,'').length<11){ph.classList.add('bad');ph.focus();return}
+    document.querySelector('[data-form]').hidden=true;document.querySelector('[data-ok]').hidden=false;
+  }
 });
 document.addEventListener('change',function(e){
-  if(e.target.matches('[data-n]')){var v=parseInt(e.target.value.replace(/\D/g,''),10);ROWS[+e.target.dataset.n].n=v>0?v:1;all()}
+  if(e.target.matches('[data-n]')){var v=parseInt(e.target.value.replace(/\D/g,''),10);ROWS[+e.target.dataset.n].n=v>=MINP?v:MINP;all()}
 });
-all();
+
+function phoneFmt(v){
+  var raw=v,d;
+  if(raw.indexOf('+7')===0)d=raw.slice(2).replace(/\D/g,'');
+  else{d=raw.replace(/\D/g,'');if(/^[78]/.test(d)&&d.length>1)d=d.slice(1);else if(d==='7'||d==='8')d=''}
+  d=d.slice(0,10);
+  if(!d)return '';
+  var r='+7 ('+d.slice(0,3);
+  if(d.length>3)r+=') '+d.slice(3,6);
+  if(d.length>6)r+='-'+d.slice(6,8);
+  if(d.length>8)r+='-'+d.slice(8,10);
+  return r;
+}
+var PH=document.querySelector('[data-phone]');
+PH.addEventListener('input',function(){PH.classList.remove('bad');PH.value=phoneFmt(PH.value)});
+PH.addEventListener('keydown',function(e){
+  if(e.key!=='Backspace')return;
+  var v=PH.value,p=PH.selectionStart;
+  if(p!==PH.selectionEnd||p<1||/\d/.test(v.charAt(p-1)))return;
+  e.preventDefault();
+  var i=p-1;while(i>=0&&!/\d/.test(v.charAt(i)))i--;
+  if(i<2){PH.value='';return}
+  var before=v.slice(0,i).replace(/\D/g,'').length;
+  PH.value=phoneFmt(v.slice(0,i)+v.slice(i+1));
+  var c=0,pos=PH.value.length;
+  for(var j=0;j<PH.value.length;j++){if(/\d/.test(PH.value.charAt(j))){c++;if(c===before){pos=j+1;break}}}
+  PH.setSelectionRange(pos,pos);
+});
+
+all();renderTypes();renderCat();
 </script>
 </body>
 </html>
