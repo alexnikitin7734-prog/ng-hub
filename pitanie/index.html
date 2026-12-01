@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Комплексные обеды с доставкой — эскиз</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --a:#FE5D26;--a-h:#D95427;--a-t:#FFEFEA;
+  --ink:#312D2B;--text:#272F3D;--t2:rgba(49,45,43,.55);--t3:rgba(49,45,43,.4);
+  --page:#F6F6F6;--card:#fff;
+  --border:rgba(49,45,43,.1);
+  --sh:0 1px 4px rgba(49,45,43,.08);--sh-h:0 12px 32px rgba(49,45,43,.14);
+  --r-md:12px;--r-lg:24px;--pill:999px;
+  --font:"Inter",sans-serif;--head:"Comfortaa","Inter",sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--page)}
+body{font-family:var(--font);font-size:16px;line-height:24px;color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;border:0;background:none;outline:0}
+button{cursor:pointer}
+h1,h2,h3{font-family:var(--head);font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.wrap{max-width:1327px;margin:0 auto;padding:0 15px}
+
+.hdr{background:#fff;border-bottom:1px solid var(--border)}
+.hdr__row{display:flex;align-items:center;gap:24px;height:76px}
+.hdr__logo img{height:40px;width:auto}
+.hdr__search{flex:1;max-width:560px;height:44px;border-radius:var(--r-md);background:var(--page);display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--t3);font-size:15px}
+.hdr__right{margin-left:auto;display:flex;align-items:center;gap:20px}
+.hdr__phone{font-weight:600;color:var(--ink);white-space:nowrap}
+.hdr__ic{width:44px;height:44px;border-radius:var(--r-md);background:var(--page);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.lane{background:#fff;border-bottom:1px solid var(--border)}
+.lane__row{display:flex;gap:28px;height:44px;align-items:center;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.lane__row span.on{color:var(--a);font-weight:600}
+.crumbs{font-size:13px;color:var(--t2);padding-top:20px}
+
+.hero{padding:20px 0 48px}
+.hero__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:stretch}
+.hero__text{background:var(--card);border-radius:var(--r-lg);padding:44px 48px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{display:inline-flex;align-self:flex-start;background:var(--a-t);color:var(--a);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:6px 14px;border-radius:var(--pill);margin-bottom:20px}
+.hero h1{font-size:44px;line-height:52px;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--a)}
+.hero__lead{font-size:18px;line-height:28px;color:var(--t2);margin-bottom:24px;max-width:540px}
+.hero__price{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.hero__price b{font-family:var(--head);font-size:34px;line-height:40px;color:var(--a)}
+.hero__price span{color:var(--t2)}
+.hero__sum{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--page);border-radius:var(--r-lg);padding:16px 20px;margin-bottom:24px}
+.hero__sum-l{display:flex;flex-direction:column;font-size:14px;line-height:20px;color:var(--t2)}
+.hero__sum-l b{font-size:16px;color:var(--ink);font-weight:600}
+.hero__sum-r{font-family:var(--head);font-weight:700;font-size:24px;line-height:30px;color:var(--ink);white-space:nowrap}
+.hero__actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 28px;border-radius:var(--r-md);font-weight:500;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.btn--p{background:var(--a);color:#fff}
+.btn--p:hover{background:var(--a-h)}
+.btn--g{background:var(--card);border:1px solid var(--border);color:var(--ink)}
+.btn--g:hover{border-color:var(--a)}
+.hero__photo{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:540px;display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#fff}
+.hero__photo img{width:100%;height:100%;object-fit:cover}
+.hero__photo img:first-child{grid-row:1/3}
+.badge{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:12px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:var(--r-md);padding:12px 16px;box-shadow:var(--sh);font-size:14px;line-height:20px;text-align:left}
+.chip b{display:block;font-size:16px;color:var(--ink)}
+.chip span{color:var(--a);font-weight:600}
+
+.sec{padding:48px 0}
+.h2{font-size:32px;line-height:40px;margin-bottom:8px}
+.lead{color:var(--t2);max-width:720px}
+.head-row{margin-bottom:28px}
+
+.dd{position:relative;min-width:0}
+.dd__btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 14px;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;font-size:14px;color:var(--ink);text-align:left}
+.dd__btn>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd__btn em{font-style:normal;color:var(--t2);margin-left:6px}
+.dd__btn svg{flex:0 0 auto;transition:transform .2s}
+.dd.open .dd__btn{border-color:var(--a)}
+.dd.open .dd__btn svg{transform:rotate(180deg)}
+.dd__list{display:none;position:absolute;left:0;min-width:100%;top:48px;background:#fff;border-radius:var(--r-md);box-shadow:var(--sh-h);padding:6px;z-index:20;max-height:280px;overflow-y:auto}
+.dd.open .dd__list{display:block}
+.dd__list button{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:14px;line-height:20px;color:var(--ink);white-space:nowrap}
+.dd__list button small{color:var(--t2);font-size:13px}
+.dd__list button:hover,.dd__list button.on{background:var(--a-t)}
+
+.pv{background:var(--card);border-radius:var(--r-lg);padding:8px 24px 24px}
+.pv__row{display:grid;grid-template-columns:140px 104px 140px minmax(0,1fr) minmax(0,1fr) 110px 40px;gap:12px;align-items:end;padding:18px 0;border-bottom:1px solid var(--border)}
+.pv__f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pv__f>label{font-size:13px;line-height:18px;color:var(--t2)}
+.pv__num{font-family:var(--head);font-weight:700;color:var(--a);font-size:13px;line-height:18px}
+.step{display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:var(--r-md);background:#fff;border:1px solid var(--border)}
+.step button{width:40px;height:42px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.step input{width:52px;text-align:center;font-weight:600;color:var(--ink)}
+.pv__dl{min-height:44px;display:flex;flex-direction:column;justify-content:center;line-height:20px}
+.pv__dl b{font-weight:600;color:var(--ink)}
+.pv__dl b.free{color:#16A34A}
+.pv__dl small{font-size:13px;line-height:18px;color:var(--t2)}
+.pv__sum{height:44px;display:flex;align-items:center;justify-content:flex-end;font-weight:600;color:var(--ink);white-space:nowrap}
+.pv__del{width:40px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-md);color:var(--t2)}
+.pv__del:hover{background:var(--page);color:var(--ink)}
+.pv__add{display:inline-flex;align-items:center;gap:8px;margin-top:16px;height:44px;padding:0 18px;border-radius:var(--r-md);border:1px dashed var(--a);color:var(--a);font-weight:500}
+.pv__foot{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.pv__tot{display:flex;flex-direction:column;gap:6px;max-width:520px}
+.pv__tot div{display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
+.pv__tot div span:first-child{color:var(--t2)}
+.pv__tot .big{font-size:18px;font-weight:600;padding-top:8px;border-top:1px solid var(--border);margin-top:4px}
+.pv__tot .big span:first-child{color:var(--ink)}
+.pv__tot .big b{font-family:var(--head);font-size:28px;line-height:34px}
+.pv__tot .pv__note{font-size:14px;color:var(--t2)}
+
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.set{background:var(--card);border-radius:var(--r-lg);display:flex;flex-direction:column;position:relative}
+.set__pics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:16/10;border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden}
+.set__pics img{width:100%;height:100%;object-fit:cover}
+.set__pics img:first-child{grid-row:1/3}
+.set__pics.two{grid-template-rows:1fr}
+.set__pics.two img:first-child{grid-row:auto}
+.set__body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.set__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.set__top h3{font-size:22px;line-height:28px}
+.set__top span{font-size:14px;color:var(--t2);white-space:nowrap}
+.set__sub{font-size:14px;line-height:20px;color:var(--t2)}
+.set__slots{display:flex;flex-direction:column;gap:10px;flex:1}
+.set__slot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}
+.set__slot>span{font-size:13px;color:var(--t2)}
+.set__price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:14px}
+.set__price b{font-family:var(--head);font-size:28px;line-height:34px;color:var(--ink)}
+.set__price span{font-size:14px;color:var(--t2)}
+.set .btn{width:100%}
+.off{margin-top:16px;background:var(--card);border-radius:var(--r-lg);display:grid;grid-template-columns:300px 1fr auto;gap:28px;align-items:center;padding:16px 28px 16px 16px}
+.off img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+.off__body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.off__body h3{font-size:22px;line-height:28px}
+.off__comp{font-size:14px;line-height:20px;color:var(--ink)}
+.off__side{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:220px}
+.off__side b{font-family:var(--head);font-size:28px;line-height:34px;color:var(--ink)}
+.off__side b small{font-family:var(--font);font-size:14px;font-weight:400;color:var(--t2);margin-left:6px}
+
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{background:var(--card);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:10px}
+.sc.main{box-shadow:0 0 0 2px var(--a)}
+.sc__ic{width:52px;height:52px;border-radius:14px;background:var(--a-t);color:var(--a);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.sc.main .sc__ic{background:var(--a);color:#fff}
+.sc h3{font-size:20px;line-height:26px}
+.sc p{font-size:14px;line-height:20px;color:var(--t2);flex:1}
+.sc__set{display:flex;flex-wrap:wrap;gap:6px}
+.sc__set span{background:var(--page);border-radius:var(--pill);padding:4px 12px;font-size:13px;color:var(--ink)}
+.sc__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:14px;margin-top:4px}
+.sc__foot b{font-weight:600;color:var(--ink)}
+.sc__foot b span{color:var(--a);font-size:20px}
+.sc__go{display:flex;align-items:center;gap:6px;color:var(--a);font-weight:500;font-size:15px;white-space:nowrap}
+
+@media (max-width:1100px){
+  .sets,.scen{grid-template-columns:1fr 1fr}
+  .pv__row{grid-template-columns:1fr 1fr 1fr 40px}
+  .off{grid-template-columns:220px 1fr}
+  .off__side{grid-column:1/-1}
+}
+@media (max-width:767px){
+  .hdr__row{height:60px;gap:12px}
+  .hdr__logo img{height:32px}
+  .hdr__search,.hdr__phone{display:none}
+  .hdr__right{gap:8px}
+  .hdr__ic{width:40px;height:40px}
+  .lane__row{gap:20px;font-size:13px}
+  .crumbs{padding-top:12px}
+  .hero{padding:12px 0 28px}
+  .hero__grid{grid-template-columns:1fr;gap:12px}
+  .hero__text{padding:24px 18px}
+  .hero__photo{min-height:0;aspect-ratio:4/3}
+  .eyebrow{font-size:11px;padding:5px 12px;margin-bottom:14px}
+  .hero h1{font-size:28px;line-height:35px}
+  .hero__lead{font-size:16px;line-height:24px;margin-bottom:18px}
+  .hero__price b{font-size:28px;line-height:34px}
+  .hero__sum{padding:14px;gap:10px}
+  .hero__sum-r{font-size:20px}
+  .hero__actions .btn{flex:1;padding:0 14px}
+  .badge{left:0;right:0;bottom:12px;padding:0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .badge::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;padding:8px 12px;font-size:12px;line-height:16px}
+  .chip b{font-size:14px}
+  .sec{padding:28px 0}
+  .h2{font-size:24px;line-height:30px}
+  .head-row{margin-bottom:18px}
+  .pv{padding:4px 14px 16px}
+  .pv__row{grid-template-columns:1fr 1fr;gap:10px;padding:16px 0}
+  .pv__f--set,.pv__f--dl{grid-column:1/-1}
+  .pv__row{position:relative}
+  .pv__f--set,.pv__f--dl{order:2}
+  .pv__sum{justify-content:flex-end;align-self:end;font-size:17px}
+  .pv__del{position:absolute;top:10px;right:-8px;height:32px}
+  .pv__add{width:100%;justify-content:center}
+  .pv__foot{grid-template-columns:1fr;gap:16px}
+  .pv__foot .btn{width:100%}
+  .pv__tot .big b{font-size:24px}
+  .sets,.scen{grid-template-columns:1fr;gap:12px}
+  .set__body{padding:16px}
+  .off{grid-template-columns:1fr;padding:12px;gap:14px}
+  .off__body,.off__side{padding:0 4px 4px}
+  .off__side{min-width:0}
+  .sc{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__row">
+    <a class="hdr__logo" href="#"><img src="https://arenda-attrakcionov.ru/logo-hdr26.svg" alt="Аренда Плюс"></a>
+    <div class="hdr__search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Поиск по каталогу</div>
+    <div class="hdr__right">
+      <span class="hdr__phone">+7 (495) 256-40-47</span>
+      <span class="hdr__ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg></span>
+      <span class="hdr__ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+    </div>
+  </div>
+  <div class="lane"><div class="wrap lane__row"><span>Шатры</span><span>Мебель</span><span>Обогреватели</span><span>Фан-казино</span><span>Фотозоны</span><span class="on">Кейтеринг</span><span>Игровые</span><span>Мастер-классы</span><span>Тимбилдинг</span><span>Выставочные стенды</span></div></div>
+</header>
+
+<div class="wrap crumbs">Главная · Кейтеринг · Питание для персонала</div>
+
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <span class="eyebrow">Смена и съёмка · кормим круглосуточно</span>
+      <h1>Комплексные обеды <em>с&nbsp;доставкой</em> для&nbsp;сотрудников</h1>
+      <p class="hero__lead">Привезём несколько раз за сутки — ночью, утром, днём и вечером. Горячее с салатом, сэндвичи, завтраки и морс.</p>
+      <div class="hero__price"><b data-min>от 245 ₽</b><span>на человека</span></div>
+      <div class="hero__sum">
+        <div class="hero__sum-l"><b data-hs-a></b><span data-hs-b></span></div>
+        <div class="hero__sum-r" data-hs-sum></div>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn--p" href="#privozy">Рассчитать привозы</a>
+        <a class="btn btn--g" href="#">Оставить заявку</a>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <img src="https://arenda-attrakcionov.ru/images/upload/shashlyk-kurinyj-s-ovoshhami-gril-dlya-personala-3.jpg" alt="Шашлык куриный с овощами гриль">
+      <img src="https://arenda-attrakcionov.ru/images/upload/blinchiki-s-vetchinoj-i-syrom-dlya-personala-2.jpg" alt="Блинчики с ветчиной и сыром">
+      <img src="https://arenda-attrakcionov.ru/images/upload/sendvich-cezar-dlya-personala-3.jpg" alt="Сэндвич «Цезарь»">
+      <div class="badge" data-chips></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="privozy" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="h2">Смена и съёмка: кормим круглосуточно</h2>
+      <p class="lead">Привозы на сутки — время, сколько человек и что везём.</p>
+    </div>
+    <div class="pv">
+      <div data-rows></div>
+      <button type="button" class="pv__add" data-add><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Добавить привоз</button>
+      <div class="pv__foot">
+        <div class="pv__tot" data-tot></div>
+        <a class="btn btn--p" href="#">Отправить заявку</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sets" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="h2">Наборы на человека</h2>
+      <p class="lead">Позиции и цены — из каталога, цена набора считается от выбранных блюд.</p>
+    </div>
+    <div class="sets" data-sets></div>
+    <div class="off" data-off></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 class="h2">Под вашу задачу</h2>
+      <p class="lead">Собрали наборы под график и место работы.</p>
+    </div>
+    <div class="scen" data-scen></div>
+  </div>
+</section>
+
+<script>
+var IMG='https://arenda-attrakcionov.ru/images/upload/';
+var HOT=[
+  {n:'Паста карбонара',p:225,w:'300 г',i:'karbonara-pasta-dlya-personala-3.jpg'},
+  {n:'Котлета куриная с гречкой и томатным соусом',p:255,w:'300 г',i:'kotleta-kurinaya-s-grechkoj-i-tomatnym-sousom-dlya-personala-3.jpg'},
+  {n:'Котлета куриная с пюре',p:265,w:'300 г',i:'kotleta-kurinaya-s-pyure-dlya-personala-2.jpg'},
+  {n:'Шашлык куриный с овощами гриль',p:285,w:'300 г',i:'shashlyk-kurinyj-s-ovoshhami-gril-dlya-personala-3.jpg'},
+  {n:'Бифштекс из курицы с запечённым картофелем',p:265,w:'300 г',i:'bifshteks-iz-kuricy-s-zapechennym-kartofelem-dlya-personala-3.jpg'},
+  {n:'Фарфалле с курицей и соусом песто',p:255,w:'300 г',i:'farfale-s-kuricej-i-sousom-pesto-dlya-personala-1.jpg'},
+  {n:'Спагетти с курицей и грибным соусом',p:225,w:'300 г',i:'spagetti-s-kuricej-i-gribnym-sousom-dlya-personala-3.jpg'},
+  {n:'Спагетти с креветками',p:305,w:'300 г',i:'spagetti-s-krevetkami-dlya-personala-1.jpg'},
+  {n:'Феттучини с лососем и шпинатом',p:285,w:'300 г',i:'fetuchini-s-lososem-i-shpinatom-dlya-personala-1.jpg'}
+];
+var SALAD=[
+  {n:'Салат «Столичный» с курицей',p:195,w:'150 г',i:'salat-stolichnyj-s-kuricej-dlya-personala-2.jpg'},
+  {n:'Салат из огурцов и томатов',p:155,w:'150 г',i:'salat-ogurcy-i-tomaty-dlya-personala-2.jpg'}
+];
+var MORS=[
+  {n:'Морс «Лесные ягоды»',p:130,w:'200 мл',i:'mors-ava.jpg'},
+  {n:'Морс «Чёрная смородина»',p:150,w:'200 мл',i:'mors-ava.jpg'}
+];
+var SAND=[
+  {n:'Сэндвич «Цезарь»',p:185,w:'180 г',i:'sendvich-cezar-dlya-personala-3.jpg'},
+  {n:'Сэндвич с риетом из лосося',p:195,w:'',i:''}
+];
+var BRK=[
+  {n:'Блинчики с ветчиной и сыром',p:185,w:'220 г',i:'blinchiki-s-vetchinoj-i-syrom-dlya-personala-2.jpg'},
+  {n:'Каша овсяная с сухофруктами',p:115,w:'300 г',i:'kasha-ovsyanaya-s-suhofruktami-dlya-personala-2.jpg'}
+];
+var OFFICE=[
+  {n:'Обед с бефстроганов',p:480,w:'800 г',i:'ktg26/ktg26-105965.jpg',c:'Рассольник со сметаной, бефстроганов с запечённым картофелем, салат из огурцов и томатов'},
+  {n:'Обед с биточком из говядины',p:480,w:'800 г',i:'ktg26/ktg26-105966.jpg',c:'Щи из свежей капусты, биточек из говядины с гречкой, салат овощной'},
+  {n:'Обед с лососем и рисом',p:480,w:'800 г',i:'ktg26/ktg26-105971.jpg',c:'Уха по-фински, лосось с рисом в сливочном соусе, салат из свежих овощей'},
+  {n:'Обед с куриной котлетой',p:480,w:'800 г',i:'ktg26/ktg26-105969.jpg',c:'Солянка сборная мясная, куриная котлета с пюре, салат из свеклы с сыром'},
+  {n:'Борщ и паста карбонара',p:405,w:'650 г',i:'ktg26/ktg26-105993.jpg',c:'Борщ, паста карбонара'},
+  {n:'Солянка и фарфалле с курицей',p:405,w:'650 г',i:'ktg26/ktg26-105994.jpg',c:'Солянка, фарфалле с курицей'},
+  {n:'Куриный суп и котлета с гречкой',p:405,w:'650 г',i:'ktg26/ktg26-105995.jpg',c:'Куриный суп, куриная котлета с гречкой'}
+];
+var SETS=[
+  {name:'Горячее + салат + морс',short:'Горячее + салат',sub:'Горячее 300 г, салат 150 г, морс 200 мл.',slots:[['Горячее',HOT],['Салат',SALAD],['Морс',MORS]],sel:[3,0,0]},
+  {name:'На ходу',short:'На ходу',sub:'Сэндвич и морс 200 мл — удобно съесть между дублями.',slots:[['Сэндвич',SAND],['Морс',MORS]],sel:[0,0]},
+  {name:'Завтрак',short:'Завтрак',sub:'Блинчики или каша и морс 200 мл.',slots:[['Завтрак',BRK],['Морс',MORS]],sel:[0,0]},
+  {name:'Офисный обед с супом',short:'Обед с супом',slots:[['Обед',OFFICE]],sel:[0]}
+];
+var PARTS=[['Ночь','01:00'],['Утро','06:00'],['День','13:00'],['Вечер','19:00']];
+var TIMES=[];for(var h=0;h<24;h++){TIMES.push((h<10?'0':'')+h+':00');TIMES.push((h<10?'0':'')+h+':30')}
+var DLV=11000,FREE=56000;
+function dlv(sum){return sum>=FREE?0:DLV}
+var ROWS=[{part:0,t:'01:00',n:40,set:0},{part:1,t:'06:00',n:60,set:2},{part:2,t:'13:00',n:100,set:0}];
+
+function rub(x){return x.toLocaleString('ru-RU').replace(/\s/g,' ')+' ₽'}
+function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<10||h>=20)?b:c)}
+function price(s){return s.slots.reduce(function(a,sl,k){return a+sl[1][s.sel[k]].p},0)}
+function range(s){var lo=0,hi=0;s.slots.forEach(function(sl){var ps=sl[1].map(function(o){return o.p});lo+=Math.min.apply(0,ps);hi+=Math.max.apply(0,ps)});return [lo,hi]}
+var CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+var ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function dd(key,cur,opts){
+  return '<div class="dd" data-dd="'+key+'"><button type="button" class="dd__btn"><span>'+cur+'</span>'+CHEV+'</button><div class="dd__list">'+
+    opts.map(function(o,k){return '<button type="button" data-k="'+k+'"'+(o.on?' class="on"':'')+'><span>'+o.t+'</span>'+(o.s?'<small>'+o.s+'</small>':'')+'</button>'}).join('')+'</div></div>';
+}
+
+function renderRows(){
+  var h='';
+  ROWS.forEach(function(r,i){
+    var s=SETS[r.set],f=r.n*price(s);
+    h+='<div class="pv__row">'+
+      '<div class="pv__f"><span class="pv__num">Привоз '+(i+1)+'</span>'+dd('part:'+i,PARTS[r.part][0],PARTS.map(function(p,k){return {t:p[0],s:p[1],on:k===r.part}}))+'</div>'+
+      '<div class="pv__f"><label>Время</label>'+dd('time:'+i,r.t,TIMES.map(function(t){return {t:t,on:t===r.t}}))+'</div>'+
+      '<div class="pv__f"><label>Человек</label><div class="step"><button type="button" data-step="'+i+'" data-d="-5" aria-label="Меньше"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><input type="text" inputmode="numeric" value="'+r.n+'" data-n="'+i+'" aria-label="Человек"><button type="button" data-step="'+i+'" data-d="5" aria-label="Больше"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>'+
+      '<div class="pv__f pv__f--set"><label>Набор</label>'+dd('set:'+i,s.name+'<em>'+rub(price(s))+'</em>',SETS.map(function(x,k){return {t:x.name,s:rub(price(x)),on:k===r.set}}))+'</div>'+
+      '<div class="pv__f pv__f--dl"><label>Доставка до МКАД</label><div class="pv__dl">'+(f>=FREE?'<b class="free">бесплатно</b>':'<b>'+rub(DLV)+'</b><small>до бесплатной доставки осталось '+rub(FREE-f)+'</small>')+'</div></div>'+
+      '<div class="pv__sum">'+rub(f)+'</div>'+
+      (ROWS.length>1?'<button type="button" class="pv__del" data-del="'+i+'" aria-label="Убрать привоз"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>':'<span></span>')+
+    '</div>';
+  });
+  document.querySelector('[data-rows]').innerHTML=h;
+  document.querySelector('[data-add]').style.display=ROWS.length>=6?'none':'';
+  var food=0,car=0,ppl=0;
+  ROWS.forEach(function(r){var f=r.n*price(SETS[r.set]);food+=f;car+=dlv(f);ppl+=r.n});
+  document.querySelector('[data-tot]').innerHTML=
+    '<div><span>Еда · '+ppl+' '+plural(ppl,'порция','порции','порций')+'</span><span>'+rub(food)+'</span></div>'+
+    '<div><span>Доставка до МКАД · '+ROWS.length+' '+plural(ROWS.length,'привоз','привоза','привозов')+'</span><span>'+(car?rub(car):'бесплатно')+'</span></div>'+
+    '<div class="big"><span>Итого за сутки</span><b>'+rub(food+car)+'</b></div>'+
+    '<div class="pv__note">Доставка до МКАД — '+rub(DLV)+' за привоз, бесплатно при заказе от '+rub(FREE)+'. За МКАД — по расчёту.</div>';
+  document.querySelector('[data-hs-a]').textContent=ROWS.length+' '+plural(ROWS.length,'привоз','привоза','привозов')+' · '+ppl+' '+plural(ppl,'человек','человека','человек');
+  document.querySelector('[data-hs-b]').textContent=ROWS.map(function(r){return PARTS[r.part][0].toLowerCase()+' '+r.t}).join(', ');
+  document.querySelector('[data-hs-sum]').textContent=rub(food+car);
+}
+
+function pics(s,i){
+  var list;
+  if(i===0)list=[HOT[s.sel[0]].i,SALAD[s.sel[1]].i,MORS[s.sel[2]].i];
+  else if(i===1)list=[SAND[0].i,MORS[s.sel[1]].i];
+  else list=[BRK[s.sel[0]].i,BRK[1-s.sel[0]].i,MORS[s.sel[1]].i];
+  return '<div class="set__pics'+(list.length===2?' two':'')+'">'+list.map(function(p){return '<img src="'+IMG+p+'" alt="">'}).join('')+'</div>';
+}
+function renderSets(){
+  var h='';
+  SETS.slice(0,3).forEach(function(s,i){
+    var r=range(s);
+    h+='<div class="set">'+pics(s,i)+
+      '<div class="set__body">'+
+        '<div class="set__top"><h3>'+s.name+'</h3><span>'+r[0]+'–'+rub(r[1])+'</span></div>'+
+        '<p class="set__sub">'+s.sub+'</p>'+
+        '<div class="set__slots">'+s.slots.map(function(sl,k){var o=sl[1][s.sel[k]];
+          return '<div class="set__slot"><span>'+sl[0]+'</span>'+dd('ss:'+i+':'+k,o.n,sl[1].map(function(x,j){return {t:x.n,s:rub(x.p),on:j===s.sel[k]}}))+'</div>'}).join('')+'</div>'+
+        '<div class="set__price"><b>'+rub(price(s))+'</b><span>на человека</span></div>'+
+        '<button type="button" class="btn btn--p" data-toset="'+i+'">Добавить в привоз</button>'+
+      '</div></div>';
+  });
+  document.querySelector('[data-sets]').innerHTML=h;
+  var o=SETS[3],c=OFFICE[o.sel[0]],r=range(o);
+  document.querySelector('[data-off]').innerHTML='<img src="'+IMG+c.i+'" alt="">'+
+    '<div class="off__body"><div class="set__top"><h3>'+o.name+'</h3><span>'+r[0]+'–'+rub(r[1])+'</span></div>'+
+      dd('ss:3:0',c.n,OFFICE.map(function(x,j){return {t:x.n,s:rub(x.p),on:j===o.sel[0]}}))+
+      '<p class="off__comp">'+c.c+'</p></div>'+
+    '<div class="off__side"><b>'+rub(c.p)+'<small>на человека · '+c.w+'</small></b><button type="button" class="btn btn--g" data-toset="3">Добавить в привоз</button></div>';
+  var lo=Math.min.apply(0,SETS.map(function(s){return range(s)[0]}));
+  document.querySelector('[data-min]').textContent='от '+rub(lo);
+  document.querySelector('[data-chips]').innerHTML=SETS.slice(0,3).map(function(s){return '<a class="chip" href="#sets"><b>'+s.short+'</b>от <span>'+rub(range(s)[0])+'</span> на человека</a>'}).join('');
+}
+
+function renderScen(){
+  var R=function(i){return range(SETS[i])[0]};
+  var mh=HOT.filter(function(x){return /Котлета|Шашлык|Бифштекс/.test(x.n)}).map(function(x){return x.p});
+  var meat=Math.min.apply(0,mh)+range({slots:[['',SALAD],['',MORS]]})[0];
+  var S=[
+    {main:1,t:'Смена и съёмка',p:'Несколько привозов за сутки: горячее ночью и днём, завтрак утром.',c:['ночь','утро','день'],v:R(0)*2+R(2),u:'/ чел. за сутки',ic:'<rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3 9 2.5-5 15 1.5L21 9M8.5 4.5 7 9M14 5l-1.5 4"/>'},
+    {t:'Стройка и склад',p:'Мясное горячее — котлета, шашлык или бифштекс, салат и морс.',c:['Горячее + салат + морс'],v:meat,u:'/ чел.',ic:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8.3V6h4v2.3M12 8v4"/><path d="M2 21h20"/>'},
+    {t:'Ночная смена',p:'Горячее в начале смены и завтрак под утро.',c:['Горячее + салат + морс','Завтрак'],v:R(0)+R(2),u:'/ чел. за смену',ic:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'},
+    {t:'Монтаж и демонтаж',p:'Горячее в перерыв между заездами техники.',c:['Горячее + салат + морс'],v:R(0),u:'/ чел.',ic:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/>'},
+    {t:'Стендисты на выставке',p:'Сэндвич и морс — едят на ходу между посетителями.',c:['На ходу'],v:R(1),u:'/ чел.',ic:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M10 3v3h4V3"/><circle cx="12" cy="11" r="2.2"/><path d="M8.5 17a3.5 3.5 0 0 1 7 0"/>'},
+    {t:'Офис',p:'Обед с супом: суп, горячее и салат или суп и горячее.',c:['Офисный обед с супом'],v:R(3),u:'/ чел.',ic:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h4M8 11h4M8 15h4"/>'}
+  ];
+  document.querySelector('[data-scen]').innerHTML=S.map(function(s){
+    return '<div class="sc'+(s.main?' main':'')+'"><div class="sc__ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+s.ic+'</svg></div>'+
+      '<h3>'+s.t+'</h3><p>'+s.p+'</p><div class="sc__set">'+s.c.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+
+      '<div class="sc__foot"><b>от <span>'+rub(s.v)+'</span> '+s.u+'</b><a class="sc__go" href="#privozy">Собрать'+ARR+'</a></div></div>';
+  }).join('');
+}
+
+function all(){renderSets();renderRows();renderScen()}
+document.addEventListener('click',function(e){
+  var opt=e.target.closest('.dd__list button'),btn=e.target.closest('.dd__btn'),open=document.querySelector('.dd.open');
+  if(opt){
+    var key=opt.closest('.dd').dataset.dd.split(':'),k=+opt.dataset.k,i=+key[1];
+    if(key[0]==='part'){ROWS[i].part=k;ROWS[i].t=PARTS[k][1]}
+    else if(key[0]==='time')ROWS[i].t=TIMES[k];
+    else if(key[0]==='set')ROWS[i].set=k;
+    else if(key[0]==='ss')SETS[i].sel[+key[2]]=k;
+    all();return;
+  }
+  if(btn){var d=btn.parentNode;if(open&&open!==d)open.classList.remove('open');d.classList.toggle('open');return}
+  if(open)open.classList.remove('open');
+  var st=e.target.closest('[data-step]');
+  if(st){var r=ROWS[+st.dataset.step];r.n=Math.max(1,r.n+(+st.dataset.d));all();return}
+  var del=e.target.closest('[data-del]');
+  if(del){ROWS.splice(+del.dataset.del,1);all();return}
+  if(e.target.closest('[data-add]')){var p=Math.min(3,ROWS.length);ROWS.push({part:p,t:PARTS[p][1],n:30,set:0});all();return}
+  var ts=e.target.closest('[data-toset]');
+  if(ts){var q=Math.min(3,ROWS.length);if(ROWS.length<6)ROWS.push({part:q,t:PARTS[q][1],n:30,set:+ts.dataset.toset});all();document.getElementById('privozy').scrollIntoView({behavior:'smooth'})}
+});
+document.addEventListener('change',function(e){
+  if(e.target.matches('[data-n]')){var v=parseInt(e.target.value.replace(/\D/g,''),10);ROWS[+e.target.dataset.n].n=v>0?v:1;all()}
+});
+all();
+</script>
+</body>
+</html>
