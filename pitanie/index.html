@@ -133,11 +133,12 @@ section[id]{scroll-margin-top:16px}
 .set__sub{font-size:14px;line-height:20px;color:var(--t2)}
 .set__comp{font-size:13px;line-height:19px;color:var(--ink);flex:1}
 .tier{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--page);border-radius:var(--r-md);padding:4px}
-.tier div{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:9px;line-height:18px}
+.tier button{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:9px;line-height:18px;background:none;border:0;font:inherit;cursor:pointer;transition:box-shadow .2s,background-color .2s}
+.tier button:hover{box-shadow:inset 0 0 0 1px var(--a)}
 .tier small{font-size:12px;color:var(--t2)}
 .tier b{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
-.tier div.lo{background:#fff}
-.tier div.lo b{color:var(--a)}
+.tier button.on{background:#fff}
+.tier button.on b{color:var(--a)}
 .set__price{display:flex;align-items:baseline;gap:8px;margin-top:2px}
 .set__price b{font-family:var(--head);font-size:26px;line-height:32px;color:var(--ink);white-space:nowrap}
 .set__price span{font-size:14px;color:var(--t2)}
@@ -603,9 +604,9 @@ var SETS=[
     'Куриный суп с лапшой (350 гр) + Спагетти со сливочно-грибным соусом (300 гр)']},
   {no:'Комплексный обед №3',name:'Комплексный обед',sub:'Суп 350 г + второе 300 г + салат 150 г',pr:[650,590,560,500],sel:0,pics:['ktg26/ktg26-105965.jpg'],v:V3},
   {no:'Комплексный обед №4',name:'Полный комплекс',sub:'Суп + второе + салат + компот 250 мл + пирожок с капустой',pr:[790,720,690,650],sel:0,pics:['ktg26/ktg26-105969.jpg','kompot-suhofruct-ava.jpg'],v:V4},
-  {no:'Ланч',name:'Ланч №1',sub:'Напиток на выбор: компот 250 мл или вода 500 мл + пирожок',pr:[280,260,240,220],sel:0,lunch:1,pics:['kompot-suhofruct-ava.jpg'],v:DR},
-  {no:'Ланч',name:'Ланч №2',sub:'Напиток на выбор: компот 250 мл или вода 500 мл + сэндвич',pr:[370,350,330,310],sel:0,lunch:1,pics:['sendvich-cezar-dlya-personala-3.jpg','kompot-suhofruct-ava.jpg'],v:DR},
-  {no:'Ланч',name:'Ланч №3',sub:'Напиток на выбор: компот 250 мл или вода 500 мл + сэндвич + яблоко',pr:[420,400,380,360],sel:0,lunch:1,pics:['sendvich-s-kuricej-i-bekonom-dlya-personala-1.jpg','kompot-suhofruct-ava.jpg'],v:DR}
+  {no:'Ланч',name:'Ланч №1',sub:'Напиток на выбор: компот 250 мл или вода 500 мл + пирожок',pr:[280,260,240,220],sel:0,lunch:1,pics:['./lanch-1.jpg'],v:DR},
+  {no:'Ланч',name:'Ланч №2',sub:'Напиток на выбор: компот 250 мл или вода 500 мл + сэндвич',pr:[370,350,330,310],sel:0,lunch:1,pics:['./lanch-2.jpg'],v:DR},
+  {no:'Ланч',name:'Ланч №3',sub:'Напиток на выбор: компот 250 мл или вода 500 мл + сэндвич + яблоко',pr:[420,400,380,360],sel:0,lunch:1,pics:['./lanch-3.jpg'],v:DR}
 ];
 var TIERS=[20,30,50,100],MINP=20;
 function tier(n){return n>=100?3:n>=50?2:n>=30?1:0}
@@ -735,14 +736,13 @@ function renderRows(){
 
 function short(v){return v.replace(/\s*\(\d+\s*(гр|мл)\)/g,'')}
 function setCard(s,i){
-  var lo=Math.min.apply(0,s.pr);
-  return '<div class="set"><div class="set__pics'+(s.pics.length>1?' two':'')+'">'+s.pics.map(function(p){return '<img src="'+IMG+p+'" alt="" loading="lazy">'}).join('')+'</div>'+
+  return '<div class="set"><div class="set__pics'+(s.pics.length>1?' two':'')+'">'+s.pics.map(function(p){return '<img src="'+(p.charAt(0)==='.'?p:IMG+p)+'" alt="" loading="lazy">'}).join('')+'</div>'+
     '<div class="set__body">'+(s.lunch?'':'<span class="set__no">'+s.no+'</span>')+'<h3>'+s.name+'</h3>'+
       '<p class="set__sub">'+s.sub+'</p>'+
       dd('ss:'+i,s.lunch?s.v[s.sel]:'Вариант '+(s.sel+1)+' из '+s.v.length,s.v.map(function(v,k){return {t:(s.lunch?'':(k+1)+'. ')+short(v),on:k===s.sel}}))+
       (s.lunch?'':'<p class="set__comp">'+s.v[s.sel]+'</p>')+
-      '<div class="set__price"><b>от '+rub(lo)+'</b><span>на персону</span></div>'+
-      '<div class="tier">'+s.pr.map(function(p,k){return '<div'+(k===3?' class="lo"':'')+'><small>'+(k===3?'100+':TIERS[k])+' чел.</small><b>'+rub(p)+'</b></div>'}).join('')+'</div>'+
+      '<div class="set__price"><b>'+rub(s.pr[s.t||0])+'</b><span>на персону</span></div>'+
+      '<div class="tier" role="tablist" aria-label="Цена за персону по числу людей">'+s.pr.map(function(p,k){var on=k===(s.t||0);return '<button type="button" role="tab" aria-selected="'+on+'"'+(on?' class="on"':'')+' data-tier="'+i+':'+k+'"><small>'+(k===3?'100+':TIERS[k])+' чел.</small><b>'+rub(p)+'</b></button>'}).join('')+'</div>'+
       '<button type="button" class="btn btn--p" data-toset="'+i+'">Добавить в привоз</button>'+
     '</div></div>';
 }
@@ -843,8 +843,10 @@ document.addEventListener('click',function(e){
   var del=e.target.closest('[data-del]');
   if(del){ROWS.splice(+del.dataset.del,1);all();return}
   if(e.target.closest('[data-add]')){var p=Math.min(3,ROWS.length);ROWS.push({part:p,t:PARTS[p][1],n:30,set:2});all();return}
+  var tr=e.target.closest('[data-tier]');
+  if(tr){var a=tr.dataset.tier.split(':');SETS[+a[0]].t=+a[1];renderSets();return}
   var ts=e.target.closest('[data-toset]');
-  if(ts){var q=Math.min(3,ROWS.length);if(ROWS.length<6)ROWS.push({part:q,t:PARTS[q][1],n:30,set:+ts.dataset.toset});all();document.getElementById('privozy').scrollIntoView({behavior:'smooth'});return}
+  if(ts){var q=Math.min(3,ROWS.length);if(ROWS.length<6)ROWS.push({part:q,t:PARTS[q][1],n:TIERS[SETS[+ts.dataset.toset].t||0],set:+ts.dataset.toset});all();document.getElementById('privozy').scrollIntoView({behavior:'smooth'});return}
   var sg=e.target.closest('[data-scen-go]');
   if(sg){pickScen(+sg.dataset.scenGo);return}
   var ty=e.target.closest('[data-type]');
