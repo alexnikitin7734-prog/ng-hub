@@ -48,7 +48,8 @@ var ART={
 'Sportinia L-Carnitine Ананас':'sportinia-l-carnitine-ananas',
 'WK UP Zero Гуава-персик':'wk-up-zero-guava-persik',
 'WK UP Zero Клубничный мохито':'wk-up-zero-klubnichnyy-mohito',
-'WK UP Zero Шампань':'wk-up-zero-shampan'
+'WK UP Zero Шампань':'wk-up-zero-shampan',
+'Фрукты в стакане':'frukty-v-stakane'
 };
 
 var PART_T={soup:'Первое',main:'Второе',salad:'Салаты',bake:'Сэндвичи и выпечка',extra:'Десерты',drink:'Напитки'};
@@ -181,7 +182,7 @@ function paint(name){
 }
 function posterCard(x){
   var p=PRICE[x.name],key='d:'+x.id,inC=cartDish[x.id],a=ART[x.name];
-  var h='<article class="pc">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:x,'pc__img')+'<div class="ds__body">';
+  var h='<article class="ds ds--w">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:x,'ds__img')+'<div class="ds__body">';
   h+='<span class="ds__part">'+esc(x.partTitle)+'</span><h4 class="ds__name">'+esc(x.name)+'</h4>';
   h+='<div class="ds__meta"><span>'+esc(x.weight)+'</span></div>';
   h+='<div class="ds__row">';
