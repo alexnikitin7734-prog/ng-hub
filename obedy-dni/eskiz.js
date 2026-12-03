@@ -43,6 +43,8 @@ var PANO={
 // Постеры напитков «Каждый день»: название → файл в art/
 var ART={
 'Sportinia Energy G3':'sportinia-energy-g3',
+'Sportinia Guarana Zero':'sportinia-guarana-zero',
+'WK UP Zero Гранат-яблоко':'wk-up-zero-granat-yabloko',
 'Sportinia L-Carnitine Ананас':'sportinia-l-carnitine-ananas',
 'WK UP Zero Гуава-персик':'wk-up-zero-guava-persik',
 'WK UP Zero Клубничный мохито':'wk-up-zero-klubnichnyy-mohito',
