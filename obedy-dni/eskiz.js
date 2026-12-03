@@ -148,9 +148,9 @@ function setCard(d,s){
   h+='</div></article>';
   return h;
 }
-function dishCard(x,wide){
+function dishCard(x,wide,noimg){
   var p=PRICE[x.name],k=x.kbju,kc=kcal(x),key='d:'+x.id,inC=cartDish[x.id];
-  var h='<article class="ds'+(wide?' ds--w':'')+'">'+img(x,'ds__img')+'<div class="ds__body">';
+  var h='<article class="ds'+(wide?' ds--w':'')+'">'+(noimg?'':img(x,'ds__img'))+'<div class="ds__body">';
   h+='<span class="ds__part">'+esc(x.partTitle)+'</span><h4 class="ds__name">'+esc(x.name)+'</h4>';
   h+='<div class="ds__meta"><span>'+esc(x.weight)+'</span>'+(kc!=null?'<span>'+kc+' ккал</span>':'')+'</div>';
   if(x.composition)h+='<p class="ds__comp">'+esc(x.composition)+'</p>';
@@ -174,7 +174,7 @@ function renderBody(){
   }
   if(cat==='all'||cat==='always'){
     if(cat==='all')h+='<h3 class="mn__h">Каждый день</h3>';
-    h+='<div class="grid als">'+M.always.map(function(x){return dishCard(x,true)}).join('')+'</div>';
+    h+='<div class="grid als">'+M.always.map(function(x){return dishCard(x,true,true)}).join('')+'</div>';
   }
   elBody.innerHTML=h;
 }
