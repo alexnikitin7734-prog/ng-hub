@@ -1,0 +1,40 @@
+name: obedy-menu
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obedy-menu
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Скачать меню
+        run: |
+          curl -fsS --retry 3 --max-time 60 https://nikolay.search-api.ru/food/api/public/menu -o /tmp/menu.json
+          python3 - <<'PY'
+          import json
+          m = json.load(open('/tmp/menu.json', encoding='utf8'))
+          assert isinstance(m.get('days'), list) and m['days'], 'нет days'
+          print('days:', len(m['days']), m.get('from'), '…', m.get('to'))
+          PY
+          cp /tmp/menu.json obedy-dni/menu.json
+
+      - name: Закоммитить, если изменилось
+        run: |
+          if git diff --quiet -- obedy-dni/menu.json; then echo "без изменений"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add obedy-dni/menu.json
+          git commit -m "Обеды: меню на $(TZ=Europe/Moscow date +%d.%m.%Y)"
+          git pull --rebase
+          git push
