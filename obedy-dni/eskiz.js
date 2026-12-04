@@ -6,7 +6,7 @@ function go(M){
 // Заказ на завтра — до 15:00, а не до deadline Коли (Маша т.21 №1764); напитки — без брендов и энергетиков (№1765, №1773, №1776)
 M.deadline='15:00';
 // завтраки — по категории Коли (Маша т.21 №1791, выгрузка с №1798)
-M.always.forEach(function(x){if(x.category==='breakfast')x.part='breakfast'});
+M.always.forEach(function(x){if(x.category==='breakfast'){x.part='breakfast';x.partTitle='Завтрак'}});
 M.always=M.always.filter(function(x){return x.part!=='drink'||!/Sportinia|WK UP|«Рич»|«Добрый»|«Черноголовка»/.test(x.name)});
 
 // Цены комплексов за персону — из приложения Коли (ABA FOOD), 04.12
@@ -174,6 +174,7 @@ var WS=['вс','пн','вт','ср','чт','пт','сб'];
 var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 
 var IC={
+chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
 cart:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>',
 ok:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
 plus:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -224,12 +225,13 @@ function renderDays(){
       var j=i;while(j+1<shown.length&&!shown[j+1].workday)j++;
       var a=D(shown[i].date).getUTCDay(),b=D(shown[j].date).getUTCDay();
       var lab=i===j?WS[a]+' '+ddmm(d.date):WS[a]+'–'+WS[b];
-      h+='<div class="day day--off"><b>'+lab.charAt(0).toUpperCase()+lab.slice(1)+'</b><small>выходной</small></div>';
+      h+='<div class="day day--off"><small>'+(i===j?WS[a]:WS[a]+'–'+WS[b])+'</small><b>'+(i===j?d.date.slice(8,10):d.date.slice(8,10)+'–'+shown[j].date.slice(8,10))+'</b><small>выходной</small></div>';
       i=j+1;continue;
     }
     var w=D(d.date).getUTCDay();
-    if(!d.open)h+='<div class="day day--off"><b>'+dayLabel(d)+'</b><small>приём закрыт</small></div>';
-    else h+='<button type="button" class="day'+(d.date===cur?' on':'')+'" data-day="'+d.date+'"><b>'+dayLabel(d)+'</b><small>'+WD[w]+'</small></button>';
+    var top=d.date===tomorrow?'завтра':WS[w],mo=MON[+d.date.slice(5,7)-1].slice(0,3);
+    if(!d.open)h+='<div class="day day--off"><small>'+top+'</small><b>'+d.date.slice(8,10)+'</b><small>закрыт</small></div>';
+    else h+='<button type="button" class="day'+(d.date===cur?' on':'')+'" data-day="'+d.date+'" aria-label="'+esc(dayLabel(d))+'"><small>'+top+'</small><b>'+d.date.slice(8,10)+'</b><small>'+mo+'</small></button>';
     i++;
   }
   elDays.innerHTML=h;
@@ -252,6 +254,8 @@ function head(){
 function renderCats(){
   var d=curDay(),h='<button type="button" data-cat="all"'+(cat==='all'?' class="on"':'')+'>Всё меню</button>';
   h+='<button type="button" data-cat="sets"'+(cat==='sets'?' class="on"':'')+'>Комплексы дня<small>'+base(d).length+'</small></button>';
+  if(M.lunches&&M.lunches.length)h+='<button type="button" data-cat="lunch"'+(cat==='lunch'?' class="on"':'')+'>Ланч<small>'+M.lunches.length+'</small></button>';
+  var nb=bfast().length;if(nb)h+='<button type="button" data-cat="breakfast"'+(cat==='breakfast'?' class="on"':'')+'>Завтраки<small>'+nb+'</small></button>';
   ORDER.forEach(function(p){
     var n=d.dishes.filter(function(x){return x.part===p}).length;
     if(n)h+='<button type="button" data-cat="'+p+'"'+(cat===p?' class="on"':'')+'>'+PART_T[p]+'<small>'+n+'</small></button>';
@@ -341,7 +345,7 @@ function posterCard(x){
   return h;
 }
 function always(){
-  var gs=ORDER.filter(function(p){return p!=='drink'&&M.always.some(function(x){return x.part===p})});
+  var gs=ORDER.filter(function(p){return p!=='drink'&&p!=='breakfast'&&M.always.some(function(x){return x.part===p})});
   if(gs.indexOf(alc)<0)alc=gs[0];
   var h='<div class="tabs alc">'+gs.map(function(p){return '<button type="button"'+(p===alc?' class="on"':'')+' data-alc="'+p+'">'+PART_T[p]+'<small>'+M.always.filter(function(x){return x.part===p}).length+'</small></button>'}).join('')+'</div>';
   h+='<div class="mis">'+M.always.filter(function(x){return x.part===alc}).map(microRow).join('')+'</div>';
@@ -351,28 +355,41 @@ function always(){
   return h;
 }
 // «Ланч» — наборы Коли с выбором (lunches в выгрузке, т.21 №1798): цена набора + доплаты за выбранное
-var lsel={},DS={};M.always.forEach(function(x){DS[x.id]=x});
+var lsel={},DS={},ddOpen=null;M.always.forEach(function(x){DS[x.id]=x});
 function lunchCard(l){
   var sel=lsel[l.key]||(lsel[l.key]=l.options.map(function(){return 0})),key='l:'+l.key,n=persons[l.key]||MIN_P,inC=cartDish[key];
   var items=l.options.map(function(o,i){return o.items[sel[i]]}),pr=l.price+items.reduce(function(a,it){return a+it.surcharge},0);
   var h='<article class="cx lu"><div class="cx__pics">'+items.map(function(it){var x=DS[it.dishId],a=x&&artOf(x.name);return x?img(a?{photo:'art/'+a+'.webp',name:x.name}:pic(x),'cx__pic'):''}).join('')+'</div>';
   h+='<div class="cx__body"><div class="cx__top"><h3>'+esc(l.name)+'</h3></div><p class="cx__sub">'+esc(l.description)+'</p>';
   l.options.forEach(function(o,i){
-    h+='<div class="lu__g"><span class="lu__t">'+esc(o.title)+'</span><div class="lu__ch">'+o.items.map(function(it,j){var x=DS[it.dishId];return x?'<button type="button"'+(j===sel[i]?' class="on"':'')+' data-lu="'+l.key+'" data-lg="'+i+'" data-li="'+j+'">'+esc(x.name)+(it.surcharge?' <em>+'+it.surcharge+'</em>':'')+'</button>':''}).join('')+'</div></div>';
+    var it=o.items[sel[i]],x=DS[it.dishId],op=ddOpen===l.key+'|'+i;
+    if(o.items.length===1){h+='<div class="lu__g"><span class="lu__t">'+esc(o.title)+'</span><div class="lu__one">'+esc(x?x.name:'')+'</div></div>';return}
+    h+='<div class="lu__g"><span class="lu__t">'+esc(o.title)+'</span><div class="dd'+(op?' open':'')+'"><button type="button" class="dd__b" data-ludd="'+l.key+'|'+i+'" aria-expanded="'+op+'"><span>'+esc(x?x.name:'')+(it.surcharge?' <em>+'+it.surcharge+' ₽</em>':'')+'</span>'+IC.chev+'</button>';
+    if(op)h+='<div class="dd__l" role="listbox">'+o.items.map(function(it2,j){var y=DS[it2.dishId];return y?'<button type="button" role="option" aria-selected="'+(j===sel[i])+'"'+(j===sel[i]?' class="on"':'')+' data-lu="'+l.key+'" data-lg="'+i+'" data-li="'+j+'"><span>'+esc(y.name)+'</span><em>'+(it2.surcharge?'+'+it2.surcharge+' ₽':'входит')+'</em></button>':''}).join('')+'</div>';
+    h+='</div></div>';
   });
+
   h+='<div class="cx__buy"><div class="cx__pr"><b>'+money(pr)+'</b><span>за набор</span></div><div class="cx__tot">'+n+' шт. · <b>'+money(pr*n)+'</b></div><div class="cx__row">'+stepper(key,n)+'<button type="button" class="btn btn--p'+(inC?' on':'')+'" data-tocart="d:'+key+'">'+(inC?IC.ok+'В корзине':IC.cart+'В корзину')+'</button></div></div>';
   return h+'</div></article>';
 }
+function bfast(){return M.always.filter(function(x){return x.part==='breakfast'})}
 function renderBody(){
   var d=curDay(),h='';
   if(cat==='all'||cat==='sets'){
     if(cat==='all')h+='<h3 class="mn__h">Комплексы дня</h3>';
     h+=pano(d)+'<div class="cxs" style="--n:'+base(d).length+'">'+base(d).map(function(s){return setCard(d,s)}).join('')+'</div>';
-    if(M.lunches&&M.lunches.length)h+='<h3 class="mn__h" id="menu-lunch">Ланч</h3><div class="cxs lus" style="--n:'+M.lunches.length+'">'+M.lunches.map(lunchCard).join('')+'</div>';
+  }
+  if((cat==='all'||cat==='lunch')&&M.lunches&&M.lunches.length){
+    if(cat==='all')h+='<h3 class="mn__h" id="menu-lunch">Ланч</h3>';
+    h+='<div class="cxs lus" style="--n:'+M.lunches.length+'">'+M.lunches.map(lunchCard).join('')+'</div>';
+  }
+  if(cat==='all'||cat==='breakfast'){
+    if(cat==='all')h+='<h3 class="mn__h">Завтраки</h3>';
+    h+='<div class="dss">'+bfast().map(function(x){return dishCard(x,true)}).join('')+'</div>';
   }
   if(cat==='all'){
     h+='<h3 class="mn__h">Блюда дня поштучно</h3><div class="dss">'+ORDER.map(function(p){return d.dishes.filter(function(x){return x.part===p}).map(function(x){return dishCard(x,true)}).join('')}).join('')+'</div>';
-  }else if(PART_T[cat]){
+  }else if(PART_T[cat]&&cat!=='breakfast'){
     h+='<div class="dss">'+d.dishes.filter(function(x){return x.part===cat}).map(function(x){return dishCard(x,true)}).join('')+'</div>';
   }
   if(cat==='all'||cat==='always'){
@@ -386,7 +403,7 @@ function all(){renderDays();head();renderCats();renderBody()}
 // строка меню под поиском: #menu-soup → вкладка «Первое» и прокрутка к меню; #menu-napitki → «Каждый день», к блоку напитков
 function jump(){
   var m=/^#menu-(\w+)$/.exec(location.hash);if(!m)return;
-  var c=m[1];cat=c==='napitki'?'always':c;renderCats();renderBody();
+  var c=m[1];cat=c==='napitki'?'always':c;ddOpen=null;renderCats();renderBody();
   document.querySelectorAll('.hdr26-sect__l[href^="#menu-"]').forEach(function(a){if(a.getAttribute('href')===location.hash)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   var el=c==='napitki'?[].filter.call(document.querySelectorAll('.mn__h'),function(h){return h.textContent==='Напитки'})[0]:document.querySelector('[data-mn]');
   if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(document.querySelector('.hdr26')||{offsetHeight:0}).offsetHeight-12,behavior:'smooth'});
@@ -401,7 +418,9 @@ document.addEventListener('click',function(e){
   if(t=e.target.closest('[data-dnav]')){elDays.scrollBy({left:t.dataset.dnav*elDays.clientWidth*.7,behavior:'smooth'});return}
   if(t=e.target.closest('[data-alc]')){alc=t.dataset.alc;renderBody();return}
   if(t=e.target.closest('[data-cat]')){cat=t.dataset.cat;renderCats();renderBody();return}
-  if(t=e.target.closest('[data-lu]')){lsel[t.dataset.lu][+t.dataset.lg]=+t.dataset.li;renderBody();return}
+  if(t=e.target.closest('[data-ludd]')){ddOpen=ddOpen===t.dataset.ludd?null:t.dataset.ludd;renderBody();return}
+  if(t=e.target.closest('[data-lu]')){lsel[t.dataset.lu][+t.dataset.lg]=+t.dataset.li;ddOpen=null;renderBody();return}
+  if(ddOpen&&!e.target.closest('.dd')){ddOpen=null;renderBody()}
   if(t=e.target.closest('[data-komp]')){komp[t.dataset.komp]=!komp[t.dataset.komp];renderBody();return}
   if(t=e.target.closest('[data-var]')){vars[t.dataset.var]=+t.dataset.v;renderBody();return}
   if(t=e.target.closest('[data-st]')){

@@ -15,7 +15,7 @@
 .pit .mn__dl{font-size:15px;color:var(--t2)}
 .pit .mn__dl b{font-weight:600;color:var(--ink)}
 
-.pit .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:14px}
+.pit .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .pit .days::-webkit-scrollbar{display:none}
 .pit .day{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:104px;height:60px;padding:0 16px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--border);text-align:left;transition:border-color .2s,background-color .2s}
 .pit .day b{font-weight:600;font-size:15px;line-height:20px;color:var(--ink);white-space:nowrap}
@@ -188,7 +188,7 @@
 .pit .dh__pk small{display:block;font-size:13px;line-height:18px;color:var(--t2)}
 .pit .dh__pk .btn{height:40px;padding:0 18px;flex:0 0 auto}
 @media (max-width:767px){.pit .dh__pk{left:8px;right:8px;bottom:8px;padding:8px 8px 8px 12px}.pit .dh__pk small{display:none}}
-.pit .days-w{position:relative}
+.pit .days-w{position:relative;background:var(--card);border-radius:var(--r-lg);padding:12px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .pit .days__nav{position:absolute;top:30px;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--border);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.12);transition:border-color .2s}
 .pit .days__nav:hover{border-color:var(--a)}
 .pit .days__nav[hidden]{display:none}
@@ -219,3 +219,30 @@
 .pit .lu__ch button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .pit .lu__ch button.on em{color:rgba(255,255,255,.7)}
 .pit .lu .cx__buy{margin-top:auto;padding-top:14px}
+
+/* календарь — плитки «день недели / число / месяц», выбранный день — оранжевый (Маша т.21 №1802) */
+.pit .days .day{align-items:center;gap:0;min-width:68px;height:78px;padding:0 10px;background:var(--page);border-color:transparent}
+.pit .days .day b{font-size:24px;line-height:30px;font-weight:700}
+.pit .days .day small{font-size:11px;line-height:14px;text-transform:uppercase;letter-spacing:.04em}
+.pit .days button.day:hover{border-color:var(--a);background:var(--card)}
+.pit .days .day.on{background:var(--a);border-color:var(--a);box-shadow:0 6px 16px -6px var(--a)}
+.pit .days .day.on b,.pit .days .day.on small{color:#fff}
+.pit .days .day--off{background:transparent;border:1px dashed var(--border)}
+.pit .days__nav{top:50%}
+@media (max-width:767px){.pit .days .day{min-width:58px;height:70px}.pit .days .day b{font-size:21px}.pit .days-w{padding:10px;border-radius:var(--r-md)}}
+/* ланч — свой выпадающий список (без select) */
+.pit .dd{position:relative}
+.pit .dd__b{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);font-size:14px;line-height:18px;color:var(--ink);text-align:left;transition:border-color .2s}
+.pit .dd__b span{flex:1;min-width:0}
+.pit .dd__b em{font-style:normal;color:var(--a);font-weight:600;white-space:nowrap}
+.pit .dd__b svg{flex:none;color:var(--t2);transition:transform .2s}
+.pit .dd__b:hover,.pit .dd.open .dd__b{border-color:var(--a)}
+.pit .dd.open .dd__b svg{transform:rotate(180deg)}
+.pit .dd__l{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;max-height:280px;overflow:auto;padding:4px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px -8px rgba(0,0,0,.18)}
+.pit .dd__l button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;font-size:14px;line-height:18px;color:var(--ink);text-align:left}
+.pit .dd__l button span{flex:1;min-width:0}
+.pit .dd__l button em{font-style:normal;font-size:12px;color:var(--t2);white-space:nowrap}
+.pit .dd__l button:hover{background:var(--page)}
+.pit .dd__l button.on{background:var(--a-t)}
+.pit .dd__l button.on em{color:var(--a)}
+.pit .lu__one{min-height:40px;display:flex;align-items:center;padding:8px 12px;border-radius:12px;background:var(--page);font-size:14px;line-height:18px;color:var(--ink)}
