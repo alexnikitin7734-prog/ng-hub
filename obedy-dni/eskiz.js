@@ -355,11 +355,12 @@ function always(){
   return h;
 }
 // «Ланч» — наборы Коли с выбором (lunches в выгрузке, т.21 №1798): цена набора + доплаты за выбранное
-var lsel={},DS={},ddOpen=null;M.always.forEach(function(x){DS[x.id]=x});
+var lsel={},DS={},ddOpen=null,LP={light:1,standard:1,hit:1};M.always.forEach(function(x){DS[x.id]=x});
 function lunchCard(l){
   var sel=lsel[l.key]||(lsel[l.key]=l.options.map(function(){return 0})),key='l:'+l.key,n=persons[l.key]||MIN_P,inC=cartDish[key];
   var items=l.options.map(function(o,i){return o.items[sel[i]]}),pr=l.price+items.reduce(function(a,it){return a+it.surcharge},0);
-  var h='<article class="cx lu"><div class="cx__pics">'+items.map(function(it){var x=DS[it.dishId],a=x&&artOf(x.name);return x?img(a?{photo:'art/'+a+'.webp',name:x.name}:pic(x),'cx__pic'):''}).join('')+'</div>';
+  // фото набора на пледе (Маша т.21 №1801–1806); нет фото — картинки выбранного
+  var h='<article class="cx lu">'+(LP[l.key]?img({photo:'lanch/'+l.key+'.webp',name:l.name},'cx__photo'):'<div class="cx__pics">'+items.map(function(it){var x=DS[it.dishId],a=x&&artOf(x.name);return x?img(a?{photo:'art/'+a+'.webp',name:x.name}:pic(x),'cx__pic'):''}).join('')+'</div>');
   h+='<div class="cx__body"><div class="cx__top"><h3>'+esc(l.name)+'</h3></div><p class="cx__sub">'+esc(l.description)+'</p>';
   l.options.forEach(function(o,i){
     var it=o.items[sel[i]],x=DS[it.dishId],op=ddOpen===l.key+'|'+i;
