@@ -170,7 +170,8 @@ var ART={
 'Сок «Добрый» апельсин':'sok-apelsin',
 'Сок «Добрый» мультифрукт':'sok-multifrukt',
 'Сок «Добрый» яблоко':'sok-yabloko',
-'Фрукты в стакане':'frukty-v-stakane'
+'Фрукты в стакане':'frukty-v-stakane',
+'Фрукты':'frukty-v-stakane' // у Коли теперь просто «Фрукты» (Маша т.21 №1867)
 };
 function artOf(n){for(var k in ART)if(n.indexOf(k)===0)return ART[k]}
 
