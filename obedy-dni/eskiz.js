@@ -270,7 +270,7 @@ function setCard(d,s){
   var items=s.parts.map(function(p){return pick(d,p,v)}).filter(Boolean);
   var kc=items.reduce(function(a,x){return a+(kcal(x)||0)},0);
   // компот к комплексу опцией, как у Коли (Маша т.21 №1770)
-  var kp0=PRICE['Компот'],pr=SET_PRICE[s.name]&&SET_PRICE[s.name]+(komp[key]&&kp0||0),n=persons[key]||MIN_P,kp=KP[items.map(function(x){return x.id}).sort().join('+')];
+  var kp0=PRICE[Object.keys(PRICE).filter(function(k){return k.indexOf('Компот')===0})[0]],pr=SET_PRICE[s.name]&&SET_PRICE[s.name]+(komp[key]&&kp0||0),n=persons[key]||MIN_P,kp=KP[items.map(function(x){return x.id}).sort().join('+')];
   var inC=cartSets[key];
   var h='<article class="cx'+(hl===s.name?' hl':'')+'" data-set="'+esc(s.name)+'">';
   if(kp)h+=img({photo:'komplekt/'+kp+'.webp',name:s.name},'cx__photo');
