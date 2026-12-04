@@ -163,3 +163,9 @@
 .pit .als .ds__row{flex-wrap:wrap}
 @media (max-width:1100px){.pit .als{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:767px){.pit .als{grid-template-columns:1fr;gap:10px}}
+/* полевая кухня — ролик доставка + полевая кухня (Маша т.21 №1705) */
+.pit .pk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;background:var(--card);border-radius:var(--r-lg);padding:20px 36px 20px 20px}
+.pit .pk__v{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-md);background:#222}
+.pit .pk .h2{font-size:26px;line-height:34px}
+.pit .pk .lead{margin-bottom:20px}
+@media (max-width:767px){.pit .pk{grid-template-columns:1fr;gap:16px;padding:12px 12px 20px}.pit .pk__text{padding:0 6px}.pit .pk .h2{font-size:22px;line-height:29px}.pit .pk .btn{width:100%}}
