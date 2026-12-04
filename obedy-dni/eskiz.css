@@ -40,7 +40,10 @@
 .pit .pano__v i{position:absolute;top:0;bottom:0;background:rgba(24,20,18,.58);opacity:0;transition:opacity .25s ease}
 .pit .pano__v i.on{opacity:1}
 .pit .cx{transition:box-shadow .25s}
-.pit .cx.hl{box-shadow:0 0 0 2px var(--ink)}
+/* свечение на ховер градиентом: оранжевый → розовый → фиолетовый (Маша т.21 №1698) */
+.pit{--glow:-14px 4px 36px -4px rgba(254,93,38,.75),0 14px 36px -6px rgba(255,77,141,.6),14px -4px 36px -4px rgba(139,92,246,.75),0 -10px 30px -8px rgba(255,120,50,.45)}
+.pit .cx.hl,.pit .ds:hover,.pit .mi:hover{box-shadow:var(--glow)}
+.pit .ds,.pit .mi{transition:box-shadow .25s}
 .pit .cxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .pit .cx{background:var(--card);border-radius:var(--r-lg);display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .pit .cx__pics{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;height:150px;background:#f0f0f0}
