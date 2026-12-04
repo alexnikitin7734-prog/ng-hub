@@ -176,6 +176,9 @@ var BL={'0504170c-48cf-4e93-b81f-308e42888b2d':1,'07b368ae-1f80-43cd-94d1-d26df3
 
 var PART_T={breakfast:'Завтраки',soup:'Первое',main:'Второе',salad:'Салаты',bake:'Сэндвичи и выпечка',extra:'Десерты',drink:'Напитки'};
 var ORDER=['breakfast','soup','main','salad','bake','extra','drink'];
+// фильтры — категории Коли (поле category в выгрузке), в каждой весь его ассортимент (Маша т.21 №1817–1818)
+var CAT_T={soup:'Первое',main:'Второе',salad:'Салаты',sandwich:'Сэндвичи и роллы',bake:'Выпечка и пирожки',bliny:'Блины',side:'Гарниры и овощные блюда',dessert:'Десерты и фрукты',bread:'Хлеб',sauce:'Соусы',cutlery:'Приборы',drink:'Напитки'};
+var CATS=Object.keys(CAT_T);
 var WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 var WS=['вс','пн','вт','ср','чт','пт','сб'];
 var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -263,9 +266,9 @@ function renderCats(){
   h+='<button type="button" data-cat="sets"'+(cat==='sets'?' class="on"':'')+'>Комплексы дня<small>'+base(d).length+'</small></button>';
   if(M.lunches&&M.lunches.length)h+='<button type="button" data-cat="lunch"'+(cat==='lunch'?' class="on"':'')+'>Ланч<small>'+M.lunches.length+'</small></button>';
   var nb=bfast().length;if(nb)h+='<button type="button" data-cat="breakfast"'+(cat==='breakfast'?' class="on"':'')+'>Завтраки<small>'+nb+'</small></button>';
-  ORDER.forEach(function(p){
-    var n=d.dishes.filter(function(x){return x.part===p}).length;
-    if(n)h+='<button type="button" data-cat="'+p+'"'+(cat===p?' class="on"':'')+'>'+PART_T[p]+'<small>'+n+'</small></button>';
+  CATS.forEach(function(c){
+    var n=ofCat(c).length;
+    if(n)h+='<button type="button" data-cat="'+c+'"'+(cat===c?' class="on"':'')+'>'+CAT_T[c]+'<small>'+n+'</small></button>';
   });
   if(M.always.length)h+='<button type="button" data-cat="always"'+(cat==='always'?' class="on"':'')+'>Каждый день<small>'+M.always.length+'</small></button>';
   elCats.innerHTML=h;
@@ -352,10 +355,10 @@ function posterCard(x){
   return h;
 }
 function always(){
-  var gs=ORDER.filter(function(p){return p!=='drink'&&p!=='breakfast'&&M.always.some(function(x){return x.part===p})});
+  var gs=CATS.filter(function(c){return c!=='drink'&&ofCat(c).length});
   if(gs.indexOf(alc)<0)alc=gs[0];
-  var h='<div class="tabs alc">'+gs.map(function(p){return '<button type="button"'+(p===alc?' class="on"':'')+' data-alc="'+p+'">'+PART_T[p]+'<small>'+M.always.filter(function(x){return x.part===p}).length+'</small></button>'}).join('')+'</div>';
-  h+='<div class="mis">'+M.always.filter(function(x){return x.part===alc}).map(microRow).join('')+'</div>';
+  var h='<div class="tabs alc">'+gs.map(function(p){return '<button type="button"'+(p===alc?' class="on"':'')+' data-alc="'+p+'">'+CAT_T[p]+'<small>'+ofCat(p).length+'</small></button>'}).join('')+'</div>';
+  h+='<div class="mis">'+ofCat(alc).map(microRow).join('')+'</div>';
   // напитки — постерами, как были, отдельным блоком ниже (Маша т.21 №1694, №1696)
   var dr=M.always.filter(function(x){return x.part==='drink'});
   if(dr.length)h+='<h3 class="mn__h">Напитки</h3><div class="als">'+dr.map(posterCard).join('')+'</div>';
@@ -380,6 +383,7 @@ function lunchCard(l){
   h+='<div class="cx__buy"><div class="cx__pr"><b>'+money(pr)+'</b><span>за набор</span></div><div class="cx__tot">'+n+' шт. · <b>'+money(pr*n)+'</b></div><div class="cx__row">'+stepper(key,n)+'<button type="button" class="btn btn--p'+(inC?' on':'')+'" data-tocart="d:'+key+'">'+(inC?IC.ok+'В корзине':IC.cart+'В корзину')+'</button></div></div>';
   return h+'</div></article>';
 }
+function ofCat(c){return M.always.filter(function(x){return x.category===c&&x.part!=='breakfast'})}
 function bfast(){return M.always.filter(function(x){return x.part==='breakfast'})}
 function renderBody(){
   var d=curDay(),h='';
@@ -397,8 +401,11 @@ function renderBody(){
   }
   if(cat==='all'){
     h+='<h3 class="mn__h">Блюда дня поштучно</h3><div class="dss">'+ORDER.map(function(p){return d.dishes.filter(function(x){return x.part===p}).map(function(x){return dishCard(x,true)}).join('')}).join('')+'</div>';
-  }else if(PART_T[cat]&&cat!=='breakfast'){
-    h+='<div class="dss">'+d.dishes.filter(function(x){return x.part===cat}).map(function(x){return dishCard(x,true)}).join('')+'</div>';
+  }else if(CAT_T[cat]){
+    // сначала то, что кухня готовит в выбранный день, потом остальной ассортимент категории
+    var dy={};d.dishes.forEach(function(x){dy[x.id]=1});
+    var a=ofCat(cat),cl=cat==='drink'?'als':'dss',card=cat==='drink'?posterCard:function(x){return dishCard(x,true)};
+    h+='<div class="'+cl+'">'+a.filter(function(x){return dy[x.id]}).concat(a.filter(function(x){return !dy[x.id]})).map(card).join('')+'</div>';
   }
   if(cat==='all'||cat==='always'){
     if(cat==='all')h+='<h3 class="mn__h">Каждый день</h3>';
@@ -408,12 +415,12 @@ function renderBody(){
   paint(hl);
 }
 function all(){renderDays();head();renderCats();renderBody()}
-// строка меню под поиском: #menu-soup → вкладка «Первое» и прокрутка к меню; #menu-napitki → «Каждый день», к блоку напитков
+// строка меню под поиском: #menu-soup → вкладка «Первое» и прокрутка к меню; #menu-sandwich → «Сэндвичи и роллы»
 function jump(){
   var m=/^#menu-(\w+)$/.exec(location.hash);if(!m)return;
-  var c=m[1];cat=c==='napitki'?'always':c;ddOpen=null;renderCats();renderBody();
+  var c=m[1];cat=c;ddOpen=null;renderCats();renderBody();
   document.querySelectorAll('.hdr26-sect__l[href^="#menu-"]').forEach(function(a){if(a.getAttribute('href')===location.hash)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
-  var el=c==='napitki'?[].filter.call(document.querySelectorAll('.mn__h'),function(h){return h.textContent==='Напитки'})[0]:document.querySelector('[data-mn]');
+  var el=document.querySelector('[data-mn]');
   if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(document.querySelector('.hdr26')||{offsetHeight:0}).offsetHeight-12,behavior:'smooth'});
 }
 window.addEventListener('hashchange',jump);
