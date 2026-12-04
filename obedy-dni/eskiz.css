@@ -41,8 +41,9 @@
 .pit .pano__v i.on{opacity:1}
 .pit .cx{transition:box-shadow .25s}
 /* свечение на ховер градиентом: оранжевый → розовый → фиолетовый (Маша т.21 №1698) */
-.pit{--glow:-14px 4px 36px -4px rgba(254,93,38,.75),0 14px 36px -6px rgba(255,77,141,.6),14px -4px 36px -4px rgba(139,92,246,.75),0 -10px 30px -8px rgba(255,120,50,.45)}
-.pit .cx.hl,.pit .ds:hover,.pit .mi:hover{box-shadow:var(--glow)}
+.pit{--glow:-6px 0 14px -5px rgba(254,93,38,.8),-4px 5px 14px -5px rgba(255,138,61,.8),0 6px 14px -5px rgba(255,77,141,.8),4px 5px 14px -5px rgba(217,70,239,.8),6px 0 14px -5px rgba(139,92,246,.8),4px -5px 14px -5px rgba(99,102,241,.7),0 -6px 14px -5px rgba(217,70,239,.7),-4px -5px 14px -5px rgba(255,77,141,.7);--ring:conic-gradient(from 210deg,#FE5D26,#FF8A3D,#FF4D8D,#D946EF,#8B5CF6,#6366F1,#D946EF,#FF4D8D,#FE5D26)}
+.pit .cx{border:1px solid transparent}
+.pit .cx.hl,.pit .ds:hover,.pit .mi:hover{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--ring) border-box;box-shadow:var(--glow)}
 .pit .ds,.pit .mi{transition:box-shadow .25s}
 .pit .cxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .pit .cx{background:var(--card);border-radius:var(--r-lg);display:flex;flex-direction:column;min-width:0;overflow:hidden}
