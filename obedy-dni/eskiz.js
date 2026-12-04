@@ -91,7 +91,7 @@ days.forEach(function(d,i){
 var tomorrow=(function(){var x=D(today);x.setUTCDate(x.getUTCDate()+1);return ymd(x)})();
 var shown=days.filter(function(d){return d.date>today}).slice(0,14);
 var cur=(shown.filter(function(d){return d.open})[0]||{}).date;
-var cat='all';
+var cat='all',alc=null;
 var cartSets={},cartDish={},persons={},vars={};
 var hl=q.get('hl')||null;
 
@@ -183,17 +183,6 @@ function paint(name){
   el.querySelectorAll('[data-pp]').forEach(function(v){v.classList.toggle('on',!!s&&s.parts.indexOf(v.dataset.pp)<0)});
   document.querySelectorAll('.cx[data-set]').forEach(function(c){c.classList.toggle('hl',!!s&&c.dataset.set===name)});
 }
-function posterCard(x){
-  var p=PRICE[x.name],key='d:'+x.id,inC=cartDish[x.id],a=ART[x.name];
-  var h='<article class="ds ds--w">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:x,'ds__img')+'<div class="ds__body">';
-  h+='<span class="ds__part">'+esc(x.partTitle)+'</span><h4 class="ds__name">'+esc(x.name)+'</h4>';
-  h+='<div class="ds__meta"><span>'+esc(x.weight)+'</span></div>';
-  h+='<div class="ds__row">';
-  if(p)h+='<b class="ds__pr">'+money(p)+'</b><button type="button" class="it__cart'+(inC?' on':'')+'" data-tocart="'+key+'">'+(inC?IC.ok+'В корзине':IC.cart+'В корзину')+'</button>';
-  else h+='<span class="ds__pr ds__pr--q">цена по запросу</span><button type="button" class="it__cart" data-zp-open>Запросить</button>';
-  h+='</div></div></article>';
-  return h;
-}
 function dishCard(x,wide){
   var p=PRICE[x.name],k=x.kbju,kc=kcal(x),key='d:'+x.id,inC=cartDish[x.id];
   var h='<article class="ds'+(wide?' ds--w':'')+'">'+img(BL[x.id]?{photo:'blyuda/'+x.id+'.webp',name:x.name}:x,'ds__img')+'<div class="ds__body">';
@@ -206,6 +195,34 @@ function dishCard(x,wide){
   else h+='<span class="ds__pr ds__pr--q">цена по запросу</span><button type="button" class="it__cart" data-zp-open>Запросить</button>';
   h+='</div></div></article>';
   return h;
+}
+// «Каждый день» — у Коли теперь весь ассортимент (72): микро-строки по группам, открыта одна (Маша т.21 №1692)
+function microRow(x){
+  var p=PRICE[x.name],key='d:'+x.id,inC=cartDish[x.id],a=ART[x.name],ph=a?'art/'+a+'.webp':BL[x.id]?'blyuda/'+x.id+'.webp':x.photo;
+  var h='<div class="mi">'+(ph?'<span class="mi__img"><img src="'+esc(ph)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>':'');
+  h+='<div class="mi__t"><b>'+esc(x.name)+'</b><small>'+esc(x.weight)+(p?' · '+money(p):'')+'</small></div>';
+  if(p)h+='<button type="button" class="mi__b'+(inC?' on':'')+'" data-tocart="'+key+'" aria-label="В корзину">'+(inC?IC.ok:IC.plus)+'</button>';
+  else h+='<button type="button" class="mi__q" data-zp-open>Запросить</button>';
+  return h+'</div>';
+}
+function posterCard(x){
+  var p=PRICE[x.name],key='d:'+x.id,inC=cartDish[x.id],a=ART[x.name];
+  var h='<article class="ds ds--w">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:x,'ds__img')+'<div class="ds__body">';
+  h+='<span class="ds__part">'+esc(x.partTitle)+'</span><h4 class="ds__name">'+esc(x.name)+'</h4>';
+  h+='<div class="ds__meta"><span>'+esc(x.weight)+'</span></div>';
+  h+='<div class="ds__row">';
+  if(p)h+='<b class="ds__pr">'+money(p)+'</b><button type="button" class="it__cart'+(inC?' on':'')+'" data-tocart="'+key+'">'+(inC?IC.ok+'В корзине':IC.cart+'В корзину')+'</button>';
+  else h+='<span class="ds__pr ds__pr--q">цена по запросу</span><button type="button" class="it__cart" data-zp-open>Запросить</button>';
+  h+='</div></div></article>';
+  return h;
+}
+function always(){
+  var gs=ORDER.filter(function(p){return M.always.some(function(x){return x.part===p})});
+  if(gs.indexOf(alc)<0)alc=gs[0];
+  var h='<div class="tabs alc">'+gs.map(function(p){return '<button type="button"'+(p===alc?' class="on"':'')+' data-alc="'+p+'">'+PART_T[p]+'<small>'+M.always.filter(function(x){return x.part===p}).length+'</small></button>'}).join('')+'</div>';
+  var xs=M.always.filter(function(x){return x.part===alc});
+  // напитки — постерами, как были (Маша т.21 №1694)
+  return h+(alc==='drink'?'<div class="als">'+xs.map(posterCard).join(''):'<div class="mis">'+xs.map(microRow).join(''))+'</div>';
 }
 function renderBody(){
   var d=curDay(),h='';
@@ -220,7 +237,7 @@ function renderBody(){
   }
   if(cat==='all'||cat==='always'){
     if(cat==='all')h+='<h3 class="mn__h">Каждый день</h3>';
-    h+='<div class="als">'+M.always.map(posterCard).join('')+'</div>';
+    h+=always();
   }
   elBody.innerHTML=h;
   paint(hl);
@@ -231,6 +248,7 @@ document.addEventListener('click',function(e){
   var t;
   if(t=e.target.closest('[data-day]')){cur=t.dataset.day;cat='all';hl=null;all();return}
   if((t=e.target.closest('.cx[data-set]'))&&matchMedia('(hover:none)').matches&&!e.target.closest('button,input')){hl=hl===t.dataset.set?null:t.dataset.set;paint(hl);return}
+  if(t=e.target.closest('[data-alc]')){alc=t.dataset.alc;renderBody();return}
   if(t=e.target.closest('[data-cat]')){cat=t.dataset.cat;renderCats();renderBody();return}
   if(t=e.target.closest('[data-var]')){vars[t.dataset.var]=+t.dataset.v;renderBody();return}
   if(t=e.target.closest('[data-st]')){
