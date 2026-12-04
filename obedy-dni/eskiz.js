@@ -3,11 +3,11 @@
 var EMB=JSON.parse(document.getElementById('menu-data').textContent);
 fetch('menu.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(m){go(m&&m.days&&m.days.length?m:EMB)},function(){go(EMB)});
 function go(M){
-// Заказ на завтра — до 15:00, а не до deadline Коли (Маша т.21 №1764); напитки — без брендов и энергетиков (№1765, №1773, №1776)
+// Заказ на завтра — до 15:00, а не до deadline Коли (Маша т.21 №1764); напитки — все, кроме энергетиков, бренды только на постерах не рисуем (№1765, №1816)
 M.deadline='15:00';
 // завтраки — по категории Коли (Маша т.21 №1791, выгрузка с №1798)
 M.always.forEach(function(x){if(x.category==='breakfast'){x.part='breakfast';x.partTitle='Завтрак'}});
-M.always=M.always.filter(function(x){return x.part!=='drink'||!/Sportinia|WK UP|«Рич»|«Добрый»|«Черноголовка»/.test(x.name)});
+M.always=M.always.filter(function(x){return x.part!=='drink'||!/Sportinia Energy|Sportinia Guarana|WK UP|[Ээ]нергет/.test(x.name)});
 
 // Цены комплексов за персону — из приложения Коли (ABA FOOD), 04.12
 var SET_PRICE={'Лёгкий':270,'Базовый':340,'Стандарт Хит':370,'Комфорт':440,'Максимум':520};
@@ -160,6 +160,13 @@ var ART={
 'Морс «Лесные ягоды»':'mors-lesnye-yagody',
 'Вода питьевая без газа':'voda-bez-gaza',
 'Вода питьевая с газом':'voda-s-gazom',
+'Лимонад «Черноголовка» Байкал':'limonad-baykal',
+'Лимонад «Черноголовка» Дюшес':'limonad-dyushes',
+'Лимонад «Черноголовка» Оригинальный':'limonad-originalnyy',
+'Лимонад «Черноголовка» Тархун':'limonad-tarhun',
+'Сок «Добрый» апельсин':'sok-apelsin',
+'Сок «Добрый» мультифрукт':'sok-multifrukt',
+'Сок «Добрый» яблоко':'sok-yabloko',
 'Фрукты в стакане':'frukty-v-stakane'
 };
 function artOf(n){for(var k in ART)if(n.indexOf(k)===0)return ART[k]}
