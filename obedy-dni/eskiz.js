@@ -217,12 +217,14 @@ function posterCard(x){
   return h;
 }
 function always(){
-  var gs=ORDER.filter(function(p){return M.always.some(function(x){return x.part===p})});
+  var gs=ORDER.filter(function(p){return p!=='drink'&&M.always.some(function(x){return x.part===p})});
   if(gs.indexOf(alc)<0)alc=gs[0];
   var h='<div class="tabs alc">'+gs.map(function(p){return '<button type="button"'+(p===alc?' class="on"':'')+' data-alc="'+p+'">'+PART_T[p]+'<small>'+M.always.filter(function(x){return x.part===p}).length+'</small></button>'}).join('')+'</div>';
-  var xs=M.always.filter(function(x){return x.part===alc});
-  // напитки — постерами, как были (Маша т.21 №1694)
-  return h+(alc==='drink'?'<div class="als">'+xs.map(posterCard).join(''):'<div class="mis">'+xs.map(microRow).join(''))+'</div>';
+  h+='<div class="mis">'+M.always.filter(function(x){return x.part===alc}).map(microRow).join('')+'</div>';
+  // напитки — постерами, как были, отдельным блоком ниже (Маша т.21 №1694, №1696)
+  var dr=M.always.filter(function(x){return x.part==='drink'});
+  if(dr.length)h+='<h3 class="mn__h">Напитки</h3><div class="als">'+dr.map(posterCard).join('')+'</div>';
+  return h;
 }
 function renderBody(){
   var d=curDay(),h='';
