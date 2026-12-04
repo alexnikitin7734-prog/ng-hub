@@ -3,6 +3,9 @@
 var EMB=JSON.parse(document.getElementById('menu-data').textContent);
 fetch('menu.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(m){go(m&&m.days&&m.days.length?m:EMB)},function(){go(EMB)});
 function go(M){
+// Заказ на завтра — до 15:00, а не до deadline Коли (Маша т.21 №1764); энергетики не показываем — там возраст (№1765)
+M.deadline='15:00';
+M.always=M.always.filter(function(x){return !/^(Sportinia Energy|Sportinia Guarana|WK UP)/.test(x.name)});
 
 // Цены комплексов за персону — из приложения Коли (ABA FOOD), 04.12
 var SET_PRICE={'Лёгкий':270,'Базовый':340,'Стандарт Хит':370,'Комфорт':440,'Максимум':520};
