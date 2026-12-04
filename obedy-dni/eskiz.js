@@ -282,7 +282,10 @@ document.addEventListener('click',function(e){
     if(v[0]==='s')cartSets[id]=!cartSets[id];else cartDish[id]=!cartDish[id];
     renderBody();return;
   }
-  if(e.target.closest('[data-zp-open]')){openZp();return}
+  // карточки «Почему с нами удобно» — попап с подробностями (Маша т.21 №1722)
+  if((t=e.target.closest('[data-pl]'))&&!e.target.closest('a')){openPl(t);return}
+  if(e.target.closest('[data-pp-x]')){$('[data-pp]').close();return}
+  if(e.target.closest('[data-zp-open]')){if($('[data-pp]').open)$('[data-pp]').close();openZp();return}
   if(e.target.closest('[data-zp-x]')){$('[data-zp]').close();return}
   // SEO «Читать далее», форма внизу — как попап, пока примерка
   if(t=e.target.closest('[data-seo-more]')){var sb=t.closest('[data-seo]');sb.classList.toggle('open');t.querySelector('span').textContent=sb.classList.contains('open')?'Свернуть':'Читать далее';return}
@@ -295,8 +298,15 @@ document.addEventListener('change',function(e){
   var t=e.target.closest('[data-sti]');if(!t)return;
   var k=t.dataset.sti.slice(2);persons[k]=Math.max(MIN_P,parseInt(t.value,10)||MIN_P);renderBody();
 });
+function openPl(c){
+  var ln=c.querySelector('.pl__links');
+  $('[data-pp-body]').innerHTML=c.querySelector('.pl__ic').outerHTML+'<h2 class="zp__t" id="pp-t">'+c.querySelector('h3').innerHTML+'</h2>'+c.querySelector('.pl__more').innerHTML+(ln?'<div class="pl__links">'+ln.innerHTML+'</div>':'');
+  $('[data-pp]').showModal();
+}
+document.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-pl]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPl(t)}});
 function openZp(){$('[data-zp-form]').hidden=false;$('[data-zp-ok]').hidden=true;$('[data-zp]').showModal()}
 $('[data-zp]').addEventListener('click',function(e){if(e.target===this)this.close()});
+$('[data-pp]').addEventListener('click',function(e){if(e.target===this)this.close()});
 
 if(!cur){elBody.innerHTML='<p class="lead">Меню на ближайшие дни ещё не опубликовано.</p>';renderDays();return}
 // ?day=2026-12-07 — открыть день; ?hl=Базовый — подсветить комплекс на панораме; ?demo=1 — один комплекс в корзине и доп для вида; ?cat=… — открыть категорию; ?popup=1 — открыть попап
