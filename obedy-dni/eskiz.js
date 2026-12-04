@@ -332,7 +332,7 @@ function paint(name){
 }
 function dishCard(x,wide){
   var p=PRICE[x.name],k=x.kbju,kc=kcal(x),key='d:'+x.id,inC=cartDish[x.id];
-  var a=artOf(x.name),h='<article class="ds'+(wide?' ds--w':'')+'">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:BL[x.id]?{photo:'blyuda/'+x.id+'.webp',name:x.name}:x,'ds__img')+'<div class="ds__body">';
+  var a=artOf(x.name),h='<article class="ds'+(wide?' ds--w':'')+'" data-id="'+x.id+'">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:BL[x.id]?{photo:'blyuda/'+x.id+'.webp',name:x.name}:x,'ds__img')+'<div class="ds__body">';
   h+='<span class="ds__part">'+esc(x.partTitle)+'</span><h4 class="ds__name">'+esc(x.name)+'</h4>';
   h+='<div class="ds__meta"><span>'+esc(x.weight)+'</span>'+(kc!=null?'<span>'+kc+' ккал</span>':'')+'</div>';
   if(x.composition)h+='<p class="ds__comp">'+esc(x.composition)+'</p>';
@@ -346,7 +346,7 @@ function dishCard(x,wide){
 // «Каждый день» — у Коли теперь весь ассортимент (72): микро-строки по группам, открыта одна (Маша т.21 №1692)
 function microRow(x){
   var p=PRICE[x.name],key='d:'+x.id,inC=cartDish[x.id],a=artOf(x.name),ph=a?'art/'+a+'.webp':BL[x.id]?'blyuda/'+x.id+'.webp':x.photo;
-  var h='<div class="mi">'+(ph?'<span class="mi__img"><img src="'+esc(ph)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>':'');
+  var h='<div class="mi" data-id="'+x.id+'">'+(ph?'<span class="mi__img"><img src="'+esc(ph)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>':'');
   h+='<div class="mi__t"><b>'+esc(x.name)+'</b><small>'+esc(x.weight)+(p?' · '+money(p):'')+'</small></div>';
   if(p)h+='<button type="button" class="mi__b'+(inC?' on':'')+'" data-tocart="'+key+'" aria-label="В корзину">'+(inC?IC.ok:IC.plus)+'</button>';
   else h+='<button type="button" class="mi__q" data-zp-open>Запросить</button>';
@@ -354,7 +354,7 @@ function microRow(x){
 }
 function posterCard(x){
   var p=PRICE[x.name],key='d:'+x.id,inC=cartDish[x.id],a=artOf(x.name);
-  var h='<article class="ds ds--w">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:pic(x),'ds__img')+'<div class="ds__body">';
+  var h='<article class="ds ds--w" data-id="'+x.id+'">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:pic(x),'ds__img')+'<div class="ds__body">';
   h+='<span class="ds__part">'+esc(x.partTitle)+'</span><h4 class="ds__name">'+esc(x.name)+'</h4>';
   h+='<div class="ds__meta"><span>'+esc(x.weight)+'</span></div>';
   h+='<div class="ds__row">';
@@ -438,7 +438,7 @@ window.addEventListener('hashchange',jump);
 document.addEventListener('click',function(e){
   var t;
   if(t=e.target.closest('[data-day]')){cur=t.dataset.day;cat='all';hl=null;all();return}
-  if((t=e.target.closest('.cx[data-set]'))&&matchMedia('(hover:none)').matches&&!e.target.closest('button,input')){hl=hl===t.dataset.set?null:t.dataset.set;paint(hl);return}
+  if((t=e.target.closest('.cx[data-set]'))&&matchMedia('(hover:none)').matches&&!e.target.closest('button,input,.cx__photo')){hl=hl===t.dataset.set?null:t.dataset.set;paint(hl);return}
   if(t=e.target.closest('a[href^="#menu-"]')){e.preventDefault();history.replaceState(null,'',t.getAttribute('href'));jump();return}
   if(t=e.target.closest('[data-dnav]')){elDays.scrollBy({left:t.dataset.dnav*elDays.clientWidth*.7,behavior:'smooth'});return}
   if(t=e.target.closest('[data-cnav]')){elCats.scrollBy({left:t.dataset.cnav*elCats.clientWidth*.7,behavior:'smooth'});return}
@@ -456,12 +456,15 @@ document.addEventListener('click',function(e){
   if(t=e.target.closest('[data-tocart]')){
     var v=t.dataset.tocart,id=v.slice(2);
     if(v[0]==='s')cartSets[id]=!cartSets[id];else cartDish[id]=!cartDish[id];
-    renderBody();return;
+    renderBody();if(dpId)openDish(dpId);return;
   }
+  if(e.target.closest('[data-dp-x]')){$('[data-dp]').close();return}
+  if((t=e.target.closest('.ds__img,.mi__img'))&&(t=t.closest('[data-id]'))){openDish(t.dataset.id);return}
+  if(t=e.target.closest('.cx__photo')){openSet(t.closest('.cx'));return}
   // карточки «Почему с нами удобно» — попап с подробностями (Маша т.21 №1722)
   if((t=e.target.closest('[data-pl]'))&&!e.target.closest('a')){openPl(t);return}
   if(e.target.closest('[data-pp-x]')){$('[data-pp]').close();return}
-  if(e.target.closest('[data-zp-open]')){if($('[data-pp]').open)$('[data-pp]').close();openZp();return}
+  if(e.target.closest('[data-zp-open]')){if($('[data-pp]').open)$('[data-pp]').close();if($('[data-dp]').open)$('[data-dp]').close();openZp();return}
   if(e.target.closest('[data-zp-x]')){$('[data-zp]').close();return}
   // SEO «Читать далее», форма внизу — как попап, пока примерка
   if(t=e.target.closest('[data-seo-more]')){var sb=t.closest('[data-seo]');sb.classList.toggle('open');t.querySelector('span').textContent=sb.classList.contains('open')?'Свернуть':'Читать далее';return}
@@ -480,6 +483,27 @@ function openPl(c){
   $('[data-pp]').showModal();
 }
 document.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-pl]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPl(t)}});
+// Попап по клику на картинку (Маша т.21 №1869): блюдо — крупное фото, состав, КБЖУ, цена, в корзину; комплекс/ланч — фото и состав набора. Стили — .qv сайта
+var dpId=null,X='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+function photoOf(x){var a=artOf(x.name);return a?'art/'+a+'.webp':BL[x.id]?'blyuda/'+x.id+'.webp':x.photo}
+function openDish(id){
+  var x=DS[id];if(!x)return;dpId=id;
+  var p=PRICE[x.name],kc=kcal(x),k=x.kbju,inC=cartDish[id],v=!!(artOf(x.name)||BL[id]);
+  var h='<div class="qv__media"><div class="qv__ph">'+(photoOf(x)?'<img src="'+esc(photoOf(x))+'" alt="'+esc(x.name)+'">':'')+'</div></div>';
+  h+='<div class="qv__body"><button type="button" class="qv__x" data-dp-x aria-label="Закрыть">'+X+'</button><span class="qv__grp">'+esc(x.partTitle)+'</span><h3 id="dp-t">'+esc(x.name)+'</h3>';
+  h+='<div class="qv__w">'+esc(x.weight)+(kc!=null?' · '+kc+' ккал':'')+'</div><div class="qv__d">'+(x.composition?'<p>'+esc(x.composition)+'</p>':'')+(kc!=null&&k.p!=null?'<p>Белки '+num(k.p)+' г · жиры '+num(k.f)+' г · углеводы '+num(k.c)+' г</p>':'')+'</div>';
+  h+='<div class="qv__buy">'+(p?'<div class="qv__pr"><b>'+money(p)+'</b><span>за порцию</span></div><button type="button" class="btn btn--p'+(inC?' on':'')+'" data-tocart="d:'+id+'">'+(inC?IC.ok+'В корзине':IC.cart+'В корзину')+'</button>':'<button type="button" class="btn btn--p" data-zp-open>Запросить</button>')+'</div></div>';
+  showDp(h,v);
+}
+function openSet(c){
+  dpId=null;var im=c.querySelector('.cx__photo img'),li=c.querySelector('.cx__list'),sub=c.querySelector('.cx__sub');
+  var h='<div class="qv__media"><div class="qv__ph"><img src="'+im.getAttribute('src')+'" alt=""></div></div>';
+  h+='<div class="qv__body"><button type="button" class="qv__x" data-dp-x aria-label="Закрыть">'+X+'</button><span class="qv__grp">'+(c.classList.contains('lu')?'Ланч':'Комплекс дня')+'</span><h3 id="dp-t">'+c.querySelector('h3').innerHTML+'</h3>'+(sub?'<div class="qv__w">'+sub.innerHTML+'</div>':'')+(li?'<ul class="cx__list">'+li.innerHTML+'</ul>':'')+'</div>';
+  showDp(h,false);
+}
+function showDp(h,v){var d=$('[data-dp]');d.classList.toggle('dp--v',v);$('[data-dp-in]').innerHTML=h;if(!d.open)d.showModal()}
+$('[data-dp]').addEventListener('click',function(e){if(e.target===this)this.close()});
+$('[data-dp]').addEventListener('close',function(){dpId=null});
 function openZp(){$('[data-zp-form]').hidden=false;$('[data-zp-ok]').hidden=true;$('[data-zp]').showModal()}
 $('[data-zp]').addEventListener('click',function(e){if(e.target===this)this.close()});
 $('[data-pp]').addEventListener('click',function(e){if(e.target===this)this.close()});

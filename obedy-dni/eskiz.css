@@ -253,3 +253,11 @@
 /* выбранный день при наведении остаётся оранжевым; полосе — место под свечение, иначе прокрутка его срезает (Маша т.21 №1808) */
 .pit .days button.day.on:hover{background:var(--a);border-color:var(--a)}
 .pit .days{padding:4px 4px 14px;margin:-4px -4px -14px}
+/* попап по клику на картинку (Маша т.21 №1869) — на стилях .qv сайта; вертикальные картинки блюд — 9:16 целиком */
+.pit .ds__img,.pit .mi__img,.pit .cx__photo{cursor:zoom-in}
+.pit .dp .qv__ph{aspect-ratio:4/3}
+.pit .dp--v{width:min(820px,calc(100% - 48px))}
+.pit .dp--v .qv__in{grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+.pit .dp--v .qv__ph{aspect-ratio:auto;height:min(711px,calc(100vh - 48px))}
+.pit .dp .cx__list{margin-top:4px}
+@media (max-width:767px){.pit .dp--v{width:100%}.pit .dp--v .qv__ph{aspect-ratio:4/5;height:auto}}
