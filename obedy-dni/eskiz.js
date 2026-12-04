@@ -52,6 +52,9 @@ var ART={
 'Фрукты в стакане':'frukty-v-stakane'
 };
 
+// Вертикальные карточки блюд дня (блюдо + паттерн из ингредиентов, Маша т.21 №1679): id блюда → blyuda/<id>.webp
+var BL={'08ee9768-2252-491c-9411-fd15617cbe9c':1,'1106be59-2880-40c0-a39e-a5dea366ca3c':1,'35b07186-8100-4f07-a613-b294dbc8df2f':1,'68ed2683-b472-46d7-9b02-93e40a6caced':1,'7e44c082-2627-48bd-860f-3ac62e217163':1,'bdf86e6a-e89b-4131-ad26-1dfe46426200':1};
+
 var PART_T={soup:'Первое',main:'Второе',salad:'Салаты',bake:'Сэндвичи и выпечка',extra:'Десерты',drink:'Напитки'};
 var ORDER=['soup','main','salad','bake','extra','drink'];
 var WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
@@ -193,7 +196,7 @@ function posterCard(x){
 }
 function dishCard(x,wide){
   var p=PRICE[x.name],k=x.kbju,kc=kcal(x),key='d:'+x.id,inC=cartDish[x.id];
-  var h='<article class="ds'+(wide?' ds--w':'')+'">'+img(x,'ds__img')+'<div class="ds__body">';
+  var h='<article class="ds'+(wide?' ds--w':'')+'">'+img(BL[x.id]?{photo:'blyuda/'+x.id+'.webp',name:x.name}:x,'ds__img')+'<div class="ds__body">';
   h+='<span class="ds__part">'+esc(x.partTitle)+'</span><h4 class="ds__name">'+esc(x.name)+'</h4>';
   h+='<div class="ds__meta"><span>'+esc(x.weight)+'</span>'+(kc!=null?'<span>'+kc+' ккал</span>':'')+'</div>';
   if(x.composition)h+='<p class="ds__comp">'+esc(x.composition)+'</p>';
