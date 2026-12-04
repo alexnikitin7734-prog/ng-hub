@@ -7,6 +7,9 @@ function go(M){
 M.deadline='15:00';
 // завтраки — по категории Коли (Маша т.21 №1791, выгрузка с №1798)
 M.always.forEach(function(x){if(x.category==='breakfast'){x.part='breakfast';x.partTitle='Завтрак'}});
+// подпись над названием — по категории: partTitle у Коли грубый (у роллов «Пирожок, сэндвич», у пирожков «Десерт»), Маша т.21 №1824
+var LBL={soup:'Первое',main:'Второе',salad:'Салат',sandwich:'Сэндвич или ролл',bake:'Выпечка',bliny:'Блины',side:'Гарнир',dessert:'Десерт',bread:'Хлеб',sauce:'Соус',cutlery:'Приборы',drink:'Напиток',breakfast:'Завтрак'};
+M.always.concat.apply(M.always,M.days.map(function(d){return d.dishes})).forEach(function(x){if(LBL[x.category])x.partTitle=LBL[x.category]});
 M.always=M.always.filter(function(x){return x.part!=='drink'||!/Sportinia Energy|Sportinia Guarana|WK UP|[Ээ]нергет/.test(x.name)});
 
 // Цены комплексов за персону — из приложения Коли (ABA FOOD), 04.12
