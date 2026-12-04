@@ -253,10 +253,13 @@ function renderDays(){
 }
 // стрелки у полосы дней: на компьютере её нечем прокрутить (Маша т.21 №1712)
 function dnav(){
-  var max=elDays.scrollWidth-elDays.clientWidth;
-  document.querySelectorAll('[data-dnav]').forEach(function(b){b.hidden=b.dataset.dnav<0?elDays.scrollLeft<4:elDays.scrollLeft>max-4});
+  [[elDays,'dnav'],[elCats,'cnav']].forEach(function(z){
+    var el=z[0],max=el.scrollWidth-el.clientWidth;
+    document.querySelectorAll('[data-'+z[1]+']').forEach(function(b){b.hidden=b.dataset[z[1]]<0?el.scrollLeft<4:el.scrollLeft>max-4});
+  });
 }
 elDays.addEventListener('scroll',dnav);
+elCats.addEventListener('scroll',dnav);
 window.addEventListener('resize',dnav);
 function curDay(){return days.filter(function(d){return d.date===cur})[0]}
 function head(){
@@ -275,6 +278,8 @@ function renderCats(){
   });
   if(M.always.length)h+='<button type="button" data-cat="always"'+(cat==='always'?' class="on"':'')+'>Каждый день<small>'+M.always.length+'</small></button>';
   elCats.innerHTML=h;
+  var on=elCats.querySelector('.on');if(on&&(on.offsetLeft<elCats.scrollLeft||on.offsetLeft+on.offsetWidth>elCats.scrollLeft+elCats.clientWidth))elCats.scrollLeft=Math.max(0,on.offsetLeft-elCats.clientWidth/2+on.offsetWidth/2);
+  dnav();
 }
 function img(x,cls){
   return '<span class="'+cls+'"><img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'" loading="lazy" onerror="this.parentNode.classList.add(\'noph\');this.remove()">'+IC.dish+'</span>';
@@ -434,6 +439,7 @@ document.addEventListener('click',function(e){
   if((t=e.target.closest('.cx[data-set]'))&&matchMedia('(hover:none)').matches&&!e.target.closest('button,input')){hl=hl===t.dataset.set?null:t.dataset.set;paint(hl);return}
   if(t=e.target.closest('a[href^="#menu-"]')){e.preventDefault();history.replaceState(null,'',t.getAttribute('href'));jump();return}
   if(t=e.target.closest('[data-dnav]')){elDays.scrollBy({left:t.dataset.dnav*elDays.clientWidth*.7,behavior:'smooth'});return}
+  if(t=e.target.closest('[data-cnav]')){elCats.scrollBy({left:t.dataset.cnav*elCats.clientWidth*.7,behavior:'smooth'});return}
   if(t=e.target.closest('[data-alc]')){alc=t.dataset.alc;renderBody();return}
   if(t=e.target.closest('[data-cat]')){cat=t.dataset.cat;renderCats();renderBody();return}
   if(t=e.target.closest('[data-ludd]')){ddOpen=ddOpen===t.dataset.ludd?null:t.dataset.ludd;renderBody();return}

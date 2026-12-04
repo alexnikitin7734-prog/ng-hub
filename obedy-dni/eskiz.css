@@ -30,6 +30,10 @@
 .pit .mn__cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:24px;padding-bottom:2px}
 .pit .mn__cats::-webkit-scrollbar{display:none}
 .pit .mn__cats button{flex:0 0 auto}
+/* стрелки у фильтров меню, как у полосы дней (Маша т.21 №1850 «не крутится») */
+.pit .cats-w{position:relative;margin-bottom:24px}
+.pit .cats-w .mn__cats{margin-bottom:0}
+.pit .cats-w .days__nav{top:50%}
 .pit .mn__h{font-size:22px;line-height:28px;margin:8px 0 14px}
 .pit .mn__h:not(:first-child){margin-top:36px}
 
@@ -136,7 +140,7 @@
   .pit .days,.pit .mn__cats{margin-left:-15px;margin-right:-15px;padding-left:15px;padding-right:15px}
   .pit .day{min-width:0;height:54px;padding:0 12px}
   .pit .day b{font-size:14px}
-  .pit .mn__cats{margin-bottom:18px}
+  .pit .mn__cats,.pit .cats-w{margin-bottom:18px}
   .pit .mn__cats button{height:38px;padding:0 14px;font-size:14px}
   .pit .mn__h{font-size:19px;line-height:25px}
   .pit .mn__h:not(:first-child){margin-top:26px}
