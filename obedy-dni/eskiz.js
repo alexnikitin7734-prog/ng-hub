@@ -254,11 +254,21 @@ function renderBody(){
   paint(hl);
 }
 function all(){renderDays();head();renderCats();renderBody()}
+// строка меню под поиском: #menu-soup → вкладка «Первое» и прокрутка к меню; #menu-napitki → «Каждый день», к блоку напитков
+function jump(){
+  var m=/^#menu-(\w+)$/.exec(location.hash);if(!m)return;
+  var c=m[1];cat=c==='napitki'?'always':c;renderCats();renderBody();
+  document.querySelectorAll('.hdr26-sect__l[href^="#menu-"]').forEach(function(a){if(a.getAttribute('href')===location.hash)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  var el=c==='napitki'?[].filter.call(document.querySelectorAll('.mn__h'),function(h){return h.textContent==='Напитки'})[0]:document.querySelector('[data-mn]');
+  if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(document.querySelector('.hdr26')||{offsetHeight:0}).offsetHeight-12,behavior:'smooth'});
+}
+window.addEventListener('hashchange',jump);
 
 document.addEventListener('click',function(e){
   var t;
   if(t=e.target.closest('[data-day]')){cur=t.dataset.day;cat='all';hl=null;all();return}
   if((t=e.target.closest('.cx[data-set]'))&&matchMedia('(hover:none)').matches&&!e.target.closest('button,input')){hl=hl===t.dataset.set?null:t.dataset.set;paint(hl);return}
+  if(t=e.target.closest('a[href^="#menu-"]')){e.preventDefault();history.replaceState(null,'',t.getAttribute('href'));jump();return}
   if(t=e.target.closest('[data-dnav]')){elDays.scrollBy({left:t.dataset.dnav*elDays.clientWidth*.7,behavior:'smooth'});return}
   if(t=e.target.closest('[data-alc]')){alc=t.dataset.alc;renderBody();return}
   if(t=e.target.closest('[data-cat]')){cat=t.dataset.cat;renderCats();renderBody();return}
@@ -291,6 +301,7 @@ if(q.get('demo')){var d0=curDay(),s0=base(d0);cartSets[d0.date+'|'+s0[1].name]=t
 if(q.get('cat'))cat=q.get('cat');
 if(q.get('day')&&shown.some(function(d){return d.date===q.get('day')&&d.open}))cur=q.get('day');
 all();
+jump();
 if(q.get('popup'))openZp();
 }
 })();
