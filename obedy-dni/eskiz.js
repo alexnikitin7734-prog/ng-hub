@@ -119,7 +119,16 @@ function renderDays(){
     i++;
   }
   elDays.innerHTML=h;
+  var on=elDays.querySelector('.day.on');if(on)elDays.scrollLeft=Math.max(0,on.offsetLeft-elDays.offsetLeft-elDays.clientWidth/2+on.offsetWidth/2);
+  dnav();
 }
+// стрелки у полосы дней: на компьютере её нечем прокрутить (Маша т.21 №1712)
+function dnav(){
+  var max=elDays.scrollWidth-elDays.clientWidth;
+  document.querySelectorAll('[data-dnav]').forEach(function(b){b.hidden=b.dataset.dnav<0?elDays.scrollLeft<4:elDays.scrollLeft>max-4});
+}
+elDays.addEventListener('scroll',dnav);
+window.addEventListener('resize',dnav);
 function curDay(){return days.filter(function(d){return d.date===cur})[0]}
 function head(){
   var d=curDay(),x=D(d.date),dl=D(d.dl);
@@ -250,6 +259,7 @@ document.addEventListener('click',function(e){
   var t;
   if(t=e.target.closest('[data-day]')){cur=t.dataset.day;cat='all';hl=null;all();return}
   if((t=e.target.closest('.cx[data-set]'))&&matchMedia('(hover:none)').matches&&!e.target.closest('button,input')){hl=hl===t.dataset.set?null:t.dataset.set;paint(hl);return}
+  if(t=e.target.closest('[data-dnav]')){elDays.scrollBy({left:t.dataset.dnav*elDays.clientWidth*.7,behavior:'smooth'});return}
   if(t=e.target.closest('[data-alc]')){alc=t.dataset.alc;renderBody();return}
   if(t=e.target.closest('[data-cat]')){cat=t.dataset.cat;renderCats();renderBody();return}
   if(t=e.target.closest('[data-var]')){vars[t.dataset.var]=+t.dataset.v;renderBody();return}
