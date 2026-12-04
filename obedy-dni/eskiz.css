@@ -178,3 +178,6 @@
 .pit .days__nav--l{left:-12px}
 .pit .days__nav--r{right:-12px}
 @media (hover:none){.pit .days__nav{display:none}}
+/* плюсы: 5 карточек — в ряд на компьютере, столбиком уже (целые ряды) */
+.pit #plyusy .plus{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.pit #plyusy .plus{grid-template-columns:1fr}}

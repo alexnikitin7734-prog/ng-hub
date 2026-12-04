@@ -133,7 +133,7 @@ function curDay(){return days.filter(function(d){return d.date===cur})[0]}
 function head(){
   var d=curDay(),x=D(d.date),dl=D(d.dl);
   $('[data-mn-t]').textContent='Меню на '+WD[x.getUTCDay()]+', '+x.getUTCDate()+' '+MON[x.getUTCMonth()];
-  $('[data-mn-dl]').innerHTML='Приём заказов — до <b>'+M.deadline+', '+WS[dl.getUTCDay()]+' '+ddmm(d.dl)+'</b>';
+  $('[data-mn-dl]').innerHTML='Приём заказов — до <b>'+M.deadline+', '+WS[dl.getUTCDay()]+' '+ddmm(d.dl)+'</b>'+' · доставка бесплатно от&nbsp;4&nbsp;500&nbsp;₽';
 }
 function renderCats(){
   var d=curDay(),h='<button type="button" data-cat="all"'+(cat==='all'?' class="on"':'')+'>Всё меню</button>';
@@ -284,6 +284,9 @@ document.addEventListener('click',function(e){
   }
   if(e.target.closest('[data-zp-open]')){openZp();return}
   if(e.target.closest('[data-zp-x]')){$('[data-zp]').close();return}
+  // SEO «Читать далее», форма внизу — как попап, пока примерка
+  if(t=e.target.closest('[data-seo-more]')){var sb=t.closest('[data-seo]');sb.classList.toggle('open');t.querySelector('span').textContent=sb.classList.contains('open')?'Свернуть':'Читать далее';return}
+  if(e.target.closest('[data-send]')){$('[data-form]').hidden=true;$('[data-ok]').hidden=false;return}
   if(e.target.closest('[data-zp-send]')){$('[data-zp-form]').hidden=true;$('[data-zp-ok]').hidden=false;return}
 });
 elBody.addEventListener('mouseover',function(e){if(matchMedia('(hover:none)').matches)return;var t=e.target.closest('.cx[data-set]');paint(t?t.dataset.set:hl)});
