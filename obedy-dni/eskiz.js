@@ -459,8 +459,8 @@ document.addEventListener('click',function(e){
     renderBody();if(dpId)openDish(dpId);return;
   }
   if(e.target.closest('[data-dp-x]')){$('[data-dp]').close();return}
-  if((t=e.target.closest('.ds__img,.mi__img'))&&(t=t.closest('[data-id]'))){openDish(t.dataset.id);return}
-  if(t=e.target.closest('.cx__photo')){openSet(t.closest('.cx'));return}
+  if(t=e.target.closest('[data-dpn]')){dpGo(+t.dataset.dpn);return}
+  if((t=e.target.closest('.ds__img,.mi__img,.cx__photo'))&&elBody.contains(t)){dpOpen(t);return}
   // карточки «Почему с нами удобно» — попап с подробностями (Маша т.21 №1722)
   if((t=e.target.closest('[data-pl]'))&&!e.target.closest('a')){openPl(t);return}
   if(e.target.closest('[data-pp-x]')){$('[data-pp]').close();return}
@@ -501,7 +501,24 @@ function openSet(c){
   h+='<div class="qv__body"><button type="button" class="qv__x" data-dp-x aria-label="Закрыть">'+X+'</button><span class="qv__grp">'+(c.classList.contains('lu')?'Ланч':'Комплекс дня')+'</span><h3 id="dp-t">'+c.querySelector('h3').innerHTML+'</h3>'+(sub?'<div class="qv__w">'+sub.innerHTML+'</div>':'')+(li?'<ul class="cx__list">'+li.innerHTML+'</ul>':'')+'</div>';
   showDp(h,false);
 }
-function showDp(h,v){var d=$('[data-dp]');d.classList.toggle('dp--v',v);$('[data-dp-in]').innerHTML=h;if(!d.open)d.showModal()}
+function showDp(h,v){
+  var d=$('[data-dp]');d.classList.toggle('dp--v',v);$('[data-dp-in]').innerHTML=h;
+  // листалка по картинкам раздела (Маша т.21 №1871): стрелки, счётчик, свайп, ← →
+  var n=dpList().length,ph=$('[data-dp-in] .qv__ph');
+  if(n>1&&ph)ph.insertAdjacentHTML('beforeend','<button type="button" class="qv__arr qv__arr--p" data-dpn="-1" aria-label="Предыдущее"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="qv__arr qv__arr--n" data-dpn="1" aria-label="Следующее"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button><span class="qv__cnt">'+(dpIdx+1)+' / '+n+'</span>');
+  if(!d.open)d.showModal();
+}
+var dpIdx=0;
+function dpList(){return [].slice.call(elBody.querySelectorAll('.ds[data-id] .ds__img,.mi[data-id] .mi__img,.cx .cx__photo'))}
+function dpOpen(el){
+  dpIdx=dpList().indexOf(el);
+  if(el.classList.contains('cx__photo'))openSet(el.closest('.cx'));else openDish(el.closest('[data-id]').dataset.id);
+}
+function dpGo(s){var a=dpList();if(a.length)dpOpen(a[(dpIdx+s+a.length)%a.length])}
+document.addEventListener('keydown',function(e){if($('[data-dp]').open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();dpGo(e.key==='ArrowLeft'?-1:1)}});
+var dpX=null;
+$('[data-dp]').addEventListener('touchstart',function(e){dpX=e.target.closest('.qv__ph')?e.touches[0].clientX:null},{passive:true});
+$('[data-dp]').addEventListener('touchend',function(e){if(dpX==null)return;var dx=e.changedTouches[0].clientX-dpX;dpX=null;if(Math.abs(dx)>50)dpGo(dx<0?1:-1)});
 $('[data-dp]').addEventListener('click',function(e){if(e.target===this)this.close()});
 $('[data-dp]').addEventListener('close',function(){dpId=null});
 function openZp(){$('[data-zp-form]').hidden=false;$('[data-zp-ok]').hidden=true;$('[data-zp]').showModal()}
