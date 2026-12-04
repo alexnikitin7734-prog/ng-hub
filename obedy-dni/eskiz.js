@@ -503,9 +503,8 @@ function openSet(c){
 }
 function showDp(h,v){
   var d=$('[data-dp]');d.classList.toggle('dp--v',v);$('[data-dp-in]').innerHTML=h;
-  // листалка по картинкам раздела (Маша т.21 №1871): стрелки, счётчик, свайп, ← →
-  var n=dpList().length,ph=$('[data-dp-in] .qv__ph');
-  if(n>1&&ph)ph.insertAdjacentHTML('beforeend','<button type="button" class="qv__arr qv__arr--p" data-dpn="-1" aria-label="Предыдущее"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="qv__arr qv__arr--n" data-dpn="1" aria-label="Следующее"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button><span class="qv__cnt">'+(dpIdx+1)+' / '+n+'</span>');
+  // листалка между блюдами раздела (Маша т.21 №1871) — стрелки за пределами карточки (№1873), на телефоне свайп
+  var n=dpList().length;d.querySelectorAll('[data-dpn]').forEach(function(b){b.hidden=n<2});
   if(!d.open)d.showModal();
 }
 var dpIdx=0;

@@ -261,3 +261,12 @@
 .pit .dp--v .qv__ph{aspect-ratio:auto;height:min(711px,calc(100vh - 48px))}
 .pit .dp .cx__list{margin-top:4px}
 @media (max-width:767px){.pit .dp--v{width:100%}.pit .dp--v .qv__ph{aspect-ratio:4/5;height:auto}}
+/* стрелки листалки — снаружи карточки попапа (Маша т.21 №1873) */
+.pit .dp__nav{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:color .2s}
+.pit .dp__nav:hover{color:var(--a)}
+.pit .dp__nav[hidden]{display:none}
+.pit .dp__nav--p{left:-76px}
+.pit .dp__nav--n{right:-76px}
+@media (min-width:768px){.pit .dp{overflow:visible}.pit .dp .qv__in{overflow:hidden;border-radius:inherit}}
+@media (min-width:768px) and (max-width:1099px){.pit .dp,.pit .dp--v{width:min(820px,calc(100% - 180px))}}
+@media (max-width:767px){.pit .dp__nav{display:none}}
