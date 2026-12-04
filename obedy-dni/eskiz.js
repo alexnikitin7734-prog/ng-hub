@@ -203,7 +203,7 @@ var tomorrow=(function(){var x=D(today);x.setUTCDate(x.getUTCDate()+1);return ym
 var shown=days.filter(function(d){return d.date>today}).slice(0,14);
 var cur=(shown.filter(function(d){return d.open})[0]||{}).date;
 var cat='all',alc=null;
-var cartSets={},cartDish={},persons={},vars={};
+var cartSets={},cartDish={},persons={},vars={},komp={};
 var hl=q.get('hl')||null;
 
 var $=function(s){return document.querySelector(s)};
@@ -272,7 +272,8 @@ function setCard(d,s){
   var key=d.date+'|'+s.name,v=vars[key]||1,two=s.parts.some(function(p){return d.dishes.some(function(x){return x.part===p&&x.line===2})});
   var items=s.parts.map(function(p){return pick(d,p,v)}).filter(Boolean);
   var kc=items.reduce(function(a,x){return a+(kcal(x)||0)},0);
-  var pr=SET_PRICE[s.name],n=persons[key]||MIN_P,kp=KP[items.map(function(x){return x.id}).sort().join('+')];
+  // компот к комплексу опцией, как у Коли (Маша т.21 №1770)
+  var kp0=PRICE['Компот'],pr=SET_PRICE[s.name]&&SET_PRICE[s.name]+(komp[key]&&kp0||0),n=persons[key]||MIN_P,kp=KP[items.map(function(x){return x.id}).sort().join('+')];
   var inC=cartSets[key];
   var h='<article class="cx'+(hl===s.name?' hl':'')+'" data-set="'+esc(s.name)+'">';
   if(kp)h+=img({photo:'komplekt/'+kp+'.webp',name:s.name},'cx__photo');
@@ -282,6 +283,7 @@ function setCard(d,s){
   h+='<p class="cx__sub">'+esc(s.description)+'</p>';
   h+='<ul class="cx__list">'+items.map(function(x){return '<li><span>'+esc(x.name)+'</span><em>'+esc(x.weight)+'</em></li>'}).join('')+'</ul>';
   // нет цены у комплекса (Коля добавил новый) — «цена по запросу», без счётчика
+  if(pr&&kp0)h+='<button type="button" class="cx__opt'+(komp[key]?' on':'')+'" data-komp="'+esc(key)+'" aria-pressed="'+!!komp[key]+'"><span class="cx__chk">'+IC.ok+'</span>Компот 200 мл<em>+'+money(kp0)+'</em></button>';
   if(pr)h+='<div class="cx__buy"><div class="cx__pr"><b>'+money(pr)+'</b><span>за персону</span></div><div class="cx__tot">'+n+' чел. · <b>'+money(pr*n)+'</b></div><div class="cx__row">'+stepper('s:'+key,n)+'<button type="button" class="btn btn--p'+(inC?' on':'')+'" data-tocart="s:'+key+'">'+(inC?IC.ok+'В корзине':IC.cart+'В корзину')+'</button></div></div>';
   else h+='<div class="cx__buy"><div class="cx__pr cx__pr--q">цена по запросу</div><div class="cx__row"><button type="button" class="btn btn--p" data-zp-open>Запросить</button></div></div>';
   h+='</div></article>';
@@ -382,6 +384,7 @@ document.addEventListener('click',function(e){
   if(t=e.target.closest('[data-dnav]')){elDays.scrollBy({left:t.dataset.dnav*elDays.clientWidth*.7,behavior:'smooth'});return}
   if(t=e.target.closest('[data-alc]')){alc=t.dataset.alc;renderBody();return}
   if(t=e.target.closest('[data-cat]')){cat=t.dataset.cat;renderCats();renderBody();return}
+  if(t=e.target.closest('[data-komp]')){komp[t.dataset.komp]=!komp[t.dataset.komp];renderBody();return}
   if(t=e.target.closest('[data-var]')){vars[t.dataset.var]=+t.dataset.v;renderBody();return}
   if(t=e.target.closest('[data-st]')){
     var k=t.dataset.st.slice(2);
