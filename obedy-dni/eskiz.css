@@ -209,3 +209,13 @@
 .pit .pp .zp__cta{padding:22px 0 28px}
 .pit .cx__pr--q{font-size:16px;line-height:24px;color:var(--t2)}
 .pit .cx__pr--q+.cx__row .btn{width:100%}
+
+/* «Ланч» — наборы Коли с выбором (т.21 №1798) */
+.pit .lu__g{margin-top:10px}
+.pit .lu__t{display:block;font-size:12px;line-height:16px;color:var(--t2);margin-bottom:6px}
+.pit .lu__ch{display:flex;flex-wrap:wrap;gap:6px}
+.pit .lu__ch button{padding:5px 10px;border-radius:999px;border:1px solid var(--border);font-size:12px;line-height:16px;color:var(--ink);transition:background-color .2s,border-color .2s,color .2s}
+.pit .lu__ch button em{font-style:normal;color:var(--t2)}
+.pit .lu__ch button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pit .lu__ch button.on em{color:rgba(255,255,255,.7)}
+.pit .lu .cx__buy{margin-top:auto;padding-top:14px}
