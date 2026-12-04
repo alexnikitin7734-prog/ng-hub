@@ -246,3 +246,6 @@
 .pit .dd__l button.on{background:var(--a-t)}
 .pit .dd__l button.on em{color:var(--a)}
 .pit .lu__one{min-height:40px;display:flex;align-items:center;padding:8px 12px;border-radius:12px;background:var(--page);font-size:14px;line-height:18px;color:var(--ink)}
+/* выбранный день при наведении остаётся оранжевым; полосе — место под свечение, иначе прокрутка его срезает (Маша т.21 №1808) */
+.pit .days button.day.on:hover{background:var(--a);border-color:var(--a)}
+.pit .days{padding:4px 4px 14px;margin:-4px -4px -14px}
