@@ -58,8 +58,8 @@
 .pit .noph{display:flex!important;align-items:center;justify-content:center}
 .pit .noph svg{display:block!important}
 .pit .cx__body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.pit .cx__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.pit .cx h3{font-size:21px;line-height:27px}
+.pit .cx__top{display:flex;flex-direction:column;align-items:flex-start;gap:2px} /* калории под названием: длинное «Стандарт Хит» не переносится и кнопки вариантов на одной высоте (т.21 №1875) */
+.pit .cx h3{font-size:21px;line-height:27px;white-space:nowrap}
 .pit .cx__kc{font-size:13px;line-height:18px;color:var(--t2);white-space:nowrap}
 .pit .cx__var{display:flex;gap:4px;margin-top:10px;padding:3px;border-radius:999px;background:var(--page)}
 .pit .cx__var button{flex:1;height:32px;border-radius:999px;font-size:13px;font-weight:500;color:var(--t2);transition:background-color .2s,color .2s}

@@ -297,14 +297,15 @@ function pic(x){return BL[x.id]?{photo:'blyuda/'+x.id+'.webp',name:x.name}:x}
 function setCard(d,s){
   var key=d.date+'|'+s.name,v=vars[key]||1,two=s.parts.some(function(p){return d.dishes.some(function(x){return x.part===p&&x.line===2})});
   var items=s.parts.map(function(p){return pick(d,p,v)}).filter(Boolean);
-  var kc=items.reduce(function(a,x){return a+(kcal(x)||0)},0);
+  // сумма калорий — только если КБЖУ есть у всех блюд набора, иначе выходит заниженная (ревью ВЧ, т.21 №1875: у пирожков Коли КБЖУ нет)
+  var kc=items.every(function(x){return kcal(x)!=null})?items.reduce(function(a,x){return a+kcal(x)},0):0;
   // компот к комплексу опцией, как у Коли (Маша т.21 №1770)
   var kp0=PRICE[Object.keys(PRICE).filter(function(k){return k.indexOf('Компот')===0})[0]],pr=SET_PRICE[s.name]&&SET_PRICE[s.name]+(komp[key]&&kp0||0),n=persons[key]||MIN_P,kp=KP[items.map(function(x){return x.id}).sort().join('+')];
   var inC=cartSets[key];
   var h='<article class="cx'+(hl===s.name?' hl':'')+'" data-set="'+esc(s.name)+'">';
   if(kp)h+=img({photo:'komplekt/'+kp+'.webp',name:s.name},'cx__photo');
   else if(!PANO[d.date])h+='<div class="cx__pics">'+items.map(function(x){return img(pic(x),'cx__pic')}).join('')+'</div>';
-  h+='<div class="cx__body"><div class="cx__top"><h3>'+esc(s.name)+'</h3>'+(kc?'<span class="cx__kc">'+kc+' ккал</span>':'')+'</div>';
+  h+='<div class="cx__body"><div class="cx__top"><h3>'+esc(s.name)+'</h3>'+'<span class="cx__kc">'+(kc?kc+' ккал':'&nbsp;')+'</span>'+'</div>';
   if(two)h+='<div class="cx__var">'+[1,2].map(function(i){return '<button type="button"'+(i===v?' class="on"':'')+' data-var="'+esc(key)+'" data-v="'+i+'">Вариант '+i+'</button>'}).join('')+'</div>';
   h+='<p class="cx__sub">'+esc(s.description)+'</p>';
   h+='<ul class="cx__list">'+items.map(function(x){return '<li><span>'+esc(x.name)+'</span><em>'+esc(x.weight)+'</em></li>'}).join('')+'</ul>';
@@ -374,7 +375,7 @@ function always(){
   return h;
 }
 // «Ланч» — наборы Коли с выбором (lunches в выгрузке, т.21 №1798): цена набора + доплаты за выбранное
-var lsel={},DS={},ddOpen=null,LP={light:3,standard:3,hit:3}; // число — версия фото: сменили картинку — увеличить, иначе браузер покажет старую (Маша т.21 №1862)
+var lsel={},DS={},ddOpen=null,LP={light:4,standard:3,hit:3}; // число — версия фото: сменили картинку — увеличить, иначе браузер покажет старую (Маша т.21 №1862)
 M.always.forEach(function(x){DS[x.id]=x});
 function lunchCard(l){
   var sel=lsel[l.key]||(lsel[l.key]=l.options.map(function(){return 0})),key='l:'+l.key,n=persons[l.key]||MIN_P,inC=cartDish[key];
