@@ -44,7 +44,7 @@
 .pit .btn--p::before{content:'';position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from 90deg,#FE5D26,#8B5CF6,#3B82F6,#FF4D8D,#38BDF8,#FF8A3D,#FE5D26);filter:blur(9px);opacity:0;transition:opacity .25s;z-index:-2;pointer-events:none}
 .pit .btn--p::after{content:'';position:absolute;inset:0;border-radius:inherit;background:inherit;z-index:-1;pointer-events:none}
 .pit .btn--p:hover::before{opacity:1}
-.pit .cxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pit .cxs{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px}
 .pit .cx{background:var(--card);border-radius:var(--r-lg);display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .pit .cx__pics{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;height:150px;background:#f0f0f0}
 .pit .cx__pic{position:relative;display:block;overflow:hidden;background:#eee;color:var(--t3)}
@@ -190,3 +190,5 @@
 .pit .pp__body li::before{content:'';position:absolute;left:4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--a)}
 .pit .pp__body .pl__links{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px 18px}
 .pit .pp .zp__cta{padding:22px 0 28px}
+.pit .cx__pr--q{font-size:16px;line-height:24px;color:var(--t2)}
+.pit .cx__pr--q+.cx__row .btn{width:100%}
