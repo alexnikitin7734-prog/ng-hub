@@ -216,7 +216,7 @@ function microRow(x){
 }
 function posterCard(x){
   var p=PRICE[x.name],key='d:'+x.id,inC=cartDish[x.id],a=ART[x.name];
-  var h='<article class="ds ds--w">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:x,'ds__img')+'<div class="ds__body">';
+  var h='<article class="ds ds--w">'+img(a?{photo:'art/'+a+'.webp',name:x.name}:pic(x),'ds__img')+'<div class="ds__body">';
   h+='<span class="ds__part">'+esc(x.partTitle)+'</span><h4 class="ds__name">'+esc(x.name)+'</h4>';
   h+='<div class="ds__meta"><span>'+esc(x.weight)+'</span></div>';
   h+='<div class="ds__row">';
