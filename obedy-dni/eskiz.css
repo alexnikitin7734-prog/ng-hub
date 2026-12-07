@@ -340,3 +340,9 @@
   .pit .ct-fab{bottom:76px}
 }
 .pit #stancii,.pit #furshet{scroll-margin-top:170px}
+.pit .vr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;background:var(--card);border-radius:var(--r-lg);padding:8px 28px;box-shadow:var(--sh)}
+.pit .vr__r{display:grid;grid-template-columns:minmax(0,1fr) 70px 110px;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--border);color:var(--ink);text-decoration:none}
+.pit .vr__r b{font-weight:600}
+.pit .vr__r span{color:var(--t2);font-size:14px}
+.pit .vr__r em{font-style:normal;font-weight:600;color:var(--a);text-align:right}
+@media (max-width:767px){.pit .vr{grid-template-columns:1fr;padding:4px 16px}.pit .vr__r{grid-template-columns:minmax(0,1fr) 56px 90px}}
