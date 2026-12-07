@@ -471,7 +471,7 @@ document.addEventListener('click',function(e){
   // карточки «Почему с нами удобно» — попап с подробностями (Маша т.21 №1722)
   if((t=e.target.closest('[data-pl]'))&&!e.target.closest('a')){openPl(t);return}
   if(t=e.target.closest('[data-ktk]')){openKt(t.dataset.ktk,t.dataset.kti);return}
-  if(t=e.target.closest('[data-ktc]')){var q=t.dataset.ktc.split('|'),a=KT[q[0]][+q[1]].a[+q[2]];if(cartKt[a[0]])delete cartKt[a[0]];else cartKt[a[0]]={u:a[1],p:a[3],q:1};openKt(q[0],q[1]);updCart();return}
+  if(t=e.target.closest('[data-ktc]')){var q=t.dataset.ktc.split('|'),a=KT[q[0]][+q[1]].a[+q[2]];if(cartKt[a[0]])delete cartKt[a[0]];else cartKt[a[0]]={u:a[1],p:a[3],q:1};if(t.closest('[data-pp]'))openKt(q[0],q[1]);updCart();return}
   if(e.target.closest('[data-cart-open]')||e.target.closest('a[href$="/cart/"]')){e.preventDefault();openCart();return}
   if(t=e.target.closest('[data-cq]')){cq(t.dataset.cq,+t.dataset.d);return}
   if(e.target.closest('[data-cart-x]')){$('[data-cart]').close();return}
@@ -496,6 +496,9 @@ function ktCard(x,k,i){
   return '<button type="button" class="kt__c'+(x.ic?' kt__c--3d':'')+'" data-ktk="'+k+'" data-kti="'+i+'"><span class="kt__img"><img src="'+esc(ph)+'" alt="" loading="lazy"></span><b>'+esc(x.t)+'</b><small>'+esc(x.ic?x.s:x.a.length+' '+plural(x.a.length,'позиция','позиции','позиций'))+'</small></button>';
 }
 function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
+// блюда полевой кухни прямо на странице, группами (посадочная «Обеды для рабочих», Маша т.3 №783)
+function pkRender(){var el=$('[data-pk]');if(!el||!window.KT||!KT.pk)return;
+  el.innerHTML=KT.pk.map(function(g,i){return '<h3 class="mn__h">'+esc(g.t)+'</h3><div class="kt__g pk__g">'+g.a.map(function(a,j){var on=cartKt[a[0]];return '<div class="kt__it"><a href="'+esc(a[1])+'" target="_blank" rel="noopener"><span class="kt__ph"><img src="'+esc(a[2])+'" alt="" loading="lazy"></span><b>'+esc(a[0])+'</b></a><div class="kt__row"><em>'+esc(a[3])+'</em><button type="button" class="mi__b'+(on?' on':'')+'" data-ktc="pk|'+i+'|'+j+'" aria-label="В корзину">'+(on?IC.ok:IC.plus)+'</button></div></div>'}).join('')+'</div>'}).join('')}
 if(window.KT)['st','fu'].forEach(function(k){var el=$('[data-kt="'+k+'"]');if(el)el.innerHTML=KT[k].map(function(x,i){return ktCard(x,k,i)}).join('')});
 function openKt(k,i){
   var x=KT[k][+i];
@@ -585,6 +588,7 @@ function cq(id,d){
 }
 function cartText(){return cartLines().map(function(x){return x.t+(x.s?' ('+x.s+')':'')+' — '+x.n+' '+x.u}).join('\n')}
 function updCart(){
+  document.querySelectorAll('[data-pk] [data-ktc]').forEach(function(b){var q=b.dataset.ktc.split('|'),on=!!cartKt[KT.pk[+q[1]].a[+q[2]][0]];if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.innerHTML=on?IC.ok:IC.plus}});
   var L=cartLines(),n=L.length,sum=L.reduce(function(a,x){return a+x.p*x.n},0);
   document.querySelectorAll('a[href$="/cart/"]').forEach(function(a){var b=a.querySelector('.cart-n');if(!b){b=document.createElement('i');b.className='cart-n';a.appendChild(b)}b.textContent=n;b.hidden=!n});
   var f=$('[data-cart-fab]');if(f){f.hidden=!n;f.innerHTML=IC.cart+'<span>Корзина · '+n+'</span><b>'+(L.some(function(x){return x.ot})?'от ':'')+money(sum)+'</b>'}
@@ -596,7 +600,7 @@ function openCart(keep){
   if(!d.open&&!keep)d.showModal();
 }
 (function(){try{var c=JSON.parse(localStorage.getItem('obedy-cart')||'null');if(c){Object.assign(cartSets,c.cartSets);Object.assign(cartDish,c.cartDish);Object.assign(persons,c.persons);Object.assign(komp,c.komp);Object.assign(cartKt,c.cartKt);Object.assign(dq,c.dq);Object.assign(vars,c.vars);Object.assign(lsel,c.lsel)}}catch(e){}})();
-var _rb=renderBody;renderBody=function(){_rb();updCart()};
+var _rb=renderBody;renderBody=function(){_rb();pkRender();updCart()};
 $('[data-cart]').addEventListener('click',function(e){if(e.target===this)this.close()});
 renderBody();
 
