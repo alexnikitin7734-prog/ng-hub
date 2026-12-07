@@ -303,10 +303,12 @@ function setCard(d,s){
   var kp0=PRICE[Object.keys(PRICE).filter(function(k){return k.indexOf('Компот')===0})[0]],pr=SET_PRICE[s.name]&&SET_PRICE[s.name]+(komp[key]&&kp0||0),n=persons[key]||MIN_P,kp=KP[items.map(function(x){return x.id}).sort().join('+')];
   var inC=cartSets[key];
   var h='<article class="cx'+(hl===s.name?' hl':'')+'" data-set="'+esc(s.name)+'">';
-  if(kp)h+=img({photo:'komplekt/'+kp+'.webp',name:s.name},'cx__photo');
+  // «Вариант 1 / 2» поверх фото — Стас не заметил его под заголовком (видео 07.12)
+  var vr=two?'<div class="cx__var">'+[1,2].map(function(i){return '<button type="button"'+(i===v?' class="on"':'')+' data-var="'+esc(key)+'" data-v="'+i+'">Вариант '+i+'</button>'}).join('')+'</div>':'';
+  if(kp){h+='<div class="cx__ph">'+img({photo:'komplekt/'+kp+'.webp',name:s.name},'cx__photo')+vr+'</div>';vr=''}
   else if(!PANO[d.date])h+='<div class="cx__pics">'+items.map(function(x){return img(pic(x),'cx__pic')}).join('')+'</div>';
   h+='<div class="cx__body"><div class="cx__top"><h3>'+esc(s.name)+'</h3>'+'<span class="cx__kc">'+(kc?kc+' ккал':'&nbsp;')+'</span>'+'</div>';
-  if(two)h+='<div class="cx__var">'+[1,2].map(function(i){return '<button type="button"'+(i===v?' class="on"':'')+' data-var="'+esc(key)+'" data-v="'+i+'">Вариант '+i+'</button>'}).join('')+'</div>';
+  h+=vr;
   h+='<p class="cx__sub">'+esc(s.description)+'</p>';
   h+='<ul class="cx__list">'+items.map(function(x){return '<li><span>'+esc(x.name)+'</span><em>'+esc(x.weight)+'</em></li>'}).join('')+'</ul>';
   // нет цены у комплекса (Коля добавил новый) — «цена по запросу», без счётчика

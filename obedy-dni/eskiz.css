@@ -64,6 +64,10 @@
 .pit .cx__var{display:flex;gap:4px;margin-top:10px;padding:3px;border-radius:999px;background:var(--page)}
 .pit .cx__var button{flex:1;height:32px;border-radius:999px;font-size:13px;font-weight:500;color:var(--t2);transition:background-color .2s,color .2s}
 .pit .cx__var button.on{background:var(--ink);color:#fff}
+.pit .cx__ph{position:relative}
+.pit .cx__ph .cx__var{position:absolute;left:10px;right:10px;bottom:10px;margin:0;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pit .cx__ph .cx__var button{color:var(--ink)}
+.pit .cx__ph .cx__var button.on{background:var(--a);color:#fff}
 .pit .cx__sub{font-size:14px;line-height:20px;color:var(--t2);margin-top:-4px}
 .pit .cx__list{list-style:none;display:flex;flex-direction:column;flex:1;font-size:13px;line-height:18px;color:var(--ink)}
 .pit .cx__list li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
@@ -270,3 +274,4 @@
 @media (min-width:768px){.pit .dp{overflow:visible}.pit .dp .qv__in{overflow:hidden;border-radius:inherit}}
 @media (min-width:768px) and (max-width:1099px){.pit .dp,.pit .dp--v{width:min(820px,calc(100% - 180px))}}
 @media (max-width:767px){.pit .dp__nav{display:none}}
+.pit #stancii .case img{aspect-ratio:16/9;height:auto;object-fit:cover}
