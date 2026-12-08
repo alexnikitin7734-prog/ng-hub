@@ -499,7 +499,7 @@ function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(
 // блюда полевой кухни прямо на странице, группами (посадочная «Обеды для рабочих», Маша т.3 №783)
 function pkRender(){var el=$('[data-pk]');if(!el||!window.KT||!KT.pk)return;
   el.innerHTML=KT.pk.map(function(g,i){return '<h3 class="mn__h">'+esc(g.t)+'</h3><div class="kt__g pk__g">'+g.a.map(function(a,j){var on=cartKt[a[0]];return '<div class="kt__it"><a href="'+esc(a[1])+'" target="_blank" rel="noopener"><span class="kt__ph"><img src="'+esc(a[2])+'" alt="" loading="lazy"></span><b>'+esc(a[0])+'</b></a><div class="kt__row"><em>'+esc(a[3])+'</em><button type="button" class="mi__b'+(on?' on':'')+'" data-ktc="pk|'+i+'|'+j+'" aria-label="В корзину">'+(on?IC.ok:IC.plus)+'</button></div></div>'}).join('')+'</div>'}).join('')}
-if(window.KT)['st','fu'].forEach(function(k){var el=$('[data-kt="'+k+'"]');if(el)el.innerHTML=KT[k].map(function(x,i){return ktCard(x,k,i)}).join('')});
+if(window.KT)['st','fu'].forEach(function(k){var el=$('[data-kt="'+k+'"]');if(el)el.innerHTML=KT[k].map(function(x,i){return el.dataset.only&&el.dataset.only.split(',').indexOf(x.t)<0?'':ktCard(x,k,i)}).join('')});
 function openKt(k,i){
   var x=KT[k][+i];
   $('[data-pp-body]').innerHTML='<div class="kt__hd">'+(x.ic?'<img class="kt__ic" src="'+esc(x.ic)+'" alt="">':'')+'<div><h2 class="zp__t" id="pp-t">'+esc(x.t)+'</h2><p class="kt__sub">'+esc(x.s)+'</p></div></div>'
