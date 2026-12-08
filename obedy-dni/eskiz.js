@@ -473,7 +473,8 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-dp-x]')){$('[data-dp]').close();return}
   // таблица вертела: фильтр подсвечивает свои строки, «+» кладёт в корзину (Маша т.3 №817)
   if(t=e.target.closest('[data-vtf]')){var v=t.closest('[data-vt]');v.dataset.f=t.dataset.vtf;v.querySelectorAll('[data-vtf]').forEach(function(b){b.classList.toggle('on',b===t)});return}
-  if(t=e.target.closest('[data-vrc]')){var q=t.dataset.vrc.split('|');if(cartKt[q[0]])delete cartKt[q[0]];else cartKt[q[0]]={u:'https://arenda-attrakcionov.ru/blyuda-na-vertele/',p:q[1],q:1};updCart();return}
+  if(t=e.target.closest('[data-shg]')){var v=t.closest('[data-sh]'),n=+t.dataset.shg;v.querySelectorAll('[data-shg]').forEach(function(b){b.classList.toggle('on',b===t)});v.querySelectorAll('[data-pp]').forEach(function(r){var p=(+v.dataset.fee+n*r.dataset.pp).toLocaleString('ru-RU')+' ₽',bt=r.querySelector('[data-vrc]');r.querySelector('.vt__p').textContent=p;bt.dataset.vrc=r.querySelector('b').textContent+', '+n+' гостей|'+p});updCart();return}
+  if(t=e.target.closest('[data-vrc]')){var q=t.dataset.vrc.split('|');if(cartKt[q[0]])delete cartKt[q[0]];else cartKt[q[0]]={u:t.dataset.vru||'https://arenda-attrakcionov.ru/blyuda-na-vertele/',p:q[1],q:1};updCart();return}
   if(t=e.target.closest('[data-pkt]')){var q=t.dataset.pkt.split('|');pkTab[q[0]]=+q[1];pkRender();updCart();return}
   if(t=e.target.closest('[data-pkm]')){pkAll[t.dataset.pkm]=1;pkRender();updCart();return}
   if(t=e.target.closest('[data-pko]')){e.preventDefault();dpPk=true;dpOpen(t);return}

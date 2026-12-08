@@ -387,6 +387,7 @@
 .pit .vt__n b{font-size:17px;line-height:22px;font-weight:600;color:var(--ink)}
 .pit .vt__w{font-size:14px;color:var(--t2)}
 .pit .vt__p{text-align:right;font-style:normal;font-size:20px;font-weight:700;color:var(--a);white-space:nowrap}
+.pit .vt__note{margin:12px 12px 8px;font-size:14px;line-height:20px;color:var(--t2)}
 .pit .vt:not([data-f="all"]) .vt__r{opacity:.3}
 .pit .vt[data-f="svin"] .vt__r[data-g="svin"],.pit .vt[data-f="baran"] .vt__r[data-g="baran"],.pit .vt[data-f="ptica"] .vt__r[data-g="ptica"],.pit .vt[data-f="ryba"] .vt__r[data-g="ryba"]{opacity:1;background:#FFF6F2}
 @media (max-width:1100px){.pit .vt__l{grid-template-columns:1fr}}
