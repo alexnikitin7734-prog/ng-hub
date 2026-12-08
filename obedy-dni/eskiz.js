@@ -226,6 +226,9 @@ var hl=q.get('hl')||null;
 
 var $=function(s){return document.querySelector(s)};
 var elDays=$('[data-days]'),elCats=$('[data-cats]'),elBody=$('[data-body]');
+// посадочная может оставить в меню только часть вкладок: data-mn-only="sets,drink" (стройка — комплексы и напитки, Маша т.3 №794)
+var ONLY=(($('[data-mn]')||{}).dataset||{}).mnOnly;ONLY=ONLY?ONLY.split(','):null;
+function ok(c){return !ONLY||ONLY.indexOf(c)>=0}
 
 function dayLabel(d){
   var w=D(d.date).getUTCDay(),s=WS[w].charAt(0).toUpperCase()+WS[w].slice(1)+' '+ddmm(d.date);
@@ -271,13 +274,13 @@ function head(){
 function renderCats(){
   var d=curDay(),h='<button type="button" data-cat="all"'+(cat==='all'?' class="on"':'')+'>Всё меню</button>';
   h+='<button type="button" data-cat="sets"'+(cat==='sets'?' class="on"':'')+'>Комплексы дня<small>'+base(d).length+'</small></button>';
-  if(M.lunches&&M.lunches.length)h+='<button type="button" data-cat="lunch"'+(cat==='lunch'?' class="on"':'')+'>Ланч<small>'+M.lunches.length+'</small></button>';
-  var nb=bfast().length;if(nb)h+='<button type="button" data-cat="breakfast"'+(cat==='breakfast'?' class="on"':'')+'>Завтраки<small>'+nb+'</small></button>';
+  if(ok('lunch')&&M.lunches&&M.lunches.length)h+='<button type="button" data-cat="lunch"'+(cat==='lunch'?' class="on"':'')+'>Ланч<small>'+M.lunches.length+'</small></button>';
+  var nb=ok('breakfast')?bfast().length:0;if(nb)h+='<button type="button" data-cat="breakfast"'+(cat==='breakfast'?' class="on"':'')+'>Завтраки<small>'+nb+'</small></button>';
   CATS.forEach(function(c){
-    var n=ofCat(c).length;
+    var n=ok(c)?ofCat(c).length:0;
     if(n)h+='<button type="button" data-cat="'+c+'"'+(cat===c?' class="on"':'')+'>'+CAT_T[c]+'<small>'+n+'</small></button>';
   });
-  if(M.always.length)h+='<button type="button" data-cat="always"'+(cat==='always'?' class="on"':'')+'>Каждый день<small>'+M.always.length+'</small></button>';
+  if(ok('always')&&M.always.length)h+='<button type="button" data-cat="always"'+(cat==='always'?' class="on"':'')+'>Каждый день<small>'+M.always.length+'</small></button>';
   elCats.innerHTML=h;
   var on=elCats.querySelector('.on');if(on&&(on.offsetLeft<elCats.scrollLeft||on.offsetLeft+on.offsetWidth>elCats.scrollLeft+elCats.clientWidth))elCats.scrollLeft=Math.max(0,on.offsetLeft-elCats.clientWidth/2+on.offsetWidth/2);
   dnav();
@@ -408,15 +411,17 @@ function renderBody(){
     if(cat==='all')h+='<h3 class="mn__h">Комплексы дня</h3>';
     h+=pano(d)+'<div class="cxs" style="--n:'+base(d).length+'">'+base(d).map(function(s){return setCard(d,s)}).join('')+'</div>';
   }
-  if((cat==='all'||cat==='lunch')&&M.lunches&&M.lunches.length){
+  if((cat==='all'&&ok('lunch')||cat==='lunch')&&M.lunches&&M.lunches.length){
     if(cat==='all')h+='<h3 class="mn__h" id="menu-lunch">Ланч</h3>';
     h+='<div class="cxs lus" style="--n:'+M.lunches.length+'">'+M.lunches.map(lunchCard).join('')+'</div>';
   }
-  if(cat==='all'||cat==='breakfast'){
+  if(cat==='all'&&ok('breakfast')||cat==='breakfast'){
     if(cat==='all')h+='<h3 class="mn__h">Завтраки</h3>';
     h+='<div class="dss">'+bfast().map(function(x){return dishCard(x,true)}).join('')+'</div>';
   }
-  if(cat==='all'){
+  if(cat==='all'&&ONLY){
+    if(ok('drink'))h+='<h3 class="mn__h">Напитки</h3><div class="als">'+ofCat('drink').map(posterCard).join('')+'</div>';
+  }else if(cat==='all'){
     h+='<h3 class="mn__h">Блюда дня поштучно</h3><div class="dss">'+ORDER.map(function(p){return d.dishes.filter(function(x){return x.part===p}).map(function(x){return dishCard(x,true)}).join('')}).join('')+'</div>';
   }else if(CAT_T[cat]){
     // сначала то, что кухня готовит в выбранный день, потом остальной ассортимент категории
@@ -424,7 +429,7 @@ function renderBody(){
     var a=ofCat(cat),cl=cat==='drink'?'als':'dss',card=cat==='drink'?posterCard:function(x){return dishCard(x,true)};
     h+='<div class="'+cl+'">'+a.filter(function(x){return dy[x.id]}).concat(a.filter(function(x){return !dy[x.id]})).map(card).join('')+'</div>';
   }
-  if(cat==='all'||cat==='always'){
+  if(cat==='all'&&ok('always')||cat==='always'){
     if(cat==='all')h+='<h3 class="mn__h">Каждый день</h3>';
     h+=always();
   }
