@@ -547,7 +547,7 @@ function showDp(h,v){
 var dpPk=false;
 function openPk(i,j){
   dpId=null;var a=KT.pk[i].a[j],on=cartKt[a[0]];
-  var h='<div class="qv__media"><div class="qv__ph"><img src="'+esc(a[2])+'" alt="'+esc(a[0])+'"></div></div>';
+  var h='<div class="qv__media"><div class="qv__ph"><img src="'+esc(a[4]||a[2])+'" alt="'+esc(a[0])+'"></div></div>';
   h+='<div class="qv__body"><button type="button" class="qv__x" data-dp-x aria-label="Закрыть">'+X+'</button><span class="qv__grp">'+esc(KT.pk[i].t)+'</span><h3 id="dp-t">'+esc(a[0])+'</h3>';
   h+='<div class="qv__d"><p>'+(i<2?'Варим на&nbsp;объекте в&nbsp;полевой кухне и&nbsp;раздаём горячим.':'Привозим к&nbsp;раздаче вместе с&nbsp;полевой кухней.')+'</p><p><a href="'+esc(a[1])+'" target="_blank" rel="noopener">Подробнее на&nbsp;сайте</a></p></div>';
   h+='<div class="qv__buy"><div class="qv__pr"><b>'+esc(a[3])+'</b><span>за порцию</span></div><button type="button" class="btn btn--p'+(on?' on':'')+'" data-ktc="pk|'+i+'|'+j+'">'+(on?IC.ok+'В корзине':IC.cart+'В корзину')+'</button></div></div>';

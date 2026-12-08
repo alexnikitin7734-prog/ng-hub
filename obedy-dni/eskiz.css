@@ -87,6 +87,8 @@
 .pit .cx__tot b{font-weight:600;color:var(--ink)}
 .pit .cx__row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;margin-top:6px}
 .pit .cx__row .btn{height:44px;padding:0 12px}
+/* в карточке комплекса кнопке ~90px — значок корзины не влезал и резал текст (Маша т.3 №808) */
+.pit .cx__row .btn svg{display:none}
 .pit .cx__row .btn.on,.pit .cx__row .btn.on:hover{background:var(--ok)}
 .pit .step--s button{width:34px}
 .pit .step--s input{width:40px;min-width:0}
