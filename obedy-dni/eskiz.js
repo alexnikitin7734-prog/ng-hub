@@ -471,6 +471,7 @@ document.addEventListener('click',function(e){
     renderBody();if(dpId)openDish(dpId);return;
   }
   if(e.target.closest('[data-dp-x]')){$('[data-dp]').close();return}
+  if(t=e.target.closest('[data-pkt]')){var q=t.dataset.pkt.split('|');pkTab[q[0]]=+q[1];pkRender();updCart();return}
   if(t=e.target.closest('[data-pkm]')){pkAll[t.dataset.pkm]=1;pkRender();updCart();return}
   if(t=e.target.closest('[data-pko]')){e.preventDefault();dpPk=true;dpOpen(t);return}
   if(t=e.target.closest('[data-dpn]')){dpGo(+t.dataset.dpn);return}
@@ -505,10 +506,12 @@ function ktCard(x,k,i){
 function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
 // блюда полевой кухни прямо на странице, группами (посадочная «Обеды для рабочих», Маша т.3 №783)
 // списки позиций с «+» и попапом: полевая кухня (data-pk) или станции у повара (data-pk="st" data-only="…" в нужном порядке, Маша т.3 №812); data-lim — сколько показать до «Показать ещё»
-var pkAll={};
-function pkRender(){if(!window.KT)return;document.querySelectorAll('[data-pk]').forEach(function(el){var k=el.dataset.pk||'pk',lim=+el.dataset.lim||0;if(!KT[k])return;
+// data-tabs — плитки станций как фильтр-меню: под ними позиции только выбранной (Маша т.3 №814)
+var pkAll={},pkTab={};
+function pkRender(){if(!window.KT)return;document.querySelectorAll('[data-pk]').forEach(function(el){var k=el.dataset.pk||'pk',lim=+el.dataset.lim||0,tabs=el.hasAttribute('data-tabs');if(!KT[k])return;
   var ix=el.dataset.only?el.dataset.only.split(',').map(function(t){return KT[k].map(function(g){return g.t}).indexOf(t)}).filter(function(i){return i>=0}):KT[k].map(function(g,i){return i});
-  el.innerHTML=ix.map(function(i){var g=KT[k][i],full=!lim||pkAll[k+i]||g.a.length<=lim;var it=g.a.map(function(a,j){if(!full&&j>=lim)return '';var on=cartKt[a[0]];return '<div class="kt__it"><a href="'+esc(a[1])+'" target="_blank" rel="noopener" data-pko="'+k+'|'+i+'|'+j+'"><span class="kt__ph"><img src="'+esc(a[2])+'" alt="" loading="lazy"></span><b>'+esc(a[0])+'</b></a><div class="kt__row"><em>'+esc(a[3])+'</em><button type="button" class="mi__b'+(on?' on':'')+'" data-ktc="'+k+'|'+i+'|'+j+'" aria-label="В корзину">'+(on?IC.ok:IC.plus)+'</button></div></div>'}).join('');return '<h3 class="mn__h">'+esc(g.t)+'</h3><div class="kt__g pk__g">'+it+'</div>'+(full?'':'<button type="button" class="btn pk__more" data-pkm="'+k+i+'">Показать ещё '+(g.a.length-lim)+'</button>')}).join('')})}
+  if(tabs&&ix.indexOf(pkTab[k])<0)pkTab[k]=ix[0];
+  el.innerHTML=(tabs?'<div class="kt pk__tabs">'+ix.map(function(i){var x=KT[k][i];return '<button type="button" class="kt__c kt__c--3d'+(pkTab[k]===i?' on':'')+'" data-pkt="'+k+'|'+i+'" aria-pressed="'+(pkTab[k]===i)+'"><span class="kt__img"><img src="'+esc(x.ic)+'" alt="" loading="lazy"></span><b>'+esc(x.t)+'</b><small>'+esc(x.s)+' · '+x.a.length+' '+plural(x.a.length,'позиция','позиции','позиций')+'</small></button>'}).join('')+'</div>':'')+(tabs?[pkTab[k]]:ix).map(function(i){var g=KT[k][i],full=!lim||pkAll[k+i]||g.a.length<=lim;var it=g.a.map(function(a,j){if(!full&&j>=lim)return '';var on=cartKt[a[0]];return '<div class="kt__it"><a href="'+esc(a[1])+'" target="_blank" rel="noopener" data-pko="'+k+'|'+i+'|'+j+'"><span class="kt__ph"><img src="'+esc(a[2])+'" alt="" loading="lazy"></span><b>'+esc(a[0])+'</b></a><div class="kt__row"><em>'+esc(a[3])+'</em><button type="button" class="mi__b'+(on?' on':'')+'" data-ktc="'+k+'|'+i+'|'+j+'" aria-label="В корзину">'+(on?IC.ok:IC.plus)+'</button></div></div>'}).join('');return (tabs?'':'<h3 class="mn__h">'+esc(g.t)+'</h3>')+'<div class="kt__g pk__g">'+it+'</div>'+(full?'':'<button type="button" class="btn pk__more" data-pkm="'+k+i+'">Показать ещё '+(g.a.length-lim)+'</button>')}).join('')})}
 if(window.KT)['st','fu'].forEach(function(k){var el=$('[data-kt="'+k+'"]');if(el)el.innerHTML=KT[k].map(function(x,i){return ktCard(x,k,i)}).join('')});
 function openKt(k,i){
   var x=KT[k][+i];
@@ -541,8 +544,8 @@ function openSet(c){
   h+='<div class="qv__body"><button type="button" class="qv__x" data-dp-x aria-label="Закрыть">'+X+'</button><span class="qv__grp">'+(c.classList.contains('lu')?'Ланч':'Комплекс дня')+'</span><h3 id="dp-t">'+c.querySelector('h3').innerHTML+'</h3>'+(sub?'<div class="qv__w">'+sub.innerHTML+'</div>':'')+(li?'<ul class="cx__list">'+li.innerHTML+'</ul>':'')+'</div>';
   showDp(h,false);
 }
-function showDp(h,v){
-  var d=$('[data-dp]');d.classList.toggle('dp--v',v);$('[data-dp-in]').innerHTML=h;
+function showDp(h,v,sq){
+  var d=$('[data-dp]');d.classList.toggle('dp--v',v);d.classList.toggle('dp--sq',!!sq);$('[data-dp-in]').innerHTML=h;
   // листалка между блюдами раздела (Маша т.21 №1871) — стрелки за пределами карточки (№1873), на телефоне свайп
   var n=dpList().length;d.querySelectorAll('[data-dpn]').forEach(function(b){b.hidden=n<2});
   if(!d.open)d.showModal();
@@ -555,7 +558,7 @@ function openPk(k,i,j){
   h+='<div class="qv__body"><button type="button" class="qv__x" data-dp-x aria-label="Закрыть">'+X+'</button><span class="qv__grp">'+esc(KT[k][i].t)+'</span><h3 id="dp-t">'+esc(a[0])+'</h3>';
   h+='<div class="qv__d"><p>'+(!pk?esc(KT[k][i].s)+'.':i<2?'Варим на&nbsp;объекте в&nbsp;полевой кухне и&nbsp;раздаём горячим.':'Привозим к&nbsp;раздаче вместе с&nbsp;полевой кухней.')+'</p><p><a href="'+esc(a[1])+'" target="_blank" rel="noopener">Подробнее на&nbsp;сайте</a></p></div>';
   h+='<div class="qv__buy"><div class="qv__pr"><b>'+esc(a[3])+'</b><span>'+(pk?'за порцию':'за станцию')+'</span></div><button type="button" class="btn btn--p'+(on?' on':'')+'" data-ktc="'+k+'|'+i+'|'+j+'">'+(on?IC.ok+'В корзине':IC.cart+'В корзину')+'</button></div></div>';
-  showDp(h,false);
+  showDp(h,false,true);
 }
 var dpIdx=0;
 function dpList(){if(dpPk)return [].slice.call(document.querySelectorAll('[data-pko]'));return [].slice.call(elBody.querySelectorAll('.ds[data-id] .ds__img,.mi[data-id] .mi__img,.cx .cx__photo'))}

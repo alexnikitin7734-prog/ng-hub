@@ -358,3 +358,18 @@
 .hdr26-sect__l.hdr26-sect__l--bub:hover{background:#FFE0D5}
 .pit .pk__more{display:flex;margin:4px auto 8px;height:44px;padding:0 22px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--ink);font-size:14px}
 .pit .pk__more:hover{border-color:var(--a);color:var(--a)}
+/* карточки позиций как на хабе кейтеринга: белая рамка, фото квадратом во всю ширину; попап — квадратное фото целиком (Маша т.3 №814) */
+.pit [data-pk] .kt__it{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.pit [data-pk] .kt__it:hover{box-shadow:0 12px 28px rgba(33,26,23,.12);border-color:transparent}
+.pit [data-pk] .kt__ph{border-radius:0;margin:0}
+.pit [data-pk] .kt__it>a{gap:0}
+.pit [data-pk] .kt__it b{padding:12px 14px 0;font-size:14px;line-height:19px;font-weight:500;flex:1}
+.pit [data-pk] .kt__it>a{flex:1}
+.pit [data-pk] .kt__row{padding:8px 14px 14px;margin-top:0}
+@media (min-width:768px){.pit .dp--sq .qv__ph{aspect-ratio:1}}
+.pit .pk__tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}
+.pit .pk__tabs .kt__c{border:2px solid transparent;cursor:pointer}
+.pit .pk__tabs .kt__c.on{border-color:var(--a)}
+.pit .pk__tabs .kt__img{aspect-ratio:16/9}
+.pit .pk__tabs .kt__img img{object-fit:cover}
+@media (max-width:767px){.pit .pk__tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pit .pk__tabs .kt__c small{display:none}.pit .pk__tabs .kt__c b{font-size:13px;padding:0 8px}}
