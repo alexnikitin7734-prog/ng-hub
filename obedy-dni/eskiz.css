@@ -169,6 +169,7 @@
 .pit .mi__t small{font-size:12px;line-height:16px;color:var(--t2)}
 .pit .mi__b{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--a-t);color:var(--a);transition:background-color .2s,color .2s}
 .pit .mi__b:hover,.pit .mi__b.on{background:var(--a);color:#fff}
+.pit [data-pk] .mi__b:not(.on){background:var(--a);color:#fff}
 .pit .mi__q{flex:0 0 auto;height:32px;padding:0 10px;border-radius:var(--pill);background:var(--a-t);color:var(--a);font-size:13px;font-weight:500}
 @media (max-width:1100px){.pit .mis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.pit .mis{grid-template-columns:1fr}}
