@@ -471,6 +471,9 @@ document.addEventListener('click',function(e){
     renderBody();if(dpId)openDish(dpId);return;
   }
   if(e.target.closest('[data-dp-x]')){$('[data-dp]').close();return}
+  // таблица вертела: фильтр подсвечивает свои строки, «+» кладёт в корзину (Маша т.3 №817)
+  if(t=e.target.closest('[data-vtf]')){var v=t.closest('[data-vt]');v.dataset.f=t.dataset.vtf;v.querySelectorAll('[data-vtf]').forEach(function(b){b.classList.toggle('on',b===t)});return}
+  if(t=e.target.closest('[data-vrc]')){var q=t.dataset.vrc.split('|');if(cartKt[q[0]])delete cartKt[q[0]];else cartKt[q[0]]={u:'https://arenda-attrakcionov.ru/blyuda-na-vertele/',p:q[1],q:1};updCart();return}
   if(t=e.target.closest('[data-pkt]')){var q=t.dataset.pkt.split('|');pkTab[q[0]]=+q[1];pkRender();updCart();return}
   if(t=e.target.closest('[data-pkm]')){pkAll[t.dataset.pkm]=1;pkRender();updCart();return}
   if(t=e.target.closest('[data-pko]')){e.preventDefault();dpPk=true;dpOpen(t);return}
@@ -611,6 +614,7 @@ function cq(id,d){
 }
 function cartText(){return cartLines().map(function(x){return x.t+(x.s?' ('+x.s+')':'')+' — '+x.n+' '+x.u}).join('\n')}
 function updCart(){
+  document.querySelectorAll('[data-vrc]').forEach(function(b){var on=!!cartKt[b.dataset.vrc.split('|')[0]];b.classList.toggle('on',on);b.innerHTML=on?IC.ok:IC.plus;b.closest('.vt__r').classList.toggle('in',on)});
   document.querySelectorAll('[data-pk] [data-ktc]').forEach(function(b){var q=b.dataset.ktc.split('|'),on=!!cartKt[KT[q[0]][+q[1]].a[+q[2]][0]];if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.innerHTML=on?IC.ok:IC.plus}});
   var L=cartLines(),n=L.length,sum=L.reduce(function(a,x){return a+x.p*x.n},0);
   document.querySelectorAll('a[href$="/cart/"]').forEach(function(a){var b=a.querySelector('.cart-n');if(!b){b=document.createElement('i');b.className='cart-n';a.appendChild(b)}b.textContent=n;b.hidden=!n});
