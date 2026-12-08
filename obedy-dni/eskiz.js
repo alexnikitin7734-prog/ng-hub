@@ -380,7 +380,7 @@ function always(){
   h+='<div class="mis">'+ofCat(alc).map(microRow).join('')+'</div>';
   // напитки — постерами, как были, отдельным блоком ниже (Маша т.21 №1694, №1696)
   var dr=M.always.filter(function(x){return x.part==='drink'});
-  if(dr.length)h+='<h3 class="mn__h">Напитки</h3><div class="als">'+dr.map(posterCard).join('')+'</div>';
+  if(dr.length)h+='<h3 class="mn__h" data-anc="drink">Напитки</h3><div class="als">'+dr.map(posterCard).join('')+'</div>';
   return h;
 }
 // «Ланч» — наборы Коли с выбором (lunches в выгрузке, т.21 №1798): цена набора + доплаты за выбранное
@@ -408,19 +408,19 @@ function bfast(){return M.always.filter(function(x){return x.part==='breakfast'}
 function renderBody(){
   var d=curDay(),h='';
   if(cat==='all'||cat==='sets'){
-    if(cat==='all')h+='<h3 class="mn__h">Комплексы дня</h3>';
+    if(cat==='all')h+='<h3 class="mn__h" data-anc="sets">Комплексы дня</h3>';
     h+=pano(d)+'<div class="cxs" style="--n:'+base(d).length+'">'+base(d).map(function(s){return setCard(d,s)}).join('')+'</div>';
   }
   if((cat==='all'&&ok('lunch')||cat==='lunch')&&M.lunches&&M.lunches.length){
-    if(cat==='all')h+='<h3 class="mn__h" id="menu-lunch">Ланч</h3>';
+    if(cat==='all')h+='<h3 class="mn__h" id="menu-lunch" data-anc="lunch">Ланч</h3>';
     h+='<div class="cxs lus" style="--n:'+M.lunches.length+'">'+M.lunches.map(lunchCard).join('')+'</div>';
   }
   if(cat==='all'&&ok('breakfast')||cat==='breakfast'){
-    if(cat==='all')h+='<h3 class="mn__h">Завтраки</h3>';
+    if(cat==='all')h+='<h3 class="mn__h" data-anc="breakfast">Завтраки</h3>';
     h+='<div class="dss">'+bfast().map(function(x){return dishCard(x,true)}).join('')+'</div>';
   }
   if(cat==='all'&&ONLY){
-    if(ok('drink'))h+='<h3 class="mn__h">Напитки</h3><div class="als">'+ofCat('drink').map(posterCard).join('')+'</div>';
+    if(ok('drink'))h+='<h3 class="mn__h" data-anc="drink">Напитки</h3><div class="als">'+ofCat('drink').map(posterCard).join('')+'</div>';
   }else if(cat==='all'){
     h+='<h3 class="mn__h">Блюда дня поштучно</h3><div class="dss">'+ORDER.map(function(p){return d.dishes.filter(function(x){return x.part===p}).map(function(x){return dishCard(x,true)}).join('')}).join('')+'</div>';
   }else if(CAT_T[cat]){
@@ -430,19 +430,19 @@ function renderBody(){
     h+='<div class="'+cl+'">'+a.filter(function(x){return dy[x.id]}).concat(a.filter(function(x){return !dy[x.id]})).map(card).join('')+'</div>';
   }
   if(cat==='all'&&ok('always')||cat==='always'){
-    if(cat==='all')h+='<h3 class="mn__h">Каждый день</h3>';
+    if(cat==='all')h+='<h3 class="mn__h" data-anc="always">Каждый день</h3>';
     h+=always();
   }
   elBody.innerHTML=h;
   paint(hl);
 }
 function all(){renderDays();head();renderCats();renderBody()}
-// строка меню под поиском: #menu-soup → вкладка «Первое» и прокрутка к меню; #menu-sandwich → «Сэндвичи и роллы»
+// строка меню под поиском — якорь, а не фильтр (Маша т.3 №848): меню остаётся целиком, прокрутка к разделу; #menu-soup → вкладка «Первое» в «Каждый день»
 function jump(){
   var m=/^#menu-(\w+)$/.exec(location.hash);if(!m)return;
-  var c=m[1];cat=c;ddOpen=null;renderCats();renderBody();
+  var c=m[1],tab=CAT_T[c]&&c!=='drink';cat='all';if(tab)alc=c;ddOpen=null;renderCats();renderBody();
   document.querySelectorAll('.hdr26-sect__l[href^="#menu-"]').forEach(function(a){if(a.getAttribute('href')===location.hash)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
-  var el=document.querySelector('[data-mn]');
+  var el=elBody.querySelector('[data-anc="'+(tab?'always':c)+'"]')||document.querySelector('[data-mn]');
   if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(document.querySelector('.hdr26')||{offsetHeight:0}).offsetHeight-12,behavior:'smooth'});
 }
 window.addEventListener('hashchange',jump);
