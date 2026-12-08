@@ -278,8 +278,6 @@
 @media (min-width:768px) and (max-width:1099px){.pit .dp,.pit .dp--v{width:min(820px,calc(100% - 180px))}}
 @media (max-width:767px){.pit .dp__nav{display:none}}
 .pit .kt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (min-width:768px){.pit .kt[data-only]{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:767px){.pit .kt[data-only]>:last-child:nth-child(odd){grid-column:1/-1}.pit .kt[data-only]>:last-child:nth-child(odd) .kt__img{aspect-ratio:2/1}.pit .kt[data-only]>:last-child:nth-child(odd) .kt__img img{object-fit:cover;object-position:50% 60%}}
 .pit .kt__c{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 0 18px;border-radius:var(--r-lg);background:var(--card);box-shadow:var(--sh);overflow:hidden;text-align:left;transition:box-shadow .2s,transform .2s}
 .pit .kt__c:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(33,26,23,.12)}
 .pit .kt__img{display:block;width:100%;aspect-ratio:4/3;margin-bottom:10px;background:#eceae6;overflow:hidden}
@@ -358,3 +356,5 @@
 /* строка меню: станции, фуршет, полевая кухня — бледно-рыжие бабблы (Маша т.3 №810) */
 .hdr26-sect__l.hdr26-sect__l--bub{background:var(--hm26-peach,#FFEFEA);border-radius:999px;padding:7px 14px;min-height:0;margin:0 2px}
 .hdr26-sect__l.hdr26-sect__l--bub:hover{background:#FFE0D5}
+.pit .pk__more{display:flex;margin:4px auto 8px;height:44px;padding:0 22px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--ink);font-size:14px}
+.pit .pk__more:hover{border-color:var(--a);color:var(--a)}

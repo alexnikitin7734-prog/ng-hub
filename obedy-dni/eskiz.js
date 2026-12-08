@@ -471,13 +471,14 @@ document.addEventListener('click',function(e){
     renderBody();if(dpId)openDish(dpId);return;
   }
   if(e.target.closest('[data-dp-x]')){$('[data-dp]').close();return}
+  if(t=e.target.closest('[data-pkm]')){pkAll[t.dataset.pkm]=1;pkRender();updCart();return}
   if(t=e.target.closest('[data-pko]')){e.preventDefault();dpPk=true;dpOpen(t);return}
   if(t=e.target.closest('[data-dpn]')){dpGo(+t.dataset.dpn);return}
   if((t=e.target.closest('.ds__img,.mi__img,.cx__photo'))&&elBody.contains(t)){dpPk=false;dpOpen(t);return}
   // карточки «Почему с нами удобно» — попап с подробностями (Маша т.21 №1722)
   if((t=e.target.closest('[data-pl]'))&&!e.target.closest('a')){openPl(t);return}
   if(t=e.target.closest('[data-ktk]')){openKt(t.dataset.ktk,t.dataset.kti);return}
-  if(t=e.target.closest('[data-ktc]')){var q=t.dataset.ktc.split('|'),a=KT[q[0]][+q[1]].a[+q[2]];if(cartKt[a[0]])delete cartKt[a[0]];else cartKt[a[0]]={u:a[1],p:a[3],q:1};if(t.closest('[data-pp]'))openKt(q[0],q[1]);if(t.closest('[data-dp]'))openPk(+q[1],+q[2]);updCart();return}
+  if(t=e.target.closest('[data-ktc]')){var q=t.dataset.ktc.split('|'),a=KT[q[0]][+q[1]].a[+q[2]];if(cartKt[a[0]])delete cartKt[a[0]];else cartKt[a[0]]={u:a[1],p:a[3],q:1};if(t.closest('[data-pp]'))openKt(q[0],q[1]);if(t.closest('[data-dp]'))openPk(q[0],+q[1],+q[2]);updCart();return}
   if(e.target.closest('[data-cart-open]')||e.target.closest('a[href$="/cart/"]')){e.preventDefault();openCart();return}
   if(t=e.target.closest('[data-cq]')){cq(t.dataset.cq,+t.dataset.d);return}
   if(e.target.closest('[data-cart-x]')){$('[data-cart]').close();return}
@@ -503,9 +504,12 @@ function ktCard(x,k,i){
 }
 function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
 // блюда полевой кухни прямо на странице, группами (посадочная «Обеды для рабочих», Маша т.3 №783)
-function pkRender(){var el=$('[data-pk]');if(!el||!window.KT||!KT.pk)return;
-  el.innerHTML=KT.pk.map(function(g,i){return '<h3 class="mn__h">'+esc(g.t)+'</h3><div class="kt__g pk__g">'+g.a.map(function(a,j){var on=cartKt[a[0]];return '<div class="kt__it"><a href="'+esc(a[1])+'" target="_blank" rel="noopener" data-pko="'+i+'|'+j+'"><span class="kt__ph"><img src="'+esc(a[2])+'" alt="" loading="lazy"></span><b>'+esc(a[0])+'</b></a><div class="kt__row"><em>'+esc(a[3])+'</em><button type="button" class="mi__b'+(on?' on':'')+'" data-ktc="pk|'+i+'|'+j+'" aria-label="В корзину">'+(on?IC.ok:IC.plus)+'</button></div></div>'}).join('')+'</div>'}).join('')}
-if(window.KT)['st','fu'].forEach(function(k){var el=$('[data-kt="'+k+'"]');if(el)el.innerHTML=KT[k].map(function(x,i){return el.dataset.only&&el.dataset.only.split(',').indexOf(x.t)<0?'':ktCard(x,k,i)}).join('')});
+// списки позиций с «+» и попапом: полевая кухня (data-pk) или станции у повара (data-pk="st" data-only="…" в нужном порядке, Маша т.3 №812); data-lim — сколько показать до «Показать ещё»
+var pkAll={};
+function pkRender(){if(!window.KT)return;document.querySelectorAll('[data-pk]').forEach(function(el){var k=el.dataset.pk||'pk',lim=+el.dataset.lim||0;if(!KT[k])return;
+  var ix=el.dataset.only?el.dataset.only.split(',').map(function(t){return KT[k].map(function(g){return g.t}).indexOf(t)}).filter(function(i){return i>=0}):KT[k].map(function(g,i){return i});
+  el.innerHTML=ix.map(function(i){var g=KT[k][i],full=!lim||pkAll[k+i]||g.a.length<=lim;var it=g.a.map(function(a,j){if(!full&&j>=lim)return '';var on=cartKt[a[0]];return '<div class="kt__it"><a href="'+esc(a[1])+'" target="_blank" rel="noopener" data-pko="'+k+'|'+i+'|'+j+'"><span class="kt__ph"><img src="'+esc(a[2])+'" alt="" loading="lazy"></span><b>'+esc(a[0])+'</b></a><div class="kt__row"><em>'+esc(a[3])+'</em><button type="button" class="mi__b'+(on?' on':'')+'" data-ktc="'+k+'|'+i+'|'+j+'" aria-label="В корзину">'+(on?IC.ok:IC.plus)+'</button></div></div>'}).join('');return '<h3 class="mn__h">'+esc(g.t)+'</h3><div class="kt__g pk__g">'+it+'</div>'+(full?'':'<button type="button" class="btn pk__more" data-pkm="'+k+i+'">Показать ещё '+(g.a.length-lim)+'</button>')}).join('')})}
+if(window.KT)['st','fu'].forEach(function(k){var el=$('[data-kt="'+k+'"]');if(el)el.innerHTML=KT[k].map(function(x,i){return ktCard(x,k,i)}).join('')});
 function openKt(k,i){
   var x=KT[k][+i];
   $('[data-pp-body]').innerHTML='<div class="kt__hd">'+(x.ic?'<img class="kt__ic" src="'+esc(x.ic)+'" alt="">':'')+'<div><h2 class="zp__t" id="pp-t">'+esc(x.t)+'</h2><p class="kt__sub">'+esc(x.s)+'</p></div></div>'
@@ -545,19 +549,19 @@ function showDp(h,v){
 }
 // блюдо полевой кухни — тот же попап: фото, цена, в корзину; листалка по блюдам полевой кухни (Маша т.3 №805)
 var dpPk=false;
-function openPk(i,j){
-  dpId=null;var a=KT.pk[i].a[j],on=cartKt[a[0]];
+function openPk(k,i,j){
+  dpId=null;var a=KT[k][i].a[j],on=cartKt[a[0]],pk=k==='pk';
   var h='<div class="qv__media"><div class="qv__ph"><img src="'+esc(a[4]||a[2])+'" alt="'+esc(a[0])+'"></div></div>';
-  h+='<div class="qv__body"><button type="button" class="qv__x" data-dp-x aria-label="Закрыть">'+X+'</button><span class="qv__grp">'+esc(KT.pk[i].t)+'</span><h3 id="dp-t">'+esc(a[0])+'</h3>';
-  h+='<div class="qv__d"><p>'+(i<2?'Варим на&nbsp;объекте в&nbsp;полевой кухне и&nbsp;раздаём горячим.':'Привозим к&nbsp;раздаче вместе с&nbsp;полевой кухней.')+'</p><p><a href="'+esc(a[1])+'" target="_blank" rel="noopener">Подробнее на&nbsp;сайте</a></p></div>';
-  h+='<div class="qv__buy"><div class="qv__pr"><b>'+esc(a[3])+'</b><span>за порцию</span></div><button type="button" class="btn btn--p'+(on?' on':'')+'" data-ktc="pk|'+i+'|'+j+'">'+(on?IC.ok+'В корзине':IC.cart+'В корзину')+'</button></div></div>';
+  h+='<div class="qv__body"><button type="button" class="qv__x" data-dp-x aria-label="Закрыть">'+X+'</button><span class="qv__grp">'+esc(KT[k][i].t)+'</span><h3 id="dp-t">'+esc(a[0])+'</h3>';
+  h+='<div class="qv__d"><p>'+(!pk?esc(KT[k][i].s)+'.':i<2?'Варим на&nbsp;объекте в&nbsp;полевой кухне и&nbsp;раздаём горячим.':'Привозим к&nbsp;раздаче вместе с&nbsp;полевой кухней.')+'</p><p><a href="'+esc(a[1])+'" target="_blank" rel="noopener">Подробнее на&nbsp;сайте</a></p></div>';
+  h+='<div class="qv__buy"><div class="qv__pr"><b>'+esc(a[3])+'</b><span>'+(pk?'за порцию':'за станцию')+'</span></div><button type="button" class="btn btn--p'+(on?' on':'')+'" data-ktc="'+k+'|'+i+'|'+j+'">'+(on?IC.ok+'В корзине':IC.cart+'В корзину')+'</button></div></div>';
   showDp(h,false);
 }
 var dpIdx=0;
 function dpList(){if(dpPk)return [].slice.call(document.querySelectorAll('[data-pko]'));return [].slice.call(elBody.querySelectorAll('.ds[data-id] .ds__img,.mi[data-id] .mi__img,.cx .cx__photo'))}
 function dpOpen(el){
   dpIdx=dpList().indexOf(el);
-  if(el.dataset.pko){var q=el.dataset.pko.split('|');openPk(+q[0],+q[1])}else if(el.classList.contains('cx__photo'))openSet(el.closest('.cx'));else openDish(el.closest('[data-id]').dataset.id);
+  if(el.dataset.pko){var q=el.dataset.pko.split('|');openPk(q[0],+q[1],+q[2])}else if(el.classList.contains('cx__photo'))openSet(el.closest('.cx'));else openDish(el.closest('[data-id]').dataset.id);
 }
 function dpGo(s){var a=dpList();if(a.length)dpOpen(a[(dpIdx+s+a.length)%a.length])}
 document.addEventListener('keydown',function(e){if($('[data-dp]').open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();dpGo(e.key==='ArrowLeft'?-1:1)}});
@@ -604,7 +608,7 @@ function cq(id,d){
 }
 function cartText(){return cartLines().map(function(x){return x.t+(x.s?' ('+x.s+')':'')+' — '+x.n+' '+x.u}).join('\n')}
 function updCart(){
-  document.querySelectorAll('[data-pk] [data-ktc]').forEach(function(b){var q=b.dataset.ktc.split('|'),on=!!cartKt[KT.pk[+q[1]].a[+q[2]][0]];if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.innerHTML=on?IC.ok:IC.plus}});
+  document.querySelectorAll('[data-pk] [data-ktc]').forEach(function(b){var q=b.dataset.ktc.split('|'),on=!!cartKt[KT[q[0]][+q[1]].a[+q[2]][0]];if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.innerHTML=on?IC.ok:IC.plus}});
   var L=cartLines(),n=L.length,sum=L.reduce(function(a,x){return a+x.p*x.n},0);
   document.querySelectorAll('a[href$="/cart/"]').forEach(function(a){var b=a.querySelector('.cart-n');if(!b){b=document.createElement('i');b.className='cart-n';a.appendChild(b)}b.textContent=n;b.hidden=!n});
   var f=$('[data-cart-fab]');if(f){f.hidden=!n;f.innerHTML=IC.cart+'<span>Корзина · '+n+'</span><b>'+(L.some(function(x){return x.ot})?'от ':'')+money(sum)+'</b>'}
