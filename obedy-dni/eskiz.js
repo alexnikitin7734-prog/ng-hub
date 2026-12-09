@@ -1,4 +1,48 @@
 (function(){
+// На А+ заявка уходит в /_order.php, как у хабов; на превью (GH) — только экран успеха
+var LIVE=/arenda-attrakcionov\.ru$/.test(location.hostname);
+function lead(f){
+  var g=function(n){var el=f.querySelector('[name="'+n+'"]');return el?el.value.trim():''},ph=f.querySelector('[name="phone"]');
+  if(ph.value.replace(/\D/g,'').length<11){ph.classList.add('bad');ph.focus();return false}
+  if(!LIVE)return true;
+  var h1=document.querySelector('h1'),subject='Лендинг «'+(h1?h1.textContent.replace(/\s+/g,' ').trim():document.title)+'»: заявка';
+  var text=['Страница: '+location.pathname,g('text')].filter(Boolean).join('\n').replace(/₽/g,'руб.').replace(/["'<>«»]/g,'');
+  var body={tip:'phone',name:g('name'),name2:'',subject:subject,phone:ph.value,text:text,fav:0};
+  fetch('/_order.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},credentials:'same-origin',
+    body:Object.keys(body).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(body[k])}).join('&')}).catch(function(){});
+  if(window.ym)window.ym(24366505,'reachGoal','pit_lead',{lp:location.pathname,form:f.matches('[data-zp-form]')?'popup':'zayavka'});
+  try{if(window.Comagic&&Comagic.addOfflineRequest)Comagic.addOfflineRequest({name:g('name'),email:'',phone:ph.value,message:subject+'. '+text.replace(/\n/g,' ')})}catch(er){}
+  return true;
+}
+// Маска телефона — как на прежней странице обедов (pit.js)
+function phoneFmt(v){
+  var raw=v,d;
+  if(raw.indexOf('+7')===0)d=raw.slice(2).replace(/\D/g,'');
+  else{d=raw.replace(/\D/g,'');if(/^[78]/.test(d)&&d.length>1)d=d.slice(1);else if(d==='7'||d==='8')d=''}
+  d=d.slice(0,10);
+  if(!d)return '';
+  var r='+7 ('+d.slice(0,3);
+  if(d.length>3)r+=') '+d.slice(3,6);
+  if(d.length>6)r+='-'+d.slice(6,8);
+  if(d.length>8)r+='-'+d.slice(8,10);
+  return r;
+}
+[].forEach.call(document.querySelectorAll('main input[type="tel"]'),function(PH){
+PH.addEventListener('input',function(){PH.classList.remove('bad');PH.value=phoneFmt(PH.value)});
+PH.addEventListener('keydown',function(e){
+  if(e.key!=='Backspace')return;
+  var v=PH.value,p=PH.selectionStart;
+  if(p!==PH.selectionEnd||p<1||/\d/.test(v.charAt(p-1)))return;
+  e.preventDefault();
+  var i=p-1;while(i>=0&&!/\d/.test(v.charAt(i)))i--;
+  if(i<2){PH.value='';return}
+  var before=v.slice(0,i).replace(/\D/g,'').length;
+  PH.value=phoneFmt(v.slice(0,i)+v.slice(i+1));
+  var c=0,pos=PH.value.length;
+  for(var j=0;j<PH.value.length;j++){if(/\d/.test(PH.value.charAt(j))){c++;if(c===before){pos=j+1;break}}}
+  PH.setSelectionRange(pos,pos);
+});
+});
 // Меню: свежий menu.json рядом, если не вышло — вшитый снимок
 var EMB=JSON.parse(document.getElementById('menu-data').textContent);
 fetch('menu.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(m){go(m&&m.days&&m.days.length?m:EMB)},function(){go(EMB)});
@@ -11,6 +55,8 @@ M.always.forEach(function(x){if(x.category==='breakfast'){x.part='breakfast';x.p
 var LBL={soup:'Первое',main:'Второе',salad:'Салат',sandwich:'Сэндвич или ролл',bake:'Выпечка',bliny:'Блины',side:'Гарнир',dessert:'Десерт',bread:'Хлеб',sauce:'Соус',cutlery:'Приборы',drink:'Напиток',breakfast:'Завтрак'};
 M.always.concat.apply(M.always,M.days.map(function(d){return d.dishes})).forEach(function(x){if(LBL[x.category])x.partTitle=LBL[x.category]});
 M.always=M.always.filter(function(x){return x.part!=='drink'||!/Sportinia Energy|Sportinia Guarana|WK UP|[Ээ]нергет/.test(x.name)});
+// шашлыки Коли (bbq-*) и соус к ним — не показываем, пока Коля не скажет (Маша т.3 №865)
+M.always=M.always.filter(function(x){return !/^bbq/.test(x.category||'')&&!/шашлык/i.test(x.name)});
 
 // Цены комплексов за персону — из приложения Коли (ABA FOOD), 04.12
 var SET_PRICE={'Лёгкий':270,'Базовый':340,'Стандарт Хит':370,'Комфорт':440,'Максимум':520};
@@ -484,7 +530,7 @@ document.addEventListener('click',function(e){
   if((t=e.target.closest('[data-pl]'))&&!e.target.closest('a')){openPl(t);return}
   if(t=e.target.closest('[data-ktk]')){openKt(t.dataset.ktk,t.dataset.kti);return}
   if(t=e.target.closest('[data-ktc]')){var q=t.dataset.ktc.split('|'),a=KT[q[0]][+q[1]].a[+q[2]];if(cartKt[a[0]])delete cartKt[a[0]];else cartKt[a[0]]={u:a[1],p:a[3],q:1};if(t.closest('[data-pp]'))openKt(q[0],q[1]);if(t.closest('[data-dp]'))openPk(q[0],+q[1],+q[2]);updCart();return}
-  if(e.target.closest('[data-cart-open]')||e.target.closest('a[href$="/cart/"]')){e.preventDefault();openCart();return}
+  if(e.target.closest('[data-cart-open]')||!LIVE&&e.target.closest('a[href$="/cart/"]')){e.preventDefault();openCart();return}
   if(t=e.target.closest('[data-cq]')){cq(t.dataset.cq,+t.dataset.d);return}
   if(e.target.closest('[data-cart-x]')){$('[data-cart]').close();return}
   if(e.target.closest('[data-cart-go]')){$('[data-cart]').close();openZp();var ta=$('[data-zp] textarea');if(ta)ta.value=cartText();return}
@@ -493,8 +539,8 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-zp-x]')){$('[data-zp]').close();return}
   // SEO «Читать далее», форма внизу — как попап, пока примерка
   if(t=e.target.closest('[data-seo-more]')){var sb=t.closest('[data-seo]');sb.classList.toggle('open');t.querySelector('span').textContent=sb.classList.contains('open')?'Свернуть':'Читать далее';return}
-  if(e.target.closest('[data-send]')){$('[data-form]').hidden=true;$('[data-ok]').hidden=false;return}
-  if(e.target.closest('[data-zp-send]')){$('[data-zp-form]').hidden=true;$('[data-zp-ok]').hidden=false;return}
+  if(e.target.closest('[data-send]')){if(lead($('[data-form]'))){$('[data-form]').hidden=true;$('[data-ok]').hidden=false}return}
+  if(e.target.closest('[data-zp-send]')){if(lead($('[data-zp-form]'))){$('[data-zp-form]').hidden=true;$('[data-zp-ok]').hidden=false}return}
 });
 elBody.addEventListener('mouseover',function(e){if(matchMedia('(hover:none)').matches)return;var t=e.target.closest('.cx[data-set]');paint(t?t.dataset.set:hl)});
 elBody.addEventListener('mouseleave',function(){paint(hl)});
@@ -618,7 +664,7 @@ function updCart(){
   document.querySelectorAll('[data-vrc]').forEach(function(b){var on=!!cartKt[b.dataset.vrc.split('|')[0]];b.classList.toggle('on',on);b.innerHTML=on?IC.ok:IC.plus});
   document.querySelectorAll('[data-pk] [data-ktc]').forEach(function(b){var q=b.dataset.ktc.split('|'),on=!!cartKt[KT[q[0]][+q[1]].a[+q[2]][0]];if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.innerHTML=on?IC.ok:IC.plus}});
   var L=cartLines(),n=L.length,sum=L.reduce(function(a,x){return a+x.p*x.n},0);
-  document.querySelectorAll('a[href$="/cart/"]').forEach(function(a){var b=a.querySelector('.cart-n');if(!b){b=document.createElement('i');b.className='cart-n';a.appendChild(b)}b.textContent=n;b.hidden=!n});
+  if(!LIVE)document.querySelectorAll('a[href$="/cart/"]').forEach(function(a){var b=a.querySelector('.cart-n');if(!b){b=document.createElement('i');b.className='cart-n';a.appendChild(b)}b.textContent=n;b.hidden=!n});
   var f=$('[data-cart-fab]');if(f){f.hidden=!n;f.innerHTML=IC.cart+'<span>Корзина · '+n+'</span><b>'+(L.some(function(x){return x.ot})?'от ':'')+money(sum)+'</b>'}
   try{localStorage.setItem('obedy-cart',JSON.stringify({cartSets:cartSets,cartDish:cartDish,persons:persons,komp:komp,cartKt:cartKt,dq:dq,vars:vars,lsel:lsel}))}catch(e){}
 }
