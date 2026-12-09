@@ -190,7 +190,8 @@
       more.hidden = true;
       if (!wide.matches || links.scrollWidth <= links.clientWidth + 1) return;
       more.hidden = false;
-      while (links.lastElementChild && links.scrollWidth > links.clientWidth + 1) drop.insertBefore(links.lastElementChild, drop.firstChild);
+      var last = function () { var x = $$('.hdr26-sect__l:not(.hdr26-sect__l--pin)', links); return x[x.length - 1]; };
+      while (last() && links.scrollWidth > links.clientWidth + 1) drop.insertBefore(last(), drop.firstChild);
       mb.classList.toggle('is-cur', !!drop.querySelector('[aria-current]'));
     }
 

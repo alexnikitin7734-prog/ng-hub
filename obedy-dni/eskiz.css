@@ -45,9 +45,9 @@
 .pit .pano__v i.on{opacity:1}
 /* свечение на ховер — только на главных кнопках, градиент оранжевый → фиолетовый → синий → розовый → голубой (Маша т.21 №1698, №1703) */
 .pit .btn--p{position:relative;z-index:0}
-.pit .btn--p::before{content:'';position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from 90deg,#8B5CF6,#3B82F6,#FF4D8D,#38BDF8,#8B5CF6);filter:blur(9px);opacity:0;transition:opacity .25s;z-index:-2;pointer-events:none}
+.pit .btn--p::before{content:'';position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from 90deg,#FE5D26,#8B5CF6,#3B82F6,#FF4D8D,#38BDF8,#FF8A3D,#FE5D26);filter:blur(9px);opacity:0;transition:opacity .25s;z-index:-2;pointer-events:none}
 .pit .btn--p::after{content:'';position:absolute;inset:0;border-radius:inherit;background:inherit;z-index:-1;pointer-events:none}
-.pit .btn--p:hover::before{opacity:1}
+.pit .btn--p.on:hover::before{opacity:1}
 .pit .cxs{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px}
 .pit .cx{background:var(--card);border-radius:var(--r-lg);display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .pit .cx__pics{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;height:150px;background:#f0f0f0}
